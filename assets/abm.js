@@ -31,15 +31,21 @@
   // ---------- drawing parameters ----------
   const W = 960, H = 900;
   const MS_PER_DAY = 380;
-  const BLUE = "#013E8F", YELLOW = "#FDC605", SKY = "#A9C8F2", DIM = "#4268A8", MINT = "#6FE0A8";
-  const COLOR = [SKY, YELLOW, DIM, MINT];
-  const LABEL = ["здорові", "хворіють", "перехворіли", "щеплені"];
+  // Zhytomyr Polytechnic palette: blue #224D83 and its shades, orange only for the sick
+  const BLUE = "#224D83", INK = "#0E1F34", MUTED = "#4E719C", ORANGE = "#EE781C";
+  const SOFT = "#7A94B5", SKY = "#A7B8CD", DEEP = "#1B3E69";
+  const GREEN = "#4CAD3B";                          // brand green, vaccinated only
+  const LOCK = "#B4530A";                           // a darker shade of the brand orange: "stays in the room"
+  // a quiet crowd and a loud outbreak, on a white panel: healthy soft blue, sick
+  // orange, recovered fading into the page, vaccinated green
+  const COLOR = [SOFT, ORANGE, "#D3DBE6", GREEN];
+  const LINE_COLOR = [SOFT, ORANGE, SKY, GREEN];    // the chart: recovered a step darker, to stay readable
+  const POLICY_NAME = { none: "нічого не робимо", room: "хворі в кімнаті", vacc: "щеплення третини" };
+  const LABEL = ["здорові", "хворіють", "одужали", "щеплені"];
   const HEALTHY = 0, SICK = 1, RECOVERED = 2, VACCINATED = 3;
-  const SPRITE = ["..XXX..", "..XXX..", "..XXX..", ".......", ".XXXXX.", "X.XXX.X", "X.XXX.X", "..X.X..", "..X.X.."];
   const NET = { left: 50, right: W - 50, top: 130, bottom: 590 };
   const CHART = { left: 100, right: W - 40, top: 660, bottom: 836 };
-  const BLACK_FONT = "'Segoe UI Black', 'Arial Black', sans-serif";
-  const BOLD_FONT = "'Segoe UI', system-ui, sans-serif";
+  const FONT = "Montserrat, 'Segoe UI', sans-serif";
 
   const canvas = root.querySelector("canvas");
   const ctx = canvas.getContext("2d");
@@ -155,9 +161,11 @@
   }
 
   // ---------- drawing ----------
-  function sprite(x, y, color, size) {
-    ctx.fillStyle = color;
-    const sx = x - 3.5 * size, sy = y - 4.5 * size;
+  // a student: a pixel figure, 7 x 9 blocks of `size` px, centred on x, y
+  const SPRITE = ["..XXX..", "..XXX..", "..XXX..", ".......", ".XXXXX.", "X.XXX.X", "X.XXX.X", "..X.X..", "..X.X.."];
+  function person(x, y, state, size) {
+    ctx.fillStyle = COLOR[state];
+    const sx = Math.round(x - 3.5 * size), sy = Math.round(y - 4.5 * size);
     for (let rr = 0; rr < 9; rr++)
       for (let cc = 0; cc < 7; cc++)
         if (SPRITE[rr][cc] === "X") ctx.fillRect(sx + cc * size, sy + rr * size, size, size);
@@ -166,35 +174,36 @@
   function header(r) {
     const c = r.hist[r.day];
     ctx.textBaseline = "alphabetic"; ctx.textAlign = "left";
-    ctx.fillStyle = "#fff"; ctx.font = `900 48px ${BLACK_FONT}`;
-    ctx.fillText(`День ${r.day}`, 32, 66);
+    ctx.fillStyle = INK; ctx.font = `700 48px ${FONT}`;
+    ctx.fillText(`День ${r.day}`, 28, 68);
     const shown = r.policy === "vacc" ? [0, 1, 2, 3] : [0, 1, 2];
-    let x = 290;
+    let x = shown.length === 4 ? 262 : 300;   // four groups need the room
     for (const k of shown) {
-      sprite(x, 46, COLOR[k], 4);
-      ctx.fillStyle = "#fff"; ctx.font = `600 22px ${BOLD_FONT}`;
-      ctx.fillText(LABEL[k], x + 22, 38);
-      ctx.fillStyle = k === RECOVERED ? SKY : COLOR[k]; ctx.font = `900 30px ${BLACK_FONT}`;
-      ctx.fillText(String(c[k]), x + 22, 72);
-      x += 168;
+      person(x, 46, k, 4);
+      ctx.fillStyle = MUTED; ctx.font = `400 22px ${FONT}`;
+      ctx.fillText(LABEL[k], x + 24, 38);
+      ctx.fillStyle = k === SICK ? ORANGE : INK; ctx.font = `700 32px ${FONT}`;
+      ctx.fillText(String(c[k]), x + 24, 74);
+      x += shown.length === 4 ? 172 : 190;
     }
   }
 
   function draw(r, frac) {
-    ctx.fillStyle = BLUE;
+    ctx.fillStyle = "#fff";
     ctx.fillRect(0, 0, W, H);
     header(r);
+    // once a day the new infections flash and fade; the figures themselves stay still
     const glow = r.day > 0 && !r.done ? Math.max(0, 1 - frac * 1.4) : 0;
 
     // links; friendships of students who stay in their rooms fade out
     ctx.lineWidth = 2;
     for (const [a, b] of links) {
       const cut = isolated(r, a) || isolated(r, b);
-      ctx.strokeStyle = cut ? "rgba(120,150,200,0.12)" : "rgba(120,150,200,0.42)";
+      ctx.strokeStyle = cut ? "rgba(122,148,181,0.12)" : "rgba(122,148,181,0.42)";
       ctx.beginPath(); ctx.moveTo(pos[a][0], pos[a][1]); ctx.lineTo(pos[b][0], pos[b][1]); ctx.stroke();
     }
-    if (glow > 0) {
-      ctx.strokeStyle = `rgba(253,198,5,${glow})`; ctx.lineWidth = 5;
+    if (glow > 0) {                        // the friendships that carried the flu today
+      ctx.strokeStyle = `rgba(238,120,28,${glow})`; ctx.lineWidth = 6;
       for (const [a, b] of r.via) {
         ctx.beginPath(); ctx.moveTo(pos[a][0], pos[a][1]); ctx.lineTo(pos[b][0], pos[b][1]); ctx.stroke();
       }
@@ -203,30 +212,31 @@
     // agents
     for (let i = 0; i < N; i++) {
       const [x, y] = pos[i], s = px[i];
-      if (glow > 0 && r.fresh.includes(i)) {
-        ctx.strokeStyle = `rgba(253,198,5,${glow})`; ctx.lineWidth = 3;
-        ctx.beginPath(); ctx.arc(x, y, 7 * s + 10 * (1 - glow), 0, 2 * Math.PI); ctx.stroke();
+      if (glow > 0 && r.fresh.includes(i)) {          // a ring opens around each new case
+        ctx.strokeStyle = `rgba(238,120,28,${glow})`; ctx.lineWidth = 4;
+        ctx.beginPath(); ctx.arc(x, y, 7 * s + 4 + 12 * (1 - glow), 0, 2 * Math.PI); ctx.stroke();
       }
-      if (isolated(r, i)) {
-        ctx.strokeStyle = YELLOW; ctx.lineWidth = 2;
+      if (isolated(r, i)) {                // stays in the room: a dark orange frame
+        ctx.strokeStyle = LOCK; ctx.lineWidth = 4;
         ctx.strokeRect(x - 5.5 * s, y - 7 * s, 11 * s, 14 * s);
       }
-      sprite(x, y, COLOR[r.st[i]], s);
+      person(x, y, r.st[i], s);
     }
 
     // chart: students in each state by day
     const { left, right, top, bottom } = CHART;
-    const span = Math.max(30, Math.ceil(r.day / 5) * 5);
+    const ghost = last && last !== r ? last : null;   // the previous finished run, for comparison
+    const span = Math.max(30, Math.ceil(Math.max(r.day, ghost ? ghost.day : 0) / 5) * 5);
     const X = t => left + (right - left) * t / span;
     const Y = v => bottom - (bottom - top) * v / N;
-    ctx.strokeStyle = "rgba(169,200,242,0.6)"; ctx.lineWidth = 2;
+    ctx.strokeStyle = SOFT; ctx.lineWidth = 2;
     ctx.beginPath(); ctx.moveTo(left, top); ctx.lineTo(left, bottom); ctx.lineTo(right, bottom); ctx.stroke();
-    ctx.font = `600 24px ${BOLD_FONT}`;
-    ctx.fillStyle = SKY;
+    ctx.font = `400 22px ${FONT}`;
+    ctx.fillStyle = MUTED;
     ctx.textAlign = "right"; ctx.textBaseline = "middle";
     for (const v of [0, N / 2, N]) {
       ctx.fillText(String(v), left - 12, Y(v));
-      if (v) { ctx.strokeStyle = "rgba(169,200,242,0.15)"; ctx.lineWidth = 1;
+      if (v) { ctx.strokeStyle = "#EEF2F7"; ctx.lineWidth = 1;
                ctx.beginPath(); ctx.moveTo(left, Y(v)); ctx.lineTo(right, Y(v)); ctx.stroke(); }
     }
     ctx.textAlign = "center"; ctx.textBaseline = "top";
@@ -235,6 +245,17 @@
     ctx.fillText("студентів", left - 12, top - 12);
     ctx.textAlign = "right"; ctx.textBaseline = "top";
     ctx.fillText("день", right, bottom + 38);
+
+    // previous run: its sick curve, dashed and faint, with a label
+    if (ghost) {
+      ctx.save(); ctx.setLineDash([10, 8]);
+      ctx.strokeStyle = "rgba(238,120,28,0.6)"; ctx.lineWidth = 4;
+      ctx.beginPath();
+      ghost.hist.forEach((c, t) => (t ? ctx.lineTo(X(t), Y(c[SICK])) : ctx.moveTo(X(t), Y(c[SICK]))));
+      ctx.stroke(); ctx.restore();
+      ctx.textAlign = "right"; ctx.textBaseline = "bottom"; ctx.fillStyle = MUTED; ctx.font = `400 20px ${FONT}`;
+      ctx.fillText(`пунктир – хворі в попередньому прогоні («${POLICY_NAME[ghost.policy]}»)`, right, top - 12);
+    }
 
     // the line grows from yesterday to today while the day plays
     const upto = r.day === 0 ? 0 : r.done ? r.day : Math.min(r.day, r.day - 1 + frac);
@@ -245,13 +266,13 @@
       const t0 = Math.floor(upto), f = upto - t0;
       if (f > 0 && t0 + 1 < r.hist.length)
         pts.push([upto, r.hist[t0][k] + f * (r.hist[t0 + 1][k] - r.hist[t0][k])]);
-      ctx.strokeStyle = COLOR[k]; ctx.lineWidth = k === SICK ? 6 : 4; ctx.lineJoin = "round";
+      ctx.strokeStyle = LINE_COLOR[k]; ctx.lineWidth = k === SICK ? 7 : 4.5; ctx.lineJoin = "round";
       ctx.beginPath();
       pts.forEach(([t, v], n) => (n ? ctx.lineTo(X(t), Y(v)) : ctx.moveTo(X(t), Y(v))));
       ctx.stroke();
       const [lt, lv] = pts[pts.length - 1];
-      ctx.fillStyle = COLOR[k];
-      ctx.beginPath(); ctx.arc(X(lt), Y(lv), 5, 0, 2 * Math.PI); ctx.fill();
+      ctx.fillStyle = LINE_COLOR[k];
+      ctx.beginPath(); ctx.arc(X(lt), Y(lv), k === SICK ? 7 : 5, 0, 2 * Math.PI); ctx.fill();
     }
 
     if (r.done) result(r);
@@ -269,23 +290,26 @@
   function result(r) {
     const ill = r.hist[r.day][RECOVERED];
     const bx = 150, by = 225, bw = W - 300, bh = 250;
-    ctx.fillStyle = "rgba(1,40,95,0.92)";
-    ctx.beginPath(); ctx.roundRect(bx, by, bw, bh, 18); ctx.fill();
-    ctx.strokeStyle = YELLOW; ctx.lineWidth = 3; ctx.stroke();
+    ctx.fillStyle = "rgba(255,255,255,0.95)";
+    ctx.beginPath(); ctx.roundRect(bx, by, bw, bh, 6); ctx.fill();
+    ctx.strokeStyle = BLUE; ctx.lineWidth = 2; ctx.stroke();
     ctx.textAlign = "center"; ctx.textBaseline = "alphabetic";
-    ctx.fillStyle = YELLOW; ctx.font = `900 50px ${BLACK_FONT}`;
+    ctx.fillStyle = BLUE; ctx.font = `700 46px ${FONT}`;
     ctx.fillText(`Захворіли ${ill} з ${N}`, W / 2, by + 74);
-    ctx.fillStyle = "#fff"; ctx.font = `600 26px ${BOLD_FONT}`;
+    ctx.fillStyle = INK; ctx.font = `400 25px ${FONT}`;
     ctx.fillText(`Найбільше хворих одночасно: ${r.peak}`, W / 2, by + 122);
     ctx.fillText(`Спалах тривав ${r.day} ${days(r.day)}`, W / 2, by + 162);
-    ctx.fillStyle = SKY; ctx.font = `600 22px ${BOLD_FONT}`;
+    ctx.fillStyle = MUTED; ctx.font = `400 21px ${FONT}`;
     ctx.fillText("Натисніть ще раз: кожен прогін трохи інший", W / 2, by + 212);
   }
 
   // ---------- page wiring ----------
   const buttons = [...root.querySelectorAll("[data-policy]")];
 
+  let started = false;
+  let last = null;                      // the last run that finished
   function start(policy) {
+    started = true;
     buttons.forEach(b => b.setAttribute("aria-pressed", String(b.dataset.policy === policy)));
     const r = newRun(policy);
     run = r;
@@ -294,7 +318,7 @@
       if (run !== r) return;             // another button was pressed
       let frac = (now - r.t0) / MS_PER_DAY;
       if (frac >= 1) {
-        if (r.done) { draw(r, 1); run = null; return; }
+        if (r.done) { last = r; draw(r, 1); run = null; return; }
         step(r);
         r.t0 = now; frac = 0;
       }
@@ -308,6 +332,8 @@
   // first frame; the baseline run starts once the model scrolls into view
   // (not at all for visitors who asked for less motion)
   draw(newRun("none"), 0);
+  // redraw the first frame once Montserrat has loaded (the canvas cannot reflow by itself)
+  if (document.fonts) document.fonts.load(`700 46px ${FONT}`).then(() => { if (!started) draw(newRun("none"), 0); });
   if (!matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObserver" in window) {
     const io = new IntersectionObserver(es => {
       if (es.some(e => e.isIntersecting)) { io.disconnect(); if (!run) start("none"); }

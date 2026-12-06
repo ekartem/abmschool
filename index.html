@@ -5,7 +5,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Зимова школа з агентного моделювання · Житомир, 21–24 січня 2027</title>
-<meta name="description" content="Чотири дні, одна модель, одна реальна проблема. Змішані команди студентів гуманітарних та соціальних наук і технічних наук будують агентну модель на власних даних. Житомирська політехніка, Житомир, 21–24 січня 2027 року.">
+<meta name="description" content="Чотири дні, одна модель, одна реальна проблема. Змішані команди студентів гуманітарних та соціальних спеціальностей і технічних спеціальностей будують агентну модель на власних даних. Житомирська політехніка, Житомир, 21–24 січня 2027 року.">
 <link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
@@ -24,17 +24,16 @@
   <div>
     <div class="kicker">ЖИТОМИРСЬКА ПОЛІТЕХНІКА · 21–24 СІЧНЯ 2027</div>
     <h1>Зимова школа з агентного моделювання</h1>
-    <p class="lead">Змішані команди студентів гуманітарних та соціальних наук і технічних наук беруть ситуацію з університетського або міського життя, збирають власні дані, будують агентну модель і показують журі, що в цій ситуації можна змінити.</p>
+    <p class="lead">Змішані команди студентів гуманітарних та соціальних спеціальностей і технічних спеціальностей беруть ситуацію з університетського або міського життя, збирають власні дані, будують агентну модель і показують журі, що в цій ситуації можна змінити.</p>
     <div class="btns">
       <a class="btn" href="register.html">Зареєструватися</a>
       <a class="btn ghost" href="program.html">Програма</a>
     </div>
-    <p class="note" style="color:var(--sky)">Реєструйтесь до 18 січня.</p>
+    <p class="note">Реєструйтесь до 18 січня.</p>
   </div>
-  <svg class="agents" data-cols="6" data-rows="6" data-px="8" data-gx="22" data-gy="20"
-       data-ox="0.85" data-oy="0.8" data-reach="0.75" data-seed="11"
-       data-color="#A9C8F2" data-on="#FDC605" data-alpha="0.5" data-links="1"
-       role="img" aria-label="Група агентів, частина з них уже діє"></svg>
+  <svg class="agents" data-n="70" data-w="520" data-h="440"
+       data-ox="0.82" data-oy="0.78" data-reach="0.5" data-seed="11"
+       role="img" aria-label="Мережа агентів: від одного кута мережею поширюється зміна"></svg>
 </div></section>
 
 <div class="facts"><div class="wrap">
@@ -55,12 +54,12 @@
       </ul>
       <h3 class="abm-h">Приклад: грип у гуртожитку</h3>
       <ol class="abm-steps">
-        <li><b>Агенти.</b> 84 студенти: здорові, хворі, перехворілі.</li>
+        <li><b>Агенти.</b> 84 студенти: здорові, хворі й ті, хто одужав.</li>
         <li><b>Середовище.</b> Лінії – дружба. У популярних студентів (великі фігурки) десять і більше друзів.</li>
         <li><b>Правила.</b> Хворий щодня заражає кожного друга з шансом 1 із 6, а за 5 днів одужує і більше не хворіє.</li>
         <li><b>Результат.</b> Криву під моделлю ніхто не задавав: вона виникла з правил.</li>
       </ol>
-      <p class="abm-try">Кнопки над моделлю перевіряють два рішення: хворі з четвертого дня сидять у кімнаті або третину студентів щеплено.</p>
+      <p class="abm-try">Кнопки над моделлю перевіряють два рішення: хворі з четвертого дня сидять у кімнаті або третину студентів щеплено. Пунктир на графіку – попередній прогін, щоб було з чим порівняти.</p>
     </div>
     <div class="abm-demo" id="abm-demo">
       <div class="abm-btns" role="group" aria-label="Що робимо з грипом">
@@ -68,7 +67,7 @@
         <button type="button" data-policy="room" aria-pressed="false">Хворі сидять у кімнаті</button>
         <button type="button" data-policy="vacc" aria-pressed="false">Щеплення третини</button>
       </div>
-      <canvas role="img" aria-label="Агентна модель: грип поширюється мережею друзів у гуртожитку від одного хворого студента, під моделлю крива кількості здорових, хворих і тих, хто перехворів"></canvas>
+      <canvas role="img" aria-label="Агентна модель: грип поширюється мережею друзів у гуртожитку від одного хворого студента, під моделлю крива кількості здорових, хворих і тих, хто одужав"></canvas>
     </div>
   </div>
 </div></section>
@@ -76,18 +75,18 @@
 <section class="paper"><div class="wrap">
   <h2>Викладачі</h2>
   <div class="lect-grid">
-    <button type="button" class="lect lect-card" data-id="pugachova"><img src="assets/people/pugachova.jpg" alt=""><b>Олена Пугачова</b><span>Кафедра соціології, НаУКМА</span></button>
-    <button type="button" class="lect lect-card" data-id="serdyuk"><img src="assets/people/serdyuk.jpg" alt=""><b>Артем Сердюк</b><span>Доктор філософії з соціології, Житомирська політехніка</span></button>
-    <button type="button" class="lect lect-card" data-id="moskalyk"><img src="assets/people/moskalyk.jpg" alt=""><b>Дмитро Москалик</b><span>Архітектор ПЗ, Sana Commerce; Житомирська політехніка</span></button>
-    <button type="button" class="lect lect-card" data-id="antoniuk"><img src="assets/people/antoniuk.jpg" alt=""><b>Дмитро Антонюк</b><span>Засновник софтверних компаній; Житомирська політехніка</span></button>
-    <button type="button" class="lect lect-card" data-id="semenchuk"><img src="assets/people/semenchuk.jpg" alt=""><b>Максим Семенчук</b><span>Дослідник і соціальний підприємець</span></button>
+    <button type="button" class="lect lect-card" data-id="pugachova"><img src="assets/people/pugachova.jpg" alt=""><b>Олена Пугачова</b><span>НаУКМА</span></button>
+    <button type="button" class="lect lect-card" data-id="serdyuk"><img src="assets/people/serdyuk.jpg" alt=""><b>Артем Сердюк</b><span>Житомирська політехніка</span></button>
+    <button type="button" class="lect lect-card" data-id="moskalyk"><img src="assets/people/moskalyk.jpg" alt=""><b>Дмитро Москалик</b><span>Sana Commerce; Житомирська політехніка</span></button>
+    <button type="button" class="lect lect-card" data-id="antoniuk"><img src="assets/people/antoniuk.jpg" alt=""><b>Дмитро Антонюк</b><span>Житомирська політехніка</span></button>
+    <button type="button" class="lect lect-card" data-id="semenchuk"><img src="assets/people/semenchuk.jpg" alt=""><b>Максим Семенчук</b><span>Web3 Institute</span></button>
   </div>
 </div></section>
 
-<section class="pale"><div class="wrap">
+<section><div class="wrap">
   <h2>Програма школи</h2>
   <p style="margin-bottom:24px;max-width:46em">Щодня спершу заняття, потім робота в командах.</p>
-  <div class="grid g4">
+  <div class="grid timeline">
     <div class="card"><span class="n day">Четвер · 21.01</span><h3>Від проблеми до каркаса моделі</h3><p>Питання, гіпотези, польові дані, каркас моделі.</p></div>
     <div class="card"><span class="n day">П'ятниця · 22.01</span><h3>Від механізмів до відкаліброваної моделі</h3><p>Правила поведінки, перевірка коду, калібрування.</p></div>
     <div class="card"><span class="n day">Субота · 23.01</span><h3>Від моделі до сценарних експериментів</h3><p>Сценарії «що буде, якщо…», серії прогонів.</p></div>
@@ -102,27 +101,25 @@
       <li><b>Сніг, п'ятниця і доставка.</b> У негоду замовлень більшає саме тоді, коли кур'єри їдуть повільніше: від чого залежить, чи затримка мине за пів години, чи черга триматиметься весь вечір?</li>
     </ul>
   </div>
-  <div class="btns"><a class="btn" href="program.html" style="background:var(--blue);color:#fff">Повна програма</a><a class="btn" href="topics.html">Усі теми</a></div>
+  <div class="btns"><a class="btn" href="program.html">Повна програма</a><a class="btn ghost" href="topics.html">Усі теми</a></div>
 </div></section>
 
-<section class="paper"><div class="wrap">
-  <h2 id="roles">Чи це для мене?</h2>
+<section style="border-top:1px solid var(--line)"><div class="wrap">
+  <h2 id="roles">Чи варто мені взяти участь?</h2>
   <div class="grid g3">
     <div class="card"><h3>Будь-який студент</h3><p>Участь може взяти студент Житомирської політехніки будь-якої спеціальності і будь-якого курсу.</p></div>
     <div class="card"><h3>Досвід не потрібен</h3><p>Не обов'язково вміти програмувати чи знати соціологію. Основи агентного моделювання пояснять на заняттях.</p></div>
-    <div class="card"><h3>Змішані команди</h3><p>Студенти гуманітарних і соціальних наук з'ясовують, як люди ухвалюють рішення, а студенти технічних наук перетворюють це на модель. <a href="register.html#who-does-what">Хто що робить</a></p></div>
+    <div class="card"><h3>Змішані команди</h3><p>Студенти гуманітарних і соціальних спеціальностей з'ясовують, як люди ухвалюють рішення, а студенти технічних спеціальностей перетворюють це на модель. <a href="register.html#who-does-what">Хто що робить</a></p></div>
     <div class="card alt"><h3>Повний цикл дослідження</h3><p>Від питання і власних польових даних до моделі, експериментів і висновків перед журі.</p></div>
-    <div class="card alt"><h3>Публікація</h3><p>Найкращі роботи можна подати як тези або статтю разом із викладачем.</p></div>
+    <div class="card alt"><h3>Публікація</h3><p>Найкращі роботи можна опублікувати як тези або статтю.</p></div>
     <div class="card alt"><h3>Кредити ECTS*</h3><p>Участь можна подати на зарахування як неформальну освіту за положенням університету.</p></div>
   </div>
   <p class="note">* Умови уточнюємо.</p>
 </div></section>
 
-<section class="hero" style="padding:56px 0"><div class="wrap" style="grid-template-columns:1fr">
-  <div>
-    <h2 style="color:#fff">Реєструйтесь до 18 січня</h2>
-    <div class="btns" style="margin-top:8px"><a class="btn" href="register.html">Зареєструватися</a></div>
-  </div>
+<section class="band"><div class="wrap">
+  <h2>Реєструйтесь до 18 січня</h2>
+  <a class="btn" href="register.html">Зареєструватися</a>
 </div></section>
 
 <footer class="foot"><div class="wrap">
