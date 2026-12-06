@@ -2,6 +2,7 @@
 <html lang="uk">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Реєстрація · Зимова школа з агентного моделювання</title>
 <link rel="stylesheet" href="assets/site.css">
@@ -55,7 +56,7 @@
   <h2>Часті запитання</h2>
   <details id="signin">
     <summary>Анкета просить увійти в Google або каже «Потрібен дозвіл». Що робити?</summary>
-    <p>Анкету можна заповнити лише з університетського акаунта Google. На комп'ютері натисніть на значок профілю у правому верхньому куті форми і виберіть університетський акаунт або додайте його. На телефоні відкрийте посилання у браузері (Chrome або Safari), а не всередині WhatsApp чи Telegram, і так само перемкніться на університетський акаунт. Якщо все одно не виходить, напишіть нам: <a href="mailto:kipz_sai@ztu.edu.ua">kipz_sai@ztu.edu.ua</a>.</p>
+    <p>Анкету можна заповнити лише з університетського акаунта Google. На комп'ютері натисніть на значок профілю у правому верхньому куті форми і виберіть університетський акаунт або додайте його. На телефоні відкрийте посилання у браузері (Chrome або Safari), а не всередині WhatsApp чи Telegram, і так само перемкніться на університетський акаунт. Якщо все одно не виходить, напишіть нам: <a class="mail" data-u="kipz_sai" data-d="ztu.edu.ua">kipz_sai [at] ztu.edu.ua</a>.</p>
   </details>
   <details>
     <summary>Хто може взяти участь?</summary>
@@ -106,25 +107,18 @@
 <section><div class="wrap">
   <h2>Контакти</h2>
   <p>Артем Сердюк, СоціоЛаб, Житомирська політехніка<br>
-  <a href="mailto:kipz_sai@ztu.edu.ua">kipz_sai@ztu.edu.ua</a></p>
+  <a class="mail" data-u="kipz_sai" data-d="ztu.edu.ua">kipz_sai [at] ztu.edu.ua</a></p>
 </div></section>
 
 <footer class="foot"><div class="wrap">
   <div>
     <b style="color:#fff">Зимова школа з агентного моделювання</b><br>
     СоціоЛаб · Державний університет «Житомирська політехніка»<br>
-    Запитання: Артем Сердюк, <a href="mailto:kipz_sai@ztu.edu.ua">kipz_sai@ztu.edu.ua</a>
+    Запитання: Артем Сердюк, <a class="mail" data-u="kipz_sai" data-d="ztu.edu.ua">kipz_sai [at] ztu.edu.ua</a>
   </div>
   <span class="logo-links"><img class="logos" src="assets/logos_row_white.png" alt=""><a class="l1" href="https://ztu.edu.ua/department/59.html" target="_blank" rel="noopener" aria-label="Факультет національної безпеки, права та міжнародних відносин"></a><a class="l2" href="https://ztu.edu.ua/department/3.html" target="_blank" rel="noopener" aria-label="Факультет інформаційно-комп'ютерних технологій"></a></span>
 </div></footer>
 
-<script>
-  // a link to a FAQ answer (#signin, #who-does-what) opens that answer
-  function openSignin() {
-    const d = location.hash && document.querySelector("details" + location.hash);
-    if (d) d.open = true;
-  }
-  window.addEventListener("hashchange", openSignin); openSignin();
-</script>
+<script src="assets/site.js"></script>
 </body>
 </html>
