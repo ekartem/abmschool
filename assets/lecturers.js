@@ -44,6 +44,13 @@
       bio: "Працює на перетині громадянських технологій, відкритих даних і науки про складні системи; досліджує, як співпрацюють територіальні громади України. Працював з Міністерством цифрової трансформації, Web3 Institute та Support Ukraine Now.",
       links: [["https://www.maxsemenchuk.com/", "Особистий сайт"]],
     },
+    kovalevsky: {
+      name: "В'ячеслав Ковалевський",
+      photo: "assets/people/kovalevsky.jpg",
+      role: "Доктор філософії з інженерії програмного забезпечення, доцент кафедри інженерії програмного забезпечення (викладач-практик), Житомирська політехніка",
+      bio: "Архітектор інфраструктури в Sana Commerce. В ІТ з 2006 року: починав системним адміністратором в ISM Ukraine.",
+      links: [["https://ztu.edu.ua/teacher/692.html", ZTU], ["https://www.linkedin.com/in/slavakovalevsky/", "LinkedIn"]],
+    },
   };
 
   const dlg = document.getElementById("bio");
@@ -59,6 +66,8 @@
       if (p.photo) {
         ph.innerHTML = "";
         const img = document.createElement("img");
+        // a missing photo file falls back to initials
+        img.onerror = () => { ph.textContent = initials(p.name); };
         img.src = p.photo; img.alt = p.name;
         ph.appendChild(img);
       } else {
