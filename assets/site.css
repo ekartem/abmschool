@@ -242,12 +242,23 @@ dialog#bio .b-close {
 }
 
 /* ---------- topics ---------- */
-.topic { border-top: 2px solid var(--blue); padding-top: 16px; }
-.topic h3 { font-size: 20px; }
-.topic dl { display: grid; grid-template-columns: 120px 1fr; gap: 6px 14px; margin-top: 14px; font-size: 15px; }
-.topic dt { font-weight: 700; color: var(--muted); }
+/* one topic = a line with title and question; model, data and solution open on click */
+section:has(> .wrap > .topics) { padding: 48px 0; }
+section:has(> .wrap > .topics) h2 { margin-bottom: 14px; }
+details.topic { border-top: 1px solid var(--sky); border-bottom: 0; padding: 0; }
+.topics details.topic:first-child { border-top: 2px solid var(--blue); }
+.topic summary { display: grid; grid-template-columns: 34px 1fr 28px; align-items: baseline; padding: 14px 0; cursor: pointer; list-style: none; }
+.topic summary::-webkit-details-marker { display: none; }
+.topic summary::after { content: "+"; position: static; grid-column: 3; grid-row: 1; text-align: right; font-size: 22px; line-height: 1; color: var(--blue); }
+.topic[open] summary::after { content: "–"; }
+.topic .tn { grid-column: 1; grid-row: 1; font-size: 14px; font-weight: 700; color: var(--soft); }
+.topic h3 { grid-column: 2; grid-row: 1; font-size: 19px; margin: 0; }
+.topic .td { grid-column: 2; margin-top: 2px; font-size: 15.5px; font-weight: 400; color: var(--blue-deep); }
+.topic summary:hover h3, .topic summary:focus-visible h3 { text-decoration: underline; }
+.topic dl { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 28px; margin: 0 28px 0 34px; padding-bottom: 18px; }
+.topic dt { font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin-bottom: 1px; }
+.topic dd { margin: 0; font-size: 14.5px; line-height: 1.5; color: var(--ink); }
 .chip { display: inline-block; border: 1px solid var(--sky); border-radius: 3px; padding: 0 8px; font-size: 13.5px; margin: 2px 4px 2px 0; color: var(--blue); }
-.topic > .chip:first-child { border: 0; padding: 0; margin: 0 0 4px; font-weight: 700; color: var(--muted); }   /* topic number: plain text */
 
 /* ---------- table of steps ---------- */
 table.steps { width: 100%; border-collapse: collapse; font-size: 15.5px; background: #fff; }
@@ -276,6 +287,7 @@ details p { margin-top: 10px; max-width: 50em; }
 
 /* ---------- small screens ---------- */
 @media (max-width: 860px) {
+  .topic dl { grid-template-columns: 1fr; gap: 8px; }
   .hero .wrap { grid-template-columns: 1fr; }
   .hero .agents { max-width: 360px; }
   .facts .wrap, .g4 { grid-template-columns: repeat(2, 1fr); }
@@ -293,6 +305,8 @@ details p { margin-top: 10px; max-width: 50em; }
   table.sched tr.studio { background: var(--pale); }
 }
 @media (max-width: 600px) {
+  .topic summary { grid-template-columns: 26px 1fr 24px; }
+  .topic dl { margin-left: 26px; margin-right: 0; }
   body { font-size: 15.5px; }
   .wrap { padding: 0 20px; }
   section { padding: 48px 0; }
@@ -304,8 +318,6 @@ details p { margin-top: 10px; max-width: 50em; }
   .top nav { gap: 16px; }
   .top nav a { font-size: 14px; }
   table.sched td.t { width: auto; }
-  .topic dl { grid-template-columns: 1fr; }
-  .topic dt { margin-top: 6px; }
   table.steps { font-size: 14.5px; }
   table.steps th, table.steps td { padding: 10px 8px; }
   table.steps td:first-child { white-space: normal; }
