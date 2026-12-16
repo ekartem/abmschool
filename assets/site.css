@@ -28,6 +28,9 @@
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html { scroll-behavior: smooth; }
 [id] { scroll-margin-top: 96px; }   /* anchors land below the sticky header */
+/* below 1100px the header wraps to two rows; at 600px and less it is not sticky */
+@media (max-width: 1100px) { [id] { scroll-margin-top: 132px; } }
+@media (max-width: 600px) { [id] { scroll-margin-top: 16px; } }
 body {
   font-family: Montserrat, "Segoe UI", system-ui, sans-serif;
   font-size: 16px; line-height: 1.65; color: var(--ink); background: #fff;
@@ -279,6 +282,140 @@ details p { margin-top: 10px; max-width: 50em; }
 /* placeholder still to be filled in */
 .ph { background: rgba(238, 120, 28, .22); padding: 0 4px; }
 
+/* ---------- starter courses (courses.html, course-*.html) ---------- */
+/* one course = one page: one collapsed .lesson per topic */
+.course { max-width: 860px; }
+.toc ol { list-style: none; counter-reset: t; border-top: 2px solid var(--blue); }
+.toc li { counter-increment: t; border-bottom: 1px solid var(--line); }
+.toc a { display: grid; grid-template-columns: 34px 1fr; align-items: baseline; padding: 10px 0; text-decoration: none; font-weight: 700; }
+.toc a::before { content: counter(t); font-size: 14px; color: var(--soft); }
+.toc a:hover { text-decoration: underline; }
+/* a topic is collapsed until clicked:
+   <details class="lesson" id="t1">
+     <summary><span class="num">Тема 1</span><h2>…</h2><p class="goal">…</p></summary>
+     <div class="lesson-body">…</div>
+   </details>
+   assets/course.js opens the topic a link points to and runs the tests */
+.lesson-tools { display: flex; justify-content: flex-end; margin-bottom: 10px; }
+.lesson-tools button { font: inherit; font-size: 14px; font-weight: 700; color: var(--blue); background: none; border: 0; border-bottom: 1px solid var(--blue); padding: 0 0 2px; cursor: pointer; }
+.lesson-tools button:hover { color: var(--ink); border-bottom-color: var(--ink); }
+details.lesson { padding: 0; border-top: 1px solid var(--sky); }
+details.lesson:first-of-type { border-top: 2px solid var(--blue); }
+details.lesson:last-of-type { border-bottom: 1px solid var(--sky); }
+details.lesson > summary { display: block; padding: 18px 44px 18px 0; font-size: inherit; font-weight: 400; color: var(--ink); }
+details.lesson > summary::after { top: 32px; right: 4px; font-size: 28px; line-height: 1; font-weight: 700; }
+details.lesson > summary h2 { margin: 0; font-size: clamp(21px, 2.8vw, 27px); }
+details.lesson > summary .goal { margin-top: 6px; max-width: none; font-size: 15.5px; color: var(--blue-deep); }
+details.lesson > summary:hover h2 { text-decoration: underline; }
+/* a closed answer inside an open topic keeps its plus sign */
+details.lesson[open] details:not([open]) > summary::after { content: "+"; }
+/* an open topic: a narrow column for reading, pictures at full width, air between blocks */
+.lesson-body { padding: 10px 0 72px; font-size: 17px; line-height: 1.7; }
+.lesson-body > p, .lesson-body > ul, .lesson-body > ol, .lesson-body > h3, .lesson-body > .formula,
+.lesson-body > .key, .lesson-body > details, .lesson-body > .ai, .practice > section { max-width: 680px; }
+.lesson-body p + p { margin-top: 16px; }
+.lesson-body > :first-child { margin-top: 0; }
+.lesson .num { display: block; font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
+/* the earlier, always open form of a topic */
+article.lesson { padding-top: 60px; }
+article.lesson h2 { margin-bottom: 12px; }
+article.lesson .goal { font-size: 17px; color: var(--blue-deep); }
+.lesson h3 { margin-top: 44px; margin-bottom: 10px; font-size: 20px; }
+.lesson ol, .lesson ul:not(.list) { margin: 10px 0 10px 24px; }
+.lesson li + li { margin-top: 4px; }
+.lesson figure { margin: 36px 0; }
+.lesson figcaption { font-size: 14px; color: var(--muted); margin-top: 6px; }
+/* a rule in words: variables in italic blue */
+.formula { background: var(--pale); border-left: 3px solid var(--blue); padding: 14px 18px; margin: 14px 0; font-family: Georgia, "Times New Roman", serif; font-size: 17px; }
+.formula i { color: var(--blue); }
+pre.code { background: var(--pale); border-radius: 3px; padding: 14px 18px; margin: 14px 0; overflow-x: auto; font-family: Consolas, "Courier New", monospace; font-size: 14.5px; line-height: 1.55; }
+.lesson code { font-family: Consolas, "Courier New", monospace; background: var(--pale); padding: 1px 6px; border-radius: 3px; font-size: .94em; }
+pre.code code { background: none; padding: 0; font-size: inherit; }
+/* the same step done with an AI assistant */
+.ai { border: 1px solid var(--sky); border-radius: 4px; padding: 14px 18px; margin: 16px 0; font-size: 15.5px; }
+.ai > b:first-child { display: block; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
+/* self-check: the question is visible, the answer opens on click */
+.lesson details.check { padding: 12px 0; }
+.lesson h3 + details.check { margin-top: 10px; }
+.lesson details.check summary { font-size: 16px; }
+.lesson details.check:not(:has(+ details.check)) { border-bottom: 1px solid var(--line); }
+/* the example that opens a topic: a picture beside a few lines of text
+   <div class="example"><figure>…svg…</figure><div><span class="num">Приклад</span><p>…</p></div></div> */
+.example { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 40px; align-items: center; margin: 12px 0 40px; }
+.example > figure { margin: 0; }
+.example svg, .example img { display: block; width: 100%; height: auto; }
+/* the one sentence to take away from the topic */
+.rule, .key { margin: 28px 0; max-width: 680px; font-size: 19px; line-height: 1.5; font-weight: 700; color: var(--blue); }
+/* a weak and a repaired formulation as two plain rows:
+   <dl class="pairs"><div><dt>Було</dt><dd>…</dd></div><div><dt>Стало</dt><dd>…</dd></div></dl> */
+dl.pairs { max-width: 680px; margin: 22px 0 10px; border-top: 1px solid var(--line); }
+dl.pairs > div { display: grid; grid-template-columns: 84px 1fr; gap: 16px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+dl.pairs dt { padding-top: 5px; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--blue); }
+dl.pairs dd { margin: 0; }
+dl.pairs > div:first-child dd { color: var(--muted); }
+.lesson-body > dl.pairs + p { margin-top: 8px; }
+/* detail a reader may skip: <details class="more"><summary>Докладніше</summary>…</details> */
+.lesson-body > details.more { margin-top: 28px; padding: 10px 0; }
+details.more > summary { font-size: 15px; }
+/* practice at the end of a topic: three tabs, all closed until clicked
+   <div class="practice">
+     <section data-tab="Тест">…quiz…</section>
+     <section data-tab="Перевірте себе">…details.check…</section>
+     <section data-tab="Обговоріть із ШІ">…ul.discuss, .prompt…</section>
+   </div> */
+.practice { margin-top: 56px; max-width: 680px; }
+.practice > h3 { margin: 0 0 12px; }
+.practice > section::before { content: attr(data-tab); display: block; margin: 36px 0 10px; font-size: 20px; font-weight: 700; color: var(--blue); }
+.practice.rows > section::before { display: none; }
+.practice.rows > section { padding: 2px 0 30px; }
+/* one row per kind of practice: an action in words, what is inside, and the same "+" as everywhere else */
+.practice-row { display: flex; align-items: baseline; gap: 12px; width: 100%; padding: 14px 4px 14px 0; font: inherit; font-size: 17px; text-align: left; color: var(--ink); background: none; border: 0; border-top: 1px solid var(--line); cursor: pointer; }
+.practice-row b { color: var(--blue); }
+.practice-row span { flex: 1; font-size: 15px; color: var(--muted); }
+.practice-row::after { content: "+"; font-size: 22px; line-height: 1; font-weight: 700; color: var(--blue); }
+.practice-row[aria-expanded="true"]::after { content: "–"; }
+.practice-row:hover b { text-decoration: underline; text-underline-offset: 4px; }
+.practice.rows { border-bottom: 1px solid var(--line); }
+.practice + .src { margin-top: 40px; }
+/* test: one right answer, the explanation appears after a choice
+   <div class="quiz"><fieldset class="q"><legend>Питання?</legend>
+     <label><input type="radio" name="t1q1"> Варіант</label>
+     <label><input type="radio" name="t1q1" data-ok> Правильний варіант</label>
+     <p class="why" hidden>Пояснення.</p></fieldset></div> */
+.quiz { margin-top: 10px; }
+.quiz .q { border: 0; border-top: 1px solid var(--line); padding: 14px 0 12px; margin: 0; min-width: 0; }
+.quiz .q:last-child { border-bottom: 1px solid var(--line); }
+.quiz legend { float: left; width: 100%; padding: 0; margin-bottom: 8px; font-weight: 700; color: var(--blue); }
+.quiz label { clear: both; display: flex; gap: 10px; align-items: baseline; padding: 6px 10px; margin: 2px 0; border-radius: 3px; cursor: pointer; }
+.quiz label:hover { background: var(--pale); }
+.quiz input { flex: none; accent-color: var(--blue); }
+.quiz label.right { background: var(--pale); box-shadow: inset 3px 0 0 var(--blue); font-weight: 700; }
+.quiz label.wrong { box-shadow: inset 3px 0 0 var(--accent); }
+.quiz label.right::after, .quiz label.wrong::after { margin-left: auto; padding-left: 10px; font-weight: 700; }
+.quiz label.right::after { content: "✓"; color: var(--blue); }
+.quiz label.wrong::after { content: "✗"; color: var(--accent); }
+.quiz .why { margin: 8px 0 0 10px; font-size: 15px; color: var(--blue-deep); }
+/* topics to think over or to talk through with an AI assistant */
+.lesson ul.discuss { list-style: none; margin: 10px 0; }
+.lesson ul.discuss li { border-left: 3px solid var(--sky); padding: 4px 0 4px 14px; margin: 10px 0; }
+.prompt { background: var(--pale); border-radius: 3px; padding: 14px 18px; margin: 14px 0; font-size: 15px; }
+.prompt button.copy { font: inherit; font-size: 14px; font-weight: 700; margin-top: 10px; color: var(--blue); background: #fff; border: 1px solid var(--blue); border-radius: 3px; padding: 6px 12px; cursor: pointer; }
+.prompt button.copy:hover { background: var(--pale); }
+/* an interactive model or an animated figure inside a topic */
+.sim { border: 1px solid var(--line); border-radius: 4px; padding: 20px; }
+.sim canvas, .sim svg { display: block; width: 100%; height: auto; }
+.sim-controls { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; margin-bottom: 12px; font-size: 14.5px; }
+.sim-controls button { font: inherit; font-size: 14px; font-weight: 700; color: var(--blue); background: #fff; border: 1px solid var(--blue); border-radius: 3px; padding: 8px 12px; cursor: pointer; }
+.sim-controls button:hover { background: var(--pale); }
+.sim-controls button[aria-pressed="true"] { background: var(--blue); color: #fff; }
+.sim-controls label { display: flex; gap: 8px; align-items: center; }
+.sim-controls input[type="range"] { accent-color: var(--blue); }
+.sim-out { font-size: 14.5px; color: var(--blue-deep); margin-top: 10px; min-height: 1.6em; }
+.src { font-size: 14px; color: var(--muted); margin-top: 14px; padding-left: 1.6em; text-indent: -1.6em; }
+a.video { display: block; border-top: 2px solid var(--blue); padding: 12px 0; margin: 18px 0; text-decoration: none; font-weight: 700; }
+a.video span { display: block; font-weight: 400; font-size: 14px; color: var(--muted); }
+.course-next { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; margin-top: 60px; padding-top: 20px; border-top: 1px solid var(--ink); }
+
 /* ---------- footer ---------- */
 .foot { background: var(--blue); color: var(--line); padding: 36px 0; font-size: 14px; border-top: 1px solid rgba(255, 255, 255, .18); }
 .foot .wrap { display: flex; justify-content: space-between; gap: 30px; flex-wrap: wrap; align-items: center; }
@@ -288,6 +425,7 @@ details p { margin-top: 10px; max-width: 50em; }
 /* ---------- small screens ---------- */
 @media (max-width: 860px) {
   .topic dl { grid-template-columns: 1fr; gap: 8px; }
+  .example { grid-template-columns: 1fr; gap: 20px; }
   .hero .wrap { grid-template-columns: 1fr; }
   .hero .agents { max-width: 360px; }
   .facts .wrap, .g4 { grid-template-columns: repeat(2, 1fr); }
@@ -308,6 +446,11 @@ details p { margin-top: 10px; max-width: 50em; }
   .topic summary { grid-template-columns: 26px 1fr 24px; }
   .topic dl { margin-left: 26px; margin-right: 0; }
   body { font-size: 15.5px; }
+  .lesson-body { font-size: 16px; padding-bottom: 52px; }
+  .practice-row { display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; }
+  .practice-row span { grid-column: 1; grid-row: 2; }
+  .practice-row::after { grid-column: 2; grid-row: 1; }
+  dl.pairs > div { grid-template-columns: 1fr; gap: 2px; }
   .wrap { padding: 0 20px; }
   section { padding: 48px 0; }
   .g2, .g3, .g4, .bubbles { grid-template-columns: 1fr; }

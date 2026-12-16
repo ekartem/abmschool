@@ -1,0 +1,1155 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Моделювання в NetLogo · Зимова школа з агентного моделювання</title>
+<link rel="stylesheet" href="assets/site.css">
+<style>
+/* course 2 only */
+.course-intro { margin-top: 18px; }
+.course-intro + .course-intro { margin-top: 10px; }
+/* code explained line by line: the code on the left, the words on the right */
+.lesson ul.lines { list-style: none; margin: 10px 0 18px; border-top: 1px solid var(--line); }
+.lesson ul.lines li { display: grid; grid-template-columns: minmax(0, 17em) 1fr; gap: 16px; padding: 8px 0; margin: 0; border-bottom: 1px solid var(--line); font-size: 15.5px; }
+.lesson ul.lines li > code:first-child { white-space: pre-wrap; overflow-wrap: anywhere; align-self: start; justify-self: start; }
+.lesson ul.lines.wide li { grid-template-columns: minmax(0, 24em) 1fr; }
+/* pictures: real NetLogo screenshots, one scheme */
+.lesson figure img { display: block; width: 100%; height: auto; }
+.lesson figure.net img { max-width: 451px; }
+.lesson figure.shot { max-width: 820px; }
+.lesson figure.shot img { border: 1px solid var(--line); }
+.lesson figure.shot img + img { margin-top: 10px; }
+.lesson figure.shot svg { display: block; width: 100%; height: auto; border: 1px solid var(--line); }
+.lesson figure.scheme { max-width: 680px; }
+.lesson figure.scheme svg { display: block; width: 100%; height: auto; }
+/* long URLs and inline code wrap on phones */
+.lesson .src, .lesson p code, .lesson li code, .quiz code { overflow-wrap: anywhere; }
+.dl { font-size: 15.5px; }
+table.res { border-collapse: collapse; margin: 12px 0; font-size: 15px; }
+table.res th, table.res td { padding: 7px 14px 7px 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+table.res th { color: var(--blue); font-size: 14px; }
+table.res td.n { text-align: right; }
+table.res th:last-child, table.res td:last-child { padding-right: 0; }
+.tablewrap { overflow-x: auto; }
+/* interactive figures (assets/course-netlogo.js) */
+.sim-controls .val { display: inline-block; min-width: 3.2em; }
+.sim-controls input[type="checkbox"] { accent-color: var(--blue); width: 18px; height: 18px; }
+.sim pre.code { margin: 12px 0 0; font-size: 13.5px; }
+.sim pre.code .ln { display: block; }
+.sim pre.code .ln.hl { background: #fff; box-shadow: inset 3px 0 0 var(--accent); }
+.sim .tablewrap { margin-top: 6px; }
+@media (max-width: 600px) {
+  .lesson ul.lines li, .lesson ul.lines.wide li { grid-template-columns: 1fr; gap: 2px; }
+  table.res { font-size: 13.5px; }
+  table.res th, table.res td { padding-right: 6px; hyphens: auto; }
+  .sim { padding: 12px; }
+}
+</style>
+</head>
+<body>
+
+<header class="top"><div class="wrap">
+  <span class="brand"><span class="logo-links"><img class="logos" src="assets/logos_row_color.png" alt=""><a class="l1" href="https://ztu.edu.ua/department/59.html" target="_blank" rel="noopener" aria-label="Факультет національної безпеки, права та міжнародних відносин"></a><a class="l2" href="https://ztu.edu.ua/department/3.html" target="_blank" rel="noopener" aria-label="Факультет інформаційно-комп'ютерних технологій"></a></span><span class="brand-sep" aria-hidden="true"></span><img class="logo-lab" src="assets/sociolab_color.png" alt="СоціоЛаб"></span>
+  <nav>
+    <a href="index.html">Про школу</a>
+    <a href="program.html">Програма</a>
+    <a href="topics.html">Теми</a>
+    <a href="register.html" class="cta">Реєстрація</a>
+  </nav>
+</div></header>
+
+<section class="hero small"><div class="wrap">
+  <div>
+    <div class="kicker">СТАРТОВИЙ КУРС 2 З 3</div>
+    <h1>Моделювання в NetLogo</h1>
+    <p class="lead">Від першого запуску готової моделі до власної моделі й серії експериментів. Код можна писати самостійно або з ШІ-помічником.</p>
+  </div>
+</div></section>
+
+<section><div class="wrap course">
+
+  <p class="course-intro">Теми 1–3 – для всіх учасників, разом менше години: встановити NetLogo, запустити готову модель, прочитати графік. Теми 4–10 – для тих, хто писатиме код, це ще близько двох годин.</p>
+  <p class="course-intro">Код можна писати самому або з ШІ-помічником: у практичних темах є обидва шляхи. Наскрізний приклад – <a href="index.html#abm-demo">«Грип у гуртожитку»</a> з головної сторінки, у темах 5–7 ви збудуєте його самі. Увесь код на сторінці перевірено в NetLogo 7.0.4. Клацніть на назву теми, щоб її розгорнути.</p>
+
+  <p class="lesson-tools"><button type="button" class="toggle-all" data-open="Розгорнути всі теми" data-close="Згорнути всі теми"></button></p>
+
+  <!-- ============ 1 ============ -->
+  <details class="lesson" id="t1"><summary><span class="num">Тема 1 · для всіх · 15 хвилин</span><h2>Встановлення NetLogo і бібліотека моделей</h2><p class="goal">Після цієї теми у вас буде встановлений NetLogo 7.0.4 і відкрита перша готова модель.</p></summary>
+  <div class="lesson-body">
+
+    <p>Перш ніж будувати власну модель, подивимося на чужу. Разом із NetLogo встановлюється бібліотека з кількох сотень готових моделей: економіка, епідемії, екологія, дорожній рух. Кожну можна запустити, розібрати й змінити. У цій темі ви встановите NetLogo і відкриєте першу з них – Simple Economy.</p>
+    <p>NetLogo – безкоштовне середовище для агентного моделювання. Його створив Урі Віленський 1999 року в Північно-Західному університеті (США). Мова NetLogo – різновид мови Logo: команди в ній короткі й читаються майже як англійські речення.</p>
+    <ol>
+      <li>Відкрийте сторінку <a href="https://www.netlogo.org/download/" target="_blank" rel="noopener">netlogo.org/download</a>. Сайт сам запропонує версію для вашої системи: Windows, Mac або Linux. Натисніть Download (64-bit).</li>
+      <li>Встановіть програму. Якщо Windows покаже вікно «Windows protected your PC», натисніть More info, а потім Run anyway. Так радить посібник NetLogo, але лише для файлу з офіційної сторінки.</li>
+      <li>Запустіть NetLogo. Разом із ним установляться NetLogo 3D, HubNet і BehaviorSearch – для курсу вони не потрібні.</li>
+      <li>У меню File оберіть Models Library. Відкрийте теку IABM Textbook, у ній chapter 2, і модель Simple Economy. З нею ми працюватимемо в темах 2–4.</li>
+    </ol>
+    <p>У кожної моделі три вкладки, їхні назви – угорі вікна. Interface – те, що ви бачите й натискаєте. Info – опис: що показує модель, як вона працює, як нею користуватися і як її цитувати. Code – програма. У незнайомій моделі спершу прочитайте на вкладці Info розділи WHAT IS IT, HOW IT WORKS і HOW TO USE IT: тоді ви знатимете, на що дивитися під час запуску.</p>
+    <p>Для курсу потрібен саме NetLogo для комп'ютера. Є ще NetLogo Web, що працює в браузері, але в ньому немає BehaviorSpace – інструмента для серій прогонів (<a href="#t9">тема 9</a>). Моделі старих версій мають розширення <code>.nlogo</code>, і NetLogo 7 перетворює їх сам. А файл <code>.nlogox</code>, збережений у NetLogo 7, старі версії не відкриють.</p>
+    <p class="rule">Перш ніж запускати чужу модель, прочитайте її вкладку Info.</p>
+    <figure class="shot"><img src="assets/netlogo/se-info.png" width="740" height="648" alt="Вкладка Info моделі Simple Economy: розділи ACKNOWLEDGMENT, WHAT IS IT, HOW IT WORKS, HOW TO USE IT, кожен під блакитною смугою."><figcaption>Вкладка Info моделі Simple Economy. Знімок екрана NetLogo 7.0.4.</figcaption></figure>
+
+    <div class="practice">
+    <section data-tab="Пройдіть тест">
+    <div class="quiz">
+      <fieldset class="q"><legend>Ви хочете запускати серії прогонів моделі. Що встановити?</legend>
+        <label><input type="radio" name="t1q1"> NetLogo Web: він працює в браузері, і нічого встановлювати не треба</label>
+        <label><input type="radio" name="t1q1" data-ok> NetLogo 7.0.4 для комп'ютера, з офіційної сторінки завантаження</label>
+        <label><input type="radio" name="t1q1"> HubNet Client, який встановлюється разом із NetLogo</label>
+        <label><input type="radio" name="t1q1"> NetLogo 6.4 з архіву: старша версія, яку описано в багатьох підручниках</label>
+        <p class="why" hidden>Серії прогонів запускає BehaviorSpace, а він є лише в настільному NetLogo. У NetLogo Web його немає, хоча вебверсія й зручніша. NetLogo 6.4 не відкриє файлів курсу <code>.nlogox</code>.</p></fieldset>
+      <fieldset class="q"><legend>Помічник радить відкрити вашу модель <code>.nlogox</code> у NetLogo 6.4, бо «стара версія стабільніша». Що станеться?</legend>
+        <label><input type="radio" name="t1q2"> Модель відкриється і працюватиме так само, як у 7.0.4</label>
+        <label><input type="radio" name="t1q2"> Модель відкриється, але без графіків і повзунків</label>
+        <label><input type="radio" name="t1q2" data-ok> Модель не відкриється: NetLogo 6 не читає файлів <code>.nlogox</code></label>
+        <label><input type="radio" name="t1q2"> Модель відкриється, якщо змінити розширення файлу на <code>.nlogo</code></label>
+        <p class="why" hidden><code>.nlogox</code> – новий формат NetLogo 7, і старші версії його не відкривають. Перейменування не допоможе: змінилося не лише розширення, а й будова файлу. Таку пораду помічника варто звірити з посібником.</p></fieldset>
+      <fieldset class="q"><legend>Ви берете модель із бібліотеки за основу свого проєкту. Де знайти, як її цитувати?</legend>
+        <label><input type="radio" name="t1q3" data-ok> На вкладці Info, у розділі HOW TO CITE</label>
+        <label><input type="radio" name="t1q3"> У коментарі наприкінці коду, де названо автора</label>
+        <label><input type="radio" name="t1q3"> У вікні Models Library, поруч із назвою моделі</label>
+        <label><input type="radio" name="t1q3"> Ніде: моделі з бібліотеки цитувати не треба</label>
+        <p class="why" hidden>На вкладці Info автори пишуть, як цитувати модель і NetLogo. Коментар наприкінці коду лише називає автора й відсилає до Info.</p></fieldset>
+    </div>
+    </section>
+    <section data-tab="Перевірте себе">
+    <details class="check"><summary>Що варто прочитати в новій моделі з бібліотеки, перш ніж натискати кнопки?</summary>
+      <p>Вкладку Info: WHAT IS IT (що це за модель), HOW IT WORKS (за якими правилами діють агенти) і HOW TO USE IT (що роблять кнопки й повзунки). Тоді ви знатимете, на що дивитися під час запуску.</p>
+    </details>
+    <details class="check"><summary>Колега надіслав модель у файлі <code>.nlogo</code>, зроблену 2020 року. Чи відкриється вона в NetLogo 7?</summary>
+      <p>Так, NetLogo 7 перетворить її сам.</p>
+    </details>
+    </section>
+    <section data-tab="Обговоріть із ШІ">
+    <ul class="discuss">
+      <li>Модель із бібліотеки – чиясь робота, перевірена авторами. Що варто перевірити, перш ніж брати її за основу власної моделі?</li>
+      <li>Які явища вашого університету чи міста можна було б показати моделлю на зразок тих, що є в бібліотеці?</li>
+    </ul>
+    <div class="prompt"><p>Я проходжу стартовий курс із NetLogo і хочу обговорити питання: «Що варто перевірити в готовій моделі з бібліотеки NetLogo, перш ніж брати її за основу власної?» Не давай готової відповіді й не пиши код за мене. Став мені по одному запитанню і чекай на мою відповідь. Заперечуй мені, наводь протилежну думку і приклади на її користь. Коли я дійду до власного висновку, скажи, що я міг пропустити.</p><button type="button" class="copy">Скопіювати запит</button></div>
+    <p class="note">Помічник може впевнено помилятися щодо NetLogo. Перевіряйте його твердження в словнику й посібнику, а числа – запуском моделі.</p>
+    </section>
+    </div>
+    <p class="src">Wilensky, U. (1999). <i>NetLogo</i> [Computer software]. Center for Connected Learning and Computer-Based Modeling, Northwestern University. http://ccl.northwestern.edu/netlogo/</p>
+    <p class="src">Center for Connected Learning and Computer-Based Modeling. (2026). Tutorial #1: Models. In <i>NetLogo 7.0.4 user manual</i>. Northwestern University. https://docs.netlogo.org/tutorial1</p>
+  </div></details>
+
+  <!-- ============ 2 ============ -->
+  <details class="lesson" id="t2"><summary><span class="num">Тема 2 · для всіх · 20 хвилин</span><h2>Інтерфейс моделі: кнопки, повзунки, графіки, швидкість</h2><p class="goal">Після цієї теми ви зможете запустити модель, змінити швидкість і значення повзунка й прочитати графік.</p></summary>
+  <div class="lesson-body">
+
+    <p>Simple Economy – уявна економіка з 500 людей. На початку в кожного 100 доларів. Щокроку кожен, у кого ще є гроші, віддає один долар випадковій людині. Ніхто не працює, не хитрує і не має переваг. Як ви думаєте, чи лишаться гроші розподілені порівну? Відкрийте модель, натисніть <b>setup</b>, потім <b>go</b> і подивіться.</p>
+    <p>Усе на вкладці Interface зроблено з віджетів. Номери на знімку відповідають пунктам списку під ним.</p>
+    <figure class="shot"><svg viewBox="0 0 760 638" role="img" aria-label="Знімок вкладки Interface моделі Simple Economy в NetLogo 7.0.4 після 354 кроків, з помаранчевими номерами: 1 – кнопки setup і go, 2 – поле з людьми, 3 – два графіки, 4 – монітори, 5 – повзунок швидкості, 6 – вкладки Interface, Info, Code, 7 – меню Add Widget."><image href="assets/netlogo/se-interface.png" x="0" y="0" width="760" height="638"/><circle cx="222" cy="150" r="16" fill="#EE781C" stroke="#fff" stroke-width="3"/><text x="222" y="156" font-size="17" fill="#fff" text-anchor="middle" font-weight="700">1</text><circle cx="262" cy="138" r="16" fill="#EE781C" stroke="#fff" stroke-width="3"/><text x="262" y="144" font-size="17" fill="#fff" text-anchor="middle" font-weight="700">2</text><circle cx="262" cy="268" r="16" fill="#EE781C" stroke="#fff" stroke-width="3"/><text x="262" y="274" font-size="17" fill="#fff" text-anchor="middle" font-weight="700">3</text><circle cx="262" cy="462" r="16" fill="#EE781C" stroke="#fff" stroke-width="3"/><text x="262" y="468" font-size="17" fill="#fff" text-anchor="middle" font-weight="700">3</text><circle cx="592" cy="500" r="16" fill="#EE781C" stroke="#fff" stroke-width="3"/><text x="592" y="506" font-size="17" fill="#fff" text-anchor="middle" font-weight="700">4</text><circle cx="515" cy="70" r="16" fill="#EE781C" stroke="#fff" stroke-width="3"/><text x="515" y="76" font-size="17" fill="#fff" text-anchor="middle" font-weight="700">5</text><circle cx="532" cy="22" r="16" fill="#EE781C" stroke="#fff" stroke-width="3"/><text x="532" y="28" font-size="17" fill="#fff" text-anchor="middle" font-weight="700">6</text><circle cx="128" cy="45" r="16" fill="#EE781C" stroke="#fff" stroke-width="3"/><text x="128" y="51" font-size="17" fill="#fff" text-anchor="middle" font-weight="700">7</text></svg><figcaption>Simple Economy після 354 кроків. Знімок екрана NetLogo 7.0.4, номери додано.</figcaption></figure>
+    <ol>
+      <li><b>Кнопки.</b> <b>setup</b> спрацьовує один раз: готує модель до старту. <b>go</b> натиснута, доки ви її не відтиснете: модель крокує знову й знову.</li>
+      <li><b>Поле.</b> Кожна людина – зелена цятка: що правіше, то вона багатша. Над полем лічильник кроків – ticks.</li>
+      <li><b>Графіки.</b> «wealth distribution» показує, скільки людей має ту чи ту суму. «wealth by percent» показує, скільки грошей у найбагатших 10&nbsp;% (червона лінія) і в найбідніших 50&nbsp;% (синя).</li>
+      <li><b>Монітори</b> показують ті самі дві суми числом.</li>
+      <li><b>Швидкість.</b> Ліворуч модель повільніша, і можна роздивитися кожен крок. Праворуч швидша. Результату швидкість не змінює, лише те, як часто оновлюється картинка.</li>
+      <li><b>Вкладки</b> Interface, Info і Code.</li>
+      <li><b>Add Widget</b> додає нові кнопки, повзунки й графіки (<a href="#t5">тема 5</a>).</li>
+    </ol>
+    <p>За кілька тисяч кроків усі 50 000 доларів лишаються в системі, але розподіляються дедалі нерівніше: червона лінія росте, синя падає. Нерівність виникає без жодної причини, крім випадку.</p>
+    <p>Повзунків у Simple Economy немає. Повзунок – віджет, яким змінюють параметр моделі, не відкриваючи коду. Спробуйте його на моделі грипу, яку ви збудуєте в темах 5–7: нижче вона працює просто на сторінці. Зробіть кілька прогонів без щеплення, потім поставте повзунок на 33&nbsp;%, натисніть <b>setup</b> і <b>go</b> і порівняйте графіки. У NetLogo все так само: завантажте <a href="assets/models/flu-dormitory.nlogox" download>flu-dormitory.nlogox</a> і відкрийте через File → Open.</p>
+    <p class="rule">Швидкість змінює лише картинку, а повзунки й перемикачі – саму модель.</p>
+    <figure class="sim" id="sim-flu">
+      <div class="sim-controls">
+        <button type="button">setup</button>
+        <button type="button" aria-pressed="false">go</button>
+        <button type="button">Крок</button>
+        <label>щеплено <input type="range" min="0" max="100" step="1" value="0"> <span class="val">0&nbsp;%</span></label>
+        <label><input type="checkbox"> хворі в кімнаті з 4-го дня</label>
+      </div>
+      <canvas width="720" height="600" role="img" aria-label="Модель грипу: мережа дружби 84 студентів, хворі позначені помаранчевим, під мережею графік здорових, хворих і тих, хто одужав"></canvas>
+      <p class="sim-out"></p>
+      <figcaption>Модель грипу з теми 7, намальована на сторінці. Правила ті самі, що у файлі flu-dormitory.nlogox, а розташування й кольори інші. Блакитні кружки – здорові, помаранчеві – хворіють, бліді – одужали, темно-сині – щеплені, більші – студенти з десятьма і більше друзями. «Крок» – один день. Повзунок щеплення діє з наступного setup, перемикач кімнати – одразу.</figcaption>
+    </figure>
+    <details class="more"><summary>Відео до тем 2–4</summary>
+      <a class="video" href="https://youtu.be/enY6D_ewvIc" target="_blank" rel="noopener">Agent based modeling with NetLogo<span>Артем Сердюк, 52 хвилини, українською. Інтерфейс Simple Economy – на початку відео</span></a>
+      <p class="note">Відео записано 2024 року в старішій версії NetLogo: віджети там дрібніші й мають інший вигляд. Працюють вони так само.</p>
+    </details>
+
+    <div class="practice">
+    <section data-tab="Пройдіть тест">
+    <div class="quiz">
+      <fieldset class="q"><legend>Модель грипу працює, і ви пересунули повзунок щеплення з 0 на 33&nbsp;%. Коли це подіє?</legend>
+        <label><input type="radio" name="t2q1"> Одразу, з наступного дня моделі</label>
+        <label><input type="radio" name="t2q1"> Коли ви відтиснете й знову натиснете go</label>
+        <label><input type="radio" name="t2q1" data-ok> Після наступного натискання setup</label>
+        <label><input type="radio" name="t2q1"> Ніколи: повзунок лише показує значення</label>
+        <p class="why" hidden>Щеплення відбувається в <code>setup</code>, до початку сезону. <code>go</code> нікого не щеплює, тому повторне натискання go нічого не змінить: потрібен новий setup.</p></fieldset>
+      <fieldset class="q"><legend>Ви посунули повзунок швидкості праворуч до кінця, і картинка на полі майже не змінюється. Що відбувається?</legend>
+        <label><input type="radio" name="t2q2"> Модель зависла і чекає, поки ви натиснете go ще раз</label>
+        <label><input type="radio" name="t2q2" data-ok> Модель працює швидше, а поле оновлюється рідше</label>
+        <label><input type="radio" name="t2q2"> Модель пропускає кроки, щоб працювати швидше</label>
+        <label><input type="radio" name="t2q2"> Модель дійшла до кінця і сама зупинилася</label>
+        <p class="why" hidden>Праворуч NetLogo перемальовує поле не після кожного кроку, а зрідка. Кроки при цьому не пропускаються: лічильник ticks тим часом швидко росте.</p></fieldset>
+      <fieldset class="q"><legend>Кнопка go сіра і не натискається. Що зробити?</legend>
+        <label><input type="radio" name="t2q3"> Перезапустити NetLogo і відкрити модель ще раз</label>
+        <label><input type="radio" name="t2q3"> Пересунути повзунок швидкості ліворуч</label>
+        <label><input type="radio" name="t2q3"> Відкрити вкладку Code і натиснути Check</label>
+        <label><input type="radio" name="t2q3" data-ok> Натиснути setup</label>
+        <p class="why" hidden>У кнопки go ввімкнено Disable until ticks start: вона чекає, поки setup виконає <code>reset-ticks</code>. Check лише перевіряє код і кнопки не вмикає.</p></fieldset>
+    </div>
+    </section>
+    <section data-tab="Перевірте себе">
+    <details class="check"><summary>У Simple Economy червона лінія росте. Що це означає?</summary>
+      <p>Найбагатші 10&nbsp;% людей тримають дедалі більшу частку всіх грошей.</p>
+    </details>
+    <details class="check"><summary>Ви запустили модель грипу двічі з однаковим повзунком і отримали різні графіки. Це помилка?</summary>
+      <p>Ні. У моделі є випадок: хто захворіє першим, кого заразять сьогодні. Тому один прогін нічого не доводить, порівнювати треба серії прогонів (<a href="#t9">тема 9</a>).</p>
+    </details>
+    </section>
+    <section data-tab="Обговоріть із ШІ">
+    <ul class="discuss">
+      <li>Simple Economy показує, що нерівність виникає навіть тоді, коли всі однакові. Чого ця модель не враховує, і чи робить це висновок слабшим?</li>
+      <li>Прогони моделі грипу щоразу різні. Чи означає це, що модель нічого не каже про те, що буде?</li>
+    </ul>
+    <div class="prompt"><p>Я проходжу стартовий курс із NetLogo і хочу обговорити питання: «Simple Economy показує, що нерівність виникає з випадкових обмінів, навіть коли всі однакові. Що з цього можна сказати про справжню економіку, а що ні?» Не давай готової відповіді й не пиши код за мене. Став мені по одному запитанню і чекай на мою відповідь. Заперечуй мені, наводь протилежну думку і приклади на її користь. Коли я дійду до власного висновку, скажи, що я міг пропустити.</p><button type="button" class="copy">Скопіювати запит</button></div>
+    <p class="note">Помічник може впевнено помилятися щодо NetLogo. Перевіряйте його твердження в словнику й посібнику, а числа – запуском моделі.</p>
+    </section>
+    </div>
+    <p class="src">Wilensky, U. (2011). <i>NetLogo Simple Economy model</i> [Computer software]. Center for Connected Learning and Computer-Based Modeling, Northwestern Institute on Complex Systems, Northwestern University. http://ccl.northwestern.edu/netlogo/models/SimpleEconomy</p>
+    <p class="src">Wilensky, U., &amp; Rand, W. (2015). <i>An introduction to agent-based modeling: Modeling natural, social, and engineered complex systems with NetLogo</i>. MIT Press. https://mitpress.mit.edu/9780262731898/an-introduction-to-agent-based-modeling/</p>
+  </div></details>
+
+  <!-- ============ 3 ============ -->
+  <details class="lesson" id="t3"><summary><span class="num">Тема 3 · для всіх · 20 хвилин</span><h2>Хто живе в моделі: черепашки, ділянки, зв'язки, спостерігач</h2><p class="goal">Після цієї теми ви зможете назвати чотири види агентів NetLogo і дати їм команду в командному центрі.</p></summary>
+  <div class="lesson-body">
+
+    <p>Хто живе в моделі? У Simple Economy це 500 людей, у моделі грипу – 84 студенти і дружба між ними. NetLogo називає агентами всіх, хто щось робить у моделі, і розрізняє чотири їхні види. У цій темі ви познайомитеся з ними і дасте їм перші команди.</p>
+    <ul>
+      <li><b>Черепашки</b> (turtles) – агенти, що рухаються й діють. У Simple Economy це люди, у моделі грипу – студенти.</li>
+      <li><b>Ділянки</b> (patches) – клітинки поля. Вони не рухаються, але мають колір і можуть мати свої змінні: траву, ціну землі, шум.</li>
+      <li><b>Зв'язки</b> (links) – лінії між двома черепашками. У Simple Economy їх немає, у моделі грипу це дружба.</li>
+      <li><b>Спостерігач</b> (observer) бачить усе й віддає накази.</li>
+    </ul>
+    <p>Відкрийте Simple Economy і натисніть <b>setup</b>. Унизу вкладки Interface є командний центр (Command Center): рядок із написом <code>observer&gt;</code>. Якщо його не видно, увімкніть його в меню Tools. Командний центр говорить від імені спостерігача. Введіть у рядок команду, натисніть Enter і спробуйте по черзі:</p>
+    <ul class="lines">
+      <li><code>show count turtles</code><span>Скільки черепашок: <code>observer: 500</code>.</span></li>
+      <li><code>show count patches</code><span>Скільки ділянок: 40581, бо поле має 501 × 81 клітинок.</span></li>
+      <li><code>show [ wealth ] of turtle 0</code><span>Скільки грошей у черепашки номер 0. Одразу після setup – 100.</span></li>
+      <li><code>ask turtle 0 [ set color red  set size 10 ]</code><span>Попросити черепашку 0 стати червоною і великою.</span></li>
+    </ul>
+    <p>Майже вся мова NetLogo тримається на трьох конструкціях. <code>ask</code> просить агентів щось зробити. <code>of</code> дізнається значення змінної агента. <code>with</code> відбирає агентів, для яких умова правдива. Їх можна поєднувати: <code>ask turtles with [ wealth &lt; 50 ] [ set color red ]</code> пофарбує в червоний усіх, у кого менше 50 доларів.</p>
+    <p>Кожна команда виконується від чийогось імені. Якщо в рядку <code>observer&gt;</code> написати <code>set color red</code>, NetLogo відповість: <code>You can't use COLOR in an observer context, because COLOR is turtle/link-only.</code> Колір є в черепашки чи зв'язку, а не в спостерігача, тому спостерігач має попросити: <code>ask turtles [ set color red ]</code>. Або клацніть на напис <code>observer&gt;</code>, оберіть <code>turtles</code> і пишіть команди так, ніби ви – кожна черепашка.</p>
+    <p class="rule">Кожна команда виконується від чийогось імені: спостерігач просить, черепашки виконують.</p>
+    <figure class="scheme"><svg viewBox="0 0 600 246" role="img" aria-label="Три кроки однієї команди. Ліворуч вісім людей із різними сумами грошей. Посередині обведено чотирьох, у кого менше 50: це turtles with [ wealth &lt; 50 ]. Праворуч ці четверо стали помаранчевими: ask виконав для них set color orange."><rect x="6" y="6" width="188" height="182" rx="4" fill="#fff" stroke="#D3DBE6" stroke-width="2"/><circle cx="45" cy="55" r="17" fill="#224D83"/><text x="45" y="61" font-size="15" fill="#fff" text-anchor="middle" font-weight="700">120</text><circle cx="95" cy="45" r="17" fill="#224D83"/><text x="95" y="51" font-size="15" fill="#fff" text-anchor="middle" font-weight="700">30</text><circle cx="145" cy="60" r="17" fill="#224D83"/><text x="145" y="66" font-size="15" fill="#fff" text-anchor="middle" font-weight="700">85</text><circle cx="60" cy="105" r="17" fill="#224D83"/><text x="60" y="111" font-size="15" fill="#fff" text-anchor="middle" font-weight="700">12</text><circle cx="110" cy="100" r="17" fill="#224D83"/><text x="110" y="106" font-size="15" fill="#fff" text-anchor="middle" font-weight="700">64</text><circle cx="155" cy="110" r="17" fill="#224D83"/><text x="155" y="116" font-size="15" fill="#fff" text-anchor="middle" font-weight="700">41</text><circle cx="75" cy="150" r="17" fill="#224D83"/><text x="75" y="156" font-size="15" fill="#fff" text-anchor="middle" font-weight="700">100</text><circle cx="135" cy="155" r="17" fill="#224D83"/><text x="135" y="161" font-size="15" fill="#fff" text-anchor="middle" font-weight="700">7</text><text x="100" y="226" font-size="22" fill="#224D83" text-anchor="middle" font-weight="700">1. усі</text><rect x="206" y="6" width="188" height="182" rx="4" fill="#EEF2F7" stroke="#D3DBE6" stroke-width="2"/><circle cx="245" cy="55" r="17" fill="#A7B8CD"/><text x="245" y="61" font-size="15" fill="#fff" text-anchor="middle" font-weight="700">120</text><circle cx="295" cy="45" r="17" fill="#224D83" stroke="#EE781C" stroke-width="3"/><text x="295" y="51" font-size="15" fill="#fff" text-anchor="middle" font-weight="700">30</text><circle cx="345" cy="60" r="17" fill="#A7B8CD"/><text x="345" y="66" font-size="15" fill="#fff" text-anchor="middle" font-weight="700">85</text><circle cx="260" cy="105" r="17" fill="#224D83" stroke="#EE781C" stroke-width="3"/><text x="260" y="111" font-size="15" fill="#fff" text-anchor="middle" font-weight="700">12</text><circle cx="310" cy="100" r="17" fill="#A7B8CD"/><text x="310" y="106" font-size="15" fill="#fff" text-anchor="middle" font-weight="700">64</text><circle cx="355" cy="110" r="17" fill="#224D83" stroke="#EE781C" stroke-width="3"/><text x="355" y="116" font-size="15" fill="#fff" text-anchor="middle" font-weight="700">41</text><circle cx="275" cy="150" r="17" fill="#A7B8CD"/><text x="275" y="156" font-size="15" fill="#fff" text-anchor="middle" font-weight="700">100</text><circle cx="335" cy="155" r="17" fill="#224D83" stroke="#EE781C" stroke-width="3"/><text x="335" y="161" font-size="15" fill="#fff" text-anchor="middle" font-weight="700">7</text><text x="300" y="226" font-size="22" fill="#224D83" text-anchor="middle" font-weight="700">2. менше 50</text><rect x="406" y="6" width="188" height="182" rx="4" fill="#EEF2F7" stroke="#D3DBE6" stroke-width="2"/><circle cx="445" cy="55" r="17" fill="#A7B8CD"/><text x="445" y="61" font-size="15" fill="#fff" text-anchor="middle" font-weight="700">120</text><circle cx="495" cy="45" r="17" fill="#EE781C"/><text x="495" y="51" font-size="15" fill="#fff" text-anchor="middle" font-weight="700">30</text><circle cx="545" cy="60" r="17" fill="#A7B8CD"/><text x="545" y="66" font-size="15" fill="#fff" text-anchor="middle" font-weight="700">85</text><circle cx="460" cy="105" r="17" fill="#EE781C"/><text x="460" y="111" font-size="15" fill="#fff" text-anchor="middle" font-weight="700">12</text><circle cx="510" cy="100" r="17" fill="#A7B8CD"/><text x="510" y="106" font-size="15" fill="#fff" text-anchor="middle" font-weight="700">64</text><circle cx="555" cy="110" r="17" fill="#EE781C"/><text x="555" y="116" font-size="15" fill="#fff" text-anchor="middle" font-weight="700">41</text><circle cx="475" cy="150" r="17" fill="#A7B8CD"/><text x="475" y="156" font-size="15" fill="#fff" text-anchor="middle" font-weight="700">100</text><circle cx="535" cy="155" r="17" fill="#EE781C"/><text x="535" y="161" font-size="15" fill="#fff" text-anchor="middle" font-weight="700">7</text><text x="500" y="226" font-size="22" fill="#224D83" text-anchor="middle" font-weight="700">3. ask</text></svg><figcaption>Команда <code>ask turtles with [ wealth &lt; 50 ] [ set color orange ]</code> по кроках: 1 – усі черепашки, <code>turtles</code>; 2 – відібрано тих, у кого менше 50, <code>with [ wealth &lt; 50 ]</code>; 3 – відібрані виконали <code>ask … [ set color orange ]</code>. Схема.</figcaption></figure>
+    <details class="more"><summary>Ще кілька команд</summary>
+      <ul class="lines">
+        <li><code>ask patches [ set pcolor white ]</code><span>Пофарбувати всі ділянки в білий.</span></li>
+        <li><code>ask turtle 0 [ create-link-with turtle 1 ]</code><span>Протягнути зв'язок між черепашками 0 і 1. Тепер <code>show count links</code> відповість 1.</span></li>
+        <li><code>show max [ wealth ] of turtles</code><span>Після кількох тисяч кроків <b>go</b>: скільки грошей у найбагатшого.</span></li>
+        <li><code>show count turtles with [ color = red ]</code><span>Скільки людей пофарбовано в червоний.</span></li>
+      </ul>
+    </details>
+
+    <div class="practice">
+    <section data-tab="Пройдіть тест">
+    <div class="quiz">
+      <fieldset class="q"><legend>Що відповість <code>show count turtles with [ wealth &gt; 100 ]</code> у Simple Economy одразу після setup?</legend>
+        <label><input type="radio" name="t3q1"> <code>observer: 500</code></label>
+        <label><input type="radio" name="t3q1" data-ok> <code>observer: 0</code></label>
+        <label><input type="radio" name="t3q1"> <code>observer: 250</code></label>
+        <label><input type="radio" name="t3q1"> <code>observer: 100</code></label>
+        <p class="why" hidden>На старті в кожного рівно 100 доларів, а умова вимагає більше 100. 500 вийшло б з умовою <code>wealth &gt;= 100</code>.</p></fieldset>
+      <fieldset class="q"><legend>Яка команда пофарбує в червоний усіх, у кого менше 50 доларів?</legend>
+        <label><input type="radio" name="t3q2"> <code>ask turtles [ wealth &lt; 50 set color red ]</code></label>
+        <label><input type="radio" name="t3q2"> <code>set color red with [ wealth &lt; 50 ]</code></label>
+        <label><input type="radio" name="t3q2" data-ok> <code>ask turtles with [ wealth &lt; 50 ] [ set color red ]</code></label>
+        <label><input type="radio" name="t3q2"> <code>ask turtles with [ set color red ] [ wealth &lt; 50 ]</code></label>
+        <p class="why" hidden>Спершу <code>with</code> відбирає агентів за умовою, потім <code>ask</code> просить їх виконати команди. Перший варіант NetLogo не прийме (<code>Expected command.</code>): умова без <code>if</code> – не команда.</p></fieldset>
+      <fieldset class="q"><legend>У рядку <code>observer&gt;</code> ви ввели <code>fd 5</code>, і NetLogo відповів: <code>You can't use FD in an observer context, because FD is turtle-only.</code> Як виправити?</legend>
+        <label><input type="radio" name="t3q3" data-ok> Написати <code>ask turtles [ fd 5 ]</code></label>
+        <label><input type="radio" name="t3q3"> Написати <code>fd 5</code> на вкладці Code</label>
+        <label><input type="radio" name="t3q3"> Натиснути setup і ввести те саме ще раз</label>
+        <label><input type="radio" name="t3q3"> Перезапустити NetLogo і ввести те саме ще раз</label>
+        <p class="why" hidden>Ходити може черепашка, а не спостерігач, тому спостерігач має її попросити. Інший спосіб – клацнути на <code>observer&gt;</code> і обрати <code>turtles</code>. setup контексту не змінює.</p></fieldset>
+    </div>
+    </section>
+    <section data-tab="Перевірте себе">
+    <details class="check"><summary>Хто в моделі грипу буде черепашками, а хто зв'язками?</summary>
+      <p>Черепашки – студенти. Зв'язки – дружба між ними.</p>
+    </details>
+    <details class="check"><summary>Чим <code>show [ wealth ] of turtle 0</code> відрізняється від <code>ask turtle 0 [ show wealth ]</code>?</summary>
+      <p>Обидві команди покажуть 100. Але в першій спостерігач питає черепашку і показує відповідь сам: <code>observer: 100</code>. У другій спостерігач просить черепашку, і показує вона: <code>(turtle 0): 100</code>. Різниця в тому, хто виконує команду.</p>
+    </details>
+    <details class="check"><summary>Навіщо в NetLogo ділянки, якщо в Simple Economy вони лише чорне тло?</summary>
+      <p>В інших моделях на ділянках тримають середовище: траву, яку їдять вівці, забруднення, ціну землі. Ділянки можуть мати свої змінні й правила, як і черепашки.</p>
+    </details>
+    </section>
+    <section data-tab="Обговоріть із ШІ">
+    <ul class="discuss">
+      <li>Що в моделі грипу могли б означати ділянки: кімнати, поверхи, кухні? Що тоді змінилося б у правилах?</li>
+      <li>Коли зручніше думати як спостерігач, який бачить усіх, а коли – як один студент, що знає лише своїх друзів?</li>
+    </ul>
+    <div class="prompt"><p>Я проходжу стартовий курс із NetLogo і хочу обговорити питання: «Чи варто в моделі грипу в гуртожитку зробити ділянки кімнатами й кухнями, чи досить мережі дружби?» Не давай готової відповіді й не пиши код за мене. Став мені по одному запитанню і чекай на мою відповідь. Заперечуй мені, наводь протилежну думку і приклади на її користь. Коли я дійду до власного висновку, скажи, що я міг пропустити.</p><button type="button" class="copy">Скопіювати запит</button></div>
+    <p class="note">Помічник може впевнено помилятися щодо NetLogo. Перевіряйте його твердження в словнику й посібнику, а числа – запуском моделі.</p>
+    </section>
+    </div>
+    <p class="src">Center for Connected Learning and Computer-Based Modeling. (2026). Tutorial #2: Commands. In <i>NetLogo 7.0.4 user manual</i>. Northwestern University. https://docs.netlogo.org/tutorial2</p>
+    <p class="src">Center for Connected Learning and Computer-Based Modeling. (2026). Programming guide. In <i>NetLogo 7.0.4 user manual</i>. Northwestern University. https://docs.netlogo.org/programming</p>
+  </div></details>
+
+  <!-- ============ 4 ============ -->
+  <details class="lesson" id="t4"><summary><span class="num">Тема 4 · хто пише код · 20 хвилин</span><h2>Як читати код моделі</h2><p class="goal">Після цієї теми ви зможете знайти в коді будь-якої моделі її агентів, їхні змінні, підготовку до старту і один крок.</p></summary>
+  <div class="lesson-body">
+
+    <p>У темах 2 і 3 ви запускали Simple Economy і давали її агентам команди. Тепер прочитаємо, як вона влаштована. Ось увесь її код з вкладки Code: уся економіка вміщається менш ніж у п'ятдесят рядків разом із коментарями.</p>
+    <pre class="code"><code>turtles-own [ wealth ]
+
+to setup
+  clear-all
+  create-turtles 500 [
+    set wealth 100
+    set shape "circle"
+    set color green
+    set size 2
+
+    ;; visualize the turtles from left to right in ascending order of wealth
+    setxy wealth random-ycor
+  ]
+  reset-ticks
+end
+
+to go
+  ;; transact and then update your location
+  ask turtles with [ wealth &gt; 0 ] [ transact ]
+  ;; prevent wealthy turtles from moving too far to the right -- that is, outside the view
+  ask turtles [ if wealth &lt;= max-pxcor [ set xcor wealth ] ]
+  tick
+end
+
+to transact
+  ;; give a dollar to another turtle
+  set wealth wealth - 1
+  ask one-of other turtles [ set wealth wealth + 1 ]
+end
+
+;; report the total wealth of the top 10% of turtles
+to-report top-10-pct-wealth
+  report sum [ wealth ] of max-n-of (count turtles * 0.10) turtles [ wealth ]
+end
+
+
+;; report the total wealth of the bottom half of turtles
+to-report bottom-50-pct-wealth
+  report sum [ wealth ] of min-n-of (count turtles * 0.50) turtles [ wealth ]
+end
+
+
+; Copyright 2011 Uri Wilensky.
+; See Info tab for full copyright and license.</code></pre>
+    <p>Код NetLogo складається з оголошень і процедур. Читати його варто не підряд, а в такому порядку:</p>
+    <ul class="lines wide">
+      <li><code>turtles-own [ wealth ]</code><span>Яка змінна є в кожної черепашки. Тут одна – статок, і в кожної людини він свій.</span></li>
+      <li><code>to setup … end</code><span>Процедура підготовки, її викликає кнопка setup. Вона стирає все (<code>clear-all</code>), створює 500 черепашок зі статком 100, ставить кожну на поле за її статком і обнуляє лічильник кроків (<code>reset-ticks</code>).</span></li>
+      <li><code>to go … end</code><span>Один крок моделі, кнопка go викликає його знову й знову. Кожен, у кого є гроші, виконує <code>transact</code>; хто без грошей, пропускає крок і в борги не лізе. Потім люди пересуваються за новим статком, а <code>tick</code> збільшує лічильник і оновлює графіки.</span></li>
+      <li><code>to transact</code><span>Правило обміну: мінус долар собі, плюс долар одній випадковій іншій людині (<code>one-of other turtles</code>).</span></li>
+      <li><code>to-report top-10-pct-wealth</code><span>Процедура, що повертає число. Її викликають монітор і графік.</span></li>
+      <li><code>;;</code><span>Коментар. NetLogo його не читає, це пояснення для людини.</span></li>
+    </ul>
+    <p>Чого в цьому коді немає, то це <code>globals [ … ]</code>. Так оголошують змінні, які існують в одному примірнику на всю модель, а не в кожного агента. У моделі грипу така змінна з'явиться: найбільша кількість хворих за день. Повзунки й перемикачі на вкладці Interface – теж глобальні змінні, тільки оголошені не в коді, а віджетом.</p>
+    <p>Правило <code>transact</code> узяте зі статті фізиків Драгулеску та Яковенка. Вони показали: якщо гроші не зникають і не з'являються, а люди обмінюються ними випадково, гроші розподіляються за експоненційним законом. Багатих мало, бідних багато, і ніхто цього не планував.</p>
+    <div class="ai"><b>З ШІ-помічником</b>Помічник добре пояснює чужий код. Попросіть: «Поясни цей код NetLogo рядок за рядком. Для кожної команди скажи, хто її виконує: спостерігач чи черепашка». Кілька пояснень звірте зі словником NetLogo (<a href="#t10">тема 10</a>).</div>
+    <p class="rule">setup один раз готує світ моделі, а go робить один крок і повторюється, доки модель працює.</p>
+    <p>Як ці рядки виконуються, показано нижче. Щоб усіх було видно, людей 20, у кожного по 10 доларів, а з коду прибрано коментарі. Цей зменшений код ми теж запускали в NetLogo.</p>
+    <figure class="sim" id="sim-walk">
+      <div class="sim-controls">
+        <button type="button" aria-pressed="false">Запустити</button>
+        <button type="button">Крок</button>
+      </div>
+      <canvas width="720" height="240" role="img" aria-label="20 людей на осі статку; після кожного кроку вони пересуваються туди, де тепер їхній статок"></canvas>
+      <p class="sim-out"></p>
+      <pre class="code"><code>to setup
+  clear-all
+  create-turtles 20 [
+    set wealth 10
+    set shape "circle"
+    set color green
+    set size 2
+    setxy wealth random-ycor
+  ]
+  reset-ticks
+end
+
+to go
+  ask turtles with [ wealth &gt; 0 ] [ transact ]
+  ask turtles [ if wealth &lt;= max-pxcor [ set xcor wealth ] ]
+  tick
+end
+
+to transact
+  set wealth wealth - 1
+  ask one-of other turtles [ set wealth wealth + 1 ]
+end</code></pre>
+      <figcaption>Рядок, який виконується зараз, позначено помаранчевою смужкою. Лінії – хто кому віддав долар на цьому кроці. Після tick кнопка go знову викликає go, і все повторюється.</figcaption>
+    </figure>
+
+    <div class="practice">
+    <section data-tab="Пройдіть тест">
+    <div class="quiz">
+      <fieldset class="q"><legend>У <code>go</code> замість <code>ask turtles with [ wealth &gt; 0 ] [ transact ]</code> написали <code>ask turtles [ transact ]</code>. Що зміниться?</legend>
+        <label><input type="radio" name="t4q1"> Нічого: хто не має грошей, той і так нічого не віддасть</label>
+        <label><input type="radio" name="t4q1"> NetLogo покаже помилку, коли в когось стане нуль доларів</label>
+        <label><input type="radio" name="t4q1"> Люди без грошей перестануть отримувати долари від інших</label>
+        <label><input type="radio" name="t4q1" data-ok> Люди без грошей теж віддаватимуть долар і підуть у мінус</label>
+        <p class="why" hidden><code>transact</code> просто віднімає долар, нічого не перевіряючи. Ми запустили такий варіант: за 1000 кроків у найбіднішого стало −7 доларів. Від'ємних чисел NetLogo не забороняє, тому й помилки немає.</p></fieldset>
+      <fieldset class="q"><legend>Скільки разів виконається <code>transact</code> за один виклик <code>go</code>, якщо гроші є в усіх 500 людей?</legend>
+        <label><input type="radio" name="t4q2"> Один раз за крок</label>
+        <label><input type="radio" name="t4q2" data-ok> 500 разів</label>
+        <label><input type="radio" name="t4q2"> 250 разів</label>
+        <label><input type="radio" name="t4q2"> Стільки, скільки вже минуло кроків</label>
+        <p class="why" hidden><code>ask</code> просить кожного з відібраних агентів, і кожен виконує <code>transact</code> один раз. Один обмін за крок дав би <code>ask one-of turtles [ transact ]</code>.</p></fieldset>
+      <fieldset class="q"><legend>Помічник пояснює: «<code>one-of other turtles</code> обирає найбіднішу людину, тому модель вирівнює статки». Що зробити?</legend>
+        <label><input type="radio" name="t4q3"> Повірити: пояснення логічне і збігається з назвою моделі</label>
+        <label><input type="radio" name="t4q3"> Попросити помічника пояснити те саме іншими словами</label>
+        <label><input type="radio" name="t4q3" data-ok> Знайти <code>one-of</code> та <code>other</code> у словнику NetLogo</label>
+        <label><input type="radio" name="t4q3"> Подивитися на графік: якщо лінії зближуються, помічник правий</label>
+        <p class="why" hidden>Словник каже: <code>one-of</code> обирає випадкового агента, а <code>other</code> прибирає з множини того, хто питає. Нове пояснення помічника може повторити ту саму помилку, а графік не показує, кого саме обирають.</p></fieldset>
+    </div>
+    </section>
+    <section data-tab="Перевірте себе">
+    <details class="check"><summary>Що зміниться, якщо в setup написати <code>set wealth 50</code>?</summary>
+      <p>Усього грошей стане 25 000 замість 50 000. Правило обміну те саме.</p>
+    </details>
+    <details class="check"><summary>Навіщо обмін винесено в окрему процедуру <code>transact</code>, якщо в ній лише два рядки?</summary>
+      <p>Правило отримало назву, і <code>go</code> читається як опис кроку: «хто має гроші, той обмінюється». Якщо правило зміниться, його треба буде шукати й міняти в одному місці.</p>
+    </details>
+    <details class="check"><summary>Яка різниця між <code>to</code> і <code>to-report</code>?</summary>
+      <p><code>to</code> – процедура, яка щось робить. <code>to-report</code> – процедура, яка обчислює й повертає значення.</p>
+    </details>
+    </section>
+    <section data-tab="Обговоріть із ШІ">
+    <ul class="discuss">
+      <li>Правило transact – випадковий обмін доларом. Чи схоже це на те, як гроші ходять між студентами? Що треба змінити, щоб модель стала про стипендію чи підробіток?</li>
+      <li>Навіщо ділити код на малі процедури з назвами, якщо все можна написати в go?</li>
+    </ul>
+    <div class="prompt"><p>Я проходжу стартовий курс із NetLogo і хочу обговорити питання: «Чи можна правило Simple Economy, де люди випадково віддають один одному долар, переробити на модель грошей студентів: стипендії, підробітку, витрат?» Не давай готової відповіді й не пиши код за мене. Став мені по одному запитанню і чекай на мою відповідь. Заперечуй мені, наводь протилежну думку і приклади на її користь. Коли я дійду до власного висновку, скажи, що я міг пропустити.</p><button type="button" class="copy">Скопіювати запит</button></div>
+    <p class="note">Помічник може впевнено помилятися щодо NetLogo. Перевіряйте його твердження в словнику й посібнику, а числа – запуском моделі.</p>
+    </section>
+    </div>
+    <p class="src">Drăgulescu, A., &amp; Yakovenko, V. M. (2000). Statistical mechanics of money. <i>The European Physical Journal B, 17</i>(4), 723–729. https://doi.org/10.1007/s100510070114</p>
+    <p class="src">Wilensky, U. (2011). <i>NetLogo Simple Economy model</i> [Computer software]. Center for Connected Learning and Computer-Based Modeling, Northwestern Institute on Complex Systems, Northwestern University. http://ccl.northwestern.edu/netlogo/models/SimpleEconomy</p>
+    <p class="src">Wilensky, U., &amp; Rand, W. (2015). <i>An introduction to agent-based modeling: Modeling natural, social, and engineered complex systems with NetLogo</i>. MIT Press. https://mitpress.mit.edu/9780262731898/an-introduction-to-agent-based-modeling/</p>
+  </div></details>
+
+  <!-- ============ 5 ============ -->
+  <details class="lesson" id="t5"><summary><span class="num">Тема 5 · хто пише код · 30 хвилин</span><h2>Власна модель: студенти і дружба</h2><p class="goal">Після цієї теми у вас буде власна модель: 84 студенти, пов'язані дружбою, і один хворий серед них.</p></summary>
+  <div class="lesson-body">
+
+    <p>Модель <a href="index.html#abm-demo">«Грип у гуртожитку»</a> з головної сторінки складається з трьох частин. Агенти – 84 студенти: здорові, хворі й ті, хто одужав. Середовище – дружба: у кількох популярних студентів десять і більше друзів, у решти два-три. Правила – як грип передається і минає. У цій темі збудуємо перші дві частини, у <a href="#t6">темі 6</a> – правила. Модель будуємо кроками, і після кожного вона запускається.</p>
+    <p>Звідки беруться популярні студенти? Нехай студенти заселяються по одному, і кожен новенький заводить двох друзів. Друга він обирає не навмання, а частіше серед тих, у кого друзів уже багато: їх усі знають. Хто популярний, стає ще популярнішим. Таку модель росту мережі запропонували Барабаші та Альберт.</p>
+
+    <h3>Крок 1: студенти</h3>
+    <ol>
+      <li>У меню File оберіть New і на вкладці Code вставте код нижче.</li>
+      <li>На вкладці Interface оберіть Add Widget → Button і клацніть там, де має стати кнопка. У полі Commands впишіть <code>setup</code> і натисніть OK.</li>
+      <li>Натисніть <b>setup</b>: з'являться 84 блакитні фігурки, одна з них помаранчева.</li>
+    </ol>
+    <pre class="code"><code>turtles-own [
+  state       ; "healthy" – здоровий, "sick" – хворіє, "recovered" – одужав
+  days-sick   ; скільки днів студент уже хворіє
+]
+
+to setup
+  clear-all
+  create-turtles 84 [
+    set shape "person"
+    set state "healthy"
+    set days-sick 0
+    setxy random-xcor random-ycor
+  ]
+  ask one-of turtles [ set state "sick" ]
+  ask turtles [ recolor ]
+  reset-ticks
+end
+
+; колір показує, у якому стані студент
+to recolor
+  if state = "healthy" [ set color sky ]
+  if state = "sick" [ set color orange ]
+  if state = "recovered" [ set color gray ]
+end</code></pre>
+    <ul class="lines">
+      <li><code>turtles-own [ state days-sick ]</code><span>У кожного студента дві змінні: стан (<code>"healthy"</code>, <code>"sick"</code> чи <code>"recovered"</code>) і скільки днів він уже хворіє.</span></li>
+      <li><code>ask one-of turtles [ set state "sick" ]</code><span>Один випадковий студент захворів.</span></li>
+      <li><code>to recolor</code><span>Власна процедура: здоровий – блакитний, хворий – помаранчевий, той, хто одужав, – сірий.</span></li>
+    </ul>
+    <p class="dl">Файл цього кроку: <a href="assets/models/flu-step-1.nlogox" download>flu-step-1.nlogox</a></p>
+
+    <h3>Крок 2: дружба</h3>
+    <p>Замініть процедуру <code>setup</code> і додайте дві нові. <code>turtles-own</code> і <code>recolor</code> лишаються як були.</p>
+    <pre class="code"><code>to setup
+  clear-all
+  make-students
+  ask one-of turtles [ set state "sick" ]
+  ask turtles [ recolor ]
+  reset-ticks
+end
+
+; Студенти заселяються по одному, і кожен новий заводить двох друзів.
+; Друга обираємо через випадкову дружбу: хто має більше друзів,
+; той частіше трапляється на кінці дружби і частіше стає другом новенького.
+to make-students
+  create-turtles 3 [ set-up-student ]
+  ask turtles [ create-links-with other turtles ]
+  repeat 81 [
+    create-turtles 1 [
+      set-up-student
+      while [ count my-links &lt; 2 ] [
+        let friend one-of [ both-ends ] of one-of links
+        if friend != self [ create-link-with friend ]
+      ]
+    ]
+  ]
+  ask links [ set color gray - 3 ]
+  repeat 100 [ layout-spring turtles links 0.3 3 2 ]
+  ask turtles [ if count my-links &gt;= 10 [ set size 2 ] ]
+end
+
+to set-up-student
+  set shape "person"
+  set state "healthy"
+  set days-sick 0
+  setxy random-xcor random-ycor
+end</code></pre>
+    <ul class="lines">
+      <li><code>create-turtles 3 [ set-up-student ]</code><br><code>ask turtles [ create-links-with other turtles ]</code><span>Перші троє дружать між собою.</span></li>
+      <li><code>repeat 81 [ … ]</code><span>Ще 81 новенький заселяється по одному. Разом 84.</span></li>
+      <li><code>while [ count my-links &lt; 2 ] [ … ]</code><span>Доки в новенького менше двох друзів, шукати ще.</span></li>
+      <li><code>one-of [ both-ends ] of one-of links</code><span>Узяти випадкову дружбу і одного з двох її учасників. У кого більше друзів, той частіше опиняється на кінці дружби, тому популярних обирають частіше.</span></li>
+      <li><code>if friend != self [ create-link-with friend ]</code><span>Подружитися, якщо це не сам новенький. Якщо вони вже друзі, нова дружба не з'явиться.</span></li>
+      <li><code>layout-spring …</code><span>Розсунути студентів так, щоб друзі стояли ближче.</span></li>
+    </ul>
+    <p class="dl">Файл цього кроку: <a href="assets/models/flu-step-2.nlogox" download>flu-step-2.nlogox</a></p>
+    <div class="ai"><b>З ШІ-помічником</b>Опишіть модель так, ніби пояснюєте її одногрупникові, який її не бачив:
+      <p class="prompt">Напиши код для NetLogo 7.0.4 без розширень. Агенти – 84 студенти (turtles) зі змінними state («healthy», «sick», «recovered») і days-sick. Дружба – неорієнтовані зв'язки (links). Перші троє студентів дружать між собою. Кожен наступний заводить двох друзів, і друга обирають з імовірністю, пропорційною кількості його друзів. Один випадковий студент хворий. Колір показує стан. Дай повний код вкладки Code і скажи, які кнопки створити.</p>
+      Потім перевірте в командному центрі: <code>show count turtles</code> – 84, <code>show count links</code> – 165 (3 + 81 × 2), <code>show min [ count my-links ] of turtles</code> – 2.</div>
+    <p class="rule">Будуйте модель кроками і запускайте після кожного: тоді помилка завжди в останньому кроці.</p>
+    <figure class="net"><img src="assets/netlogo/flu-network.png" width="451" height="451" alt="Поле NetLogo: 84 фігурки студентів, з'єднані сірими лініями дружби. Кілька більших фігурок у центрі мають багато ліній. Одна фігурка помаранчева."><figcaption>Після setup: популярні студенти більші й стоять у центрі мережі, хворий – помаранчевий. Картинка з NetLogo 7.0.4.</figcaption></figure>
+
+    <div class="practice">
+    <section data-tab="Пройдіть тест">
+    <div class="quiz">
+      <fieldset class="q"><legend>У <code>make-students</code> замість <code>repeat 81</code> написали <code>repeat 47</code>. Скільки буде студентів і дружб?</legend>
+        <label><input type="radio" name="t5q1"> 50 студентів і 94 дружби</label>
+        <label><input type="radio" name="t5q1"> 84 студенти і 97 дружб</label>
+        <label><input type="radio" name="t5q1" data-ok> 50 студентів і 97 дружб</label>
+        <label><input type="radio" name="t5q1"> 50 студентів і 100 дружб</label>
+        <p class="why" hidden>Троє перших і 47 новеньких – 50 студентів. Дружб: 3 між першими і по 2 від кожного новенького, 3 + 94 = 97. NetLogo показав те саме.</p></fieldset>
+      <fieldset class="q"><legend>Навіщо в <code>make-students</code> умова <code>if friend != self</code>?</legend>
+        <label><input type="radio" name="t5q2" data-ok> Щоб новенький не подружився сам із собою</label>
+        <label><input type="radio" name="t5q2"> Щоб новенький не подружився двічі з тим самим студентом</label>
+        <label><input type="radio" name="t5q2"> Щоб новенький не подружився з хворим студентом</label>
+        <label><input type="radio" name="t5q2"> Щоб новенький дружив лише з популярними студентами</label>
+        <p class="why" hidden>Випадкова дружба може виявитися дружбою самого новенького, і тоді на її кінці буде він сам. Без умови NetLogo зупиниться з помилкою <code>A turtle cannot link to itself.</code> Двічі подружитися й так не вийде: якщо зв'язок уже є, <code>create-link-with</code> нового не створить.</p></fieldset>
+      <fieldset class="q"><legend>Помічник написав мережу, і <code>show count links</code> дає 84 замість 165. Що це підказує?</legend>
+        <label><input type="radio" name="t5q3"> Код правильний: дружб стільки ж, скільки студентів</label>
+        <label><input type="radio" name="t5q3" data-ok> Кожен новенький завів одного друга, а не двох</label>
+        <label><input type="radio" name="t5q3"> <code>count links</code> рахує студентів, а не дружби</label>
+        <label><input type="radio" name="t5q3"> Треба ще раз натиснути setup, і число зміниться</label>
+        <p class="why" hidden>3 + 81 × 1 = 84. Ми запустили такий варіант, і NetLogo показав 84. Кількість дружб – перевірка, яку можна зробити ще до графіків: ви наперед знаєте, скільки їх має бути.</p></fieldset>
+    </div>
+    </section>
+    <section data-tab="Перевірте себе">
+    <details class="check"><summary>Чому дружб рівно 165?</summary>
+      <p>Перші троє дають 3 дружби. Кожен з 81 новенького додає ще 2. 3 + 162 = 165.</p>
+    </details>
+    <details class="check"><summary>Що станеться, якщо в кроці 2 забути рядок <code>ask turtles [ recolor ]</code>?</summary>
+      <p>Студенти матимуть випадкові кольори, які NetLogo дає новим черепашкам, і хворого не буде видно. Стан при цьому правильний: колір його лише показує.</p>
+    </details>
+    </section>
+    <section data-tab="Обговоріть із ШІ">
+    <ul class="discuss">
+      <li>Чи справді дружба в гуртожитку влаштована так, що популярні стають ще популярнішими? Які дані це показали б?</li>
+      <li>Що змінилося б у поширенні грипу, якби всі студенти мали однакову кількість друзів?</li>
+    </ul>
+    <div class="prompt"><p>Я проходжу стартовий курс із NetLogo і хочу обговорити питання: «Чи справді дружба в студентському гуртожитку влаштована так, що популярні студенти стають ще популярнішими, і як це перевірити?» Не давай готової відповіді й не пиши код за мене. Став мені по одному запитанню і чекай на мою відповідь. Заперечуй мені, наводь протилежну думку і приклади на її користь. Коли я дійду до власного висновку, скажи, що я міг пропустити.</p><button type="button" class="copy">Скопіювати запит</button></div>
+    <p class="note">Помічник може впевнено помилятися щодо NetLogo. Перевіряйте його твердження в словнику й посібнику, а числа – запуском моделі.</p>
+    </section>
+    </div>
+    <p class="src">Barabási, A.-L., &amp; Albert, R. (1999). Emergence of scaling in random networks. <i>Science, 286</i>(5439), 509–512. https://doi.org/10.1126/science.286.5439.509</p>
+    <p class="src">Center for Connected Learning and Computer-Based Modeling. (2026). Tutorial #3: Procedures. In <i>NetLogo 7.0.4 user manual</i>. Northwestern University. https://docs.netlogo.org/tutorial3</p>
+  </div></details>
+
+  <!-- ============ 6 ============ -->
+  <details class="lesson" id="t6"><summary><span class="num">Тема 6 · хто пише код · 30 хвилин</span><h2>Правила грипу і графік</h2><p class="goal">Після цієї теми ваша модель житиме: грип передаватиметься від друга до друга, а графік показуватиме, скільки студентів хворіє щодня.</p></summary>
+  <div class="lesson-body">
+
+    <p>Оля захворіла. У неї четверо друзів, і всі здорові. Щодня, поки Оля хворіє, для кожного здорового друга ніби кидають кубик: випала одиниця – друг захворів. Так п'ять днів. На шостий Оля одужує і цього сезону більше не хворіє. У цій темі ми запишемо це правило кодом і додамо графік.</p>
+    <p>Модель рахує час днями: один крок (один <code>tick</code>) – це один день. За день відбуваються дві події, і порядок має значення. Спершу кожен хворий проживає ще один день хвороби і, можливо, одужує. Потім ті, хто ще хворіє, заражають друзів. Хто захворів сьогодні, почне заражати завтра. Три стани – здорові, хворі, одужали – давня схема епідеміології Кермака й Маккендріка. У них усі люди зустрічаються з усіма, а в нашій моделі грип іде тільки дружбою.</p>
+
+    <h3>Крок 3: правила</h3>
+    <p>Додайте ці три процедури після <code>setup</code>. На вкладці Interface створіть другу кнопку з командою <code>go</code> і поставте позначки Forever і Disable until ticks start. Перша змушує кнопку повторювати <code>go</code>, доки її не відтиснуть. Друга не дає натиснути <b>go</b> раніше за <b>setup</b>.</p>
+    <pre class="code"><code>; один такт – один день
+to go
+  if not any? turtles with [ state = "sick" ] [ stop ]
+  ask turtles with [ state = "sick" ] [ live-a-day ]
+  ask turtles with [ state = "sick" ] [ infect-friends ]
+  ask turtles [ recolor ]
+  tick
+end
+
+; хворий прожив ще один день хвороби; після п'ятого дня він одужує
+to live-a-day
+  set days-sick days-sick + 1
+  if days-sick &gt; 5 [ set state "recovered" ]
+end
+
+; хворий заражає кожного здорового друга з шансом 1 із 6
+to infect-friends
+  ask link-neighbors with [ state = "healthy" ] [
+    if random 6 = 0 [
+      set state "sick"
+      set days-sick 0
+    ]
+  ]
+end</code></pre>
+    <ul class="lines">
+      <li><code>if not any? turtles with [ state = "sick" ] [ stop ]</code><span>Хворих не лишилося – модель зупиняється, і кнопка go відтискається сама.</span></li>
+      <li><code>ask turtles with [ state = "sick" ] [ infect-friends ]</code><span>Список хворих NetLogo складає перед початком <code>ask</code>, тому той, кого заразили щойно, сьогодні нікого не заражає.</span></li>
+      <li><code>if days-sick &gt; 5 [ set state "recovered" ]</code><span>Після п'ятого дня хвороби студент одужав. Отже, заражати він може п'ять днів.</span></li>
+      <li><code>if random 6 = 0 [ … ]</code><span>Кидок кубика: <code>random 6</code> дає випадкове ціле від 0 до 5, і нуль випадає в одному випадку з шести.</span></li>
+    </ul>
+    <p class="dl">Файл цього кроку: <a href="assets/models/flu-step-3.nlogox" download>flu-step-3.nlogox</a></p>
+
+    <h3>Крок 4: графік і показники</h3>
+    <ol>
+      <li>Add Widget → Plot. Назва – «Грип у гуртожитку», осі – «день» і «студенти».</li>
+      <li>Перо default перейменуйте на «здорові», у Pen Update Commands впишіть <code>plot count turtles with [ state = "healthy" ]</code>. Через Add Pen так само додайте «хворіють» і «одужали».</li>
+      <li>Add Widget → Monitor, Reporter – <code>count turtles with [ state = "sick" ]</code>.</li>
+    </ol>
+    <p>Графік оновлюється сам щоразу, коли виконується <code>tick</code>. Для експериментів знадобиться ще одне число: найбільше хворих за один день. Оголосіть його на початку коду, у <code>setup</code> перед <code>reset-ticks</code> додайте <code>set peak-sick 1</code>, а в <code>go</code> перед <code>tick</code> – рядок, що щодня порівнює кількість хворих із рекордом:</p>
+    <pre class="code"><code>globals [
+  peak-sick   ; найбільша кількість хворих за один день
+]
+
+; один такт – один день
+to go
+  if not any? turtles with [ state = "sick" ] [ stop ]
+  ask turtles with [ state = "sick" ] [ live-a-day ]
+  ask turtles with [ state = "sick" ] [ infect-friends ]
+  ask turtles [ recolor ]
+  set peak-sick max list peak-sick count turtles with [ state = "sick" ]
+  tick
+end</code></pre>
+    <p class="dl">Файл цього кроку: <a href="assets/models/flu-step-4.nlogox" download>flu-step-4.nlogox</a></p>
+    <div class="ai"><b>З ШІ-помічником</b>Опишіть правило числами й по порядку: «Щодня спершу кожен хворий додає собі день хвороби і після п'ятого дня одужує. Потім кожен хворий заражає кожного здорового друга з шансом 1 із 6. Хто захворів сьогодні, заражає з наступного дня». Помічники часто пишуть <code>ask turtles [ if state = "sick" [ … ] ]</code>: тоді новий хворий може заразити друзів того ж дня. Перевірте, де в коді складається список хворих.</div>
+    <p class="rule">Щодня спершу кожен хворий проживає ще день хвороби, а потім ті, хто ще хворіє, заражають здорових друзів: змініть порядок, і грип піде інакше.</p>
+    <figure class="shot"><img src="assets/netlogo/flu-interface.png" width="1040" height="440" alt="Вкладка Interface моделі грипу на шостий день: мережа з дванадцятьма помаранчевими хворими, графік, де лінія здорових іде вниз, а лінія хворих угору, монітори: хворіють зараз 12, найбільше хворих 12, перехворіли 1."><figcaption>Шостий день: хворіють дванадцятеро, один уже одужав. Знімок екрана NetLogo 7.0.4.</figcaption></figure>
+    <details class="more"><summary>Як простежити за одним студентом</summary>
+      <p>Після <b>setup</b> клацніть правою кнопкою на хворого і оберіть inspect turtle. Сповільніть модель повзунком швидкості, натисніть <b>go</b> і стежте за <code>days-sick</code> у вікні, що відкрилося. Студент має одужати на шостий день після того, як захворів.</p>
+    </details>
+
+    <div class="practice">
+    <section data-tab="Пройдіть тест">
+    <div class="quiz">
+      <fieldset class="q"><legend>Що станеться, якщо з <code>go</code> прибрати рядок <code>if not any? turtles with [ state = "sick" ] [ stop ]</code>?</legend>
+        <label><input type="radio" name="t6q1"> Модель зупиниться вже першого дня</label>
+        <label><input type="radio" name="t6q1"> NetLogo покаже помилку, коли хворих не стане</label>
+        <label><input type="radio" name="t6q1" data-ok> Модель не зупиниться: дні йтимуть і без хворих</label>
+        <label><input type="radio" name="t6q1"> Графік перестане оновлюватися</label>
+        <p class="why" hidden>Без <code>stop</code> кнопка go повторює <code>go</code> без кінця. Ми запустили такий варіант на 300 днів: хворих 0, а лічильник показує 300. Помилки немає, бо <code>ask</code> з порожньою множиною просто нічого не робить.</p></fieldset>
+      <fieldset class="q"><legend>Чим <code>if random 6 = 0</code> відрізняється від <code>if random 6 = 5</code>?</legend>
+        <label><input type="radio" name="t6q2" data-ok> Нічим: обидва спрацьовують в одному випадку з шести</label>
+        <label><input type="radio" name="t6q2"> Друге спрацьовує частіше, бо 5 більше за 0</label>
+        <label><input type="radio" name="t6q2"> Друге не спрацює ніколи</label>
+        <label><input type="radio" name="t6q2"> Перше не спрацює ніколи</label>
+        <p class="why" hidden><code>random 6</code> дає ціле від 0 до 5, і кожне випадає однаково часто. За 60&nbsp;000 кидків у NetLogo нуль випав 9935 разів, п'ятірка – 10&nbsp;035. «Перше не спрацює ніколи» вийшло б, якби <code>random 6</code> давало числа від 1 до 6.</p></fieldset>
+      <fieldset class="q"><legend>Помічник переписав <code>go</code> так: <code>ask turtles [ if state = "sick" [ live-a-day infect-friends ] ]</code>. NetLogo помилок не показує. Що перевірити першим?</legend>
+        <label><input type="radio" name="t6q3"> Чи не змінилися кольори студентів</label>
+        <label><input type="radio" name="t6q3"> Чи правильну версію NetLogo вказано в запиті</label>
+        <label><input type="radio" name="t6q3"> Чи працює кнопка setup</label>
+        <label><input type="radio" name="t6q3" data-ok> Чи не заражає новий хворий друзів того ж дня</label>
+        <p class="why" hidden>NetLogo обходить студентів у випадковому порядку. Хто захворів від друга, якого обійшли раніше, потрапляє в той самий обхід і заражає своїх друзів того ж дня. Помилки немає, але грип іде швидше, ніж ви задумали.</p></fieldset>
+    </div>
+    </section>
+    <section data-tab="Перевірте себе">
+    <details class="check"><summary>Скільки днів хворий студент може заражати друзів?</summary>
+      <p>П'ять: з першого по п'ятий день хвороби. На шостий він одужує раніше, ніж доходить черга заражати.</p>
+    </details>
+    <details class="check"><summary>Чому студент, який одужав, не може захворіти вдруге?</summary>
+      <p>Бо <code>infect-friends</code> звертається лише до друзів зі станом <code>"healthy"</code>. Той, хто одужав, має стан <code>"recovered"</code>, і правило його не бачить. Імунітет у моделі не записано окремо: він випливає з того, до кого звертається правило.</p>
+    </details>
+    <details class="check"><summary>Чому графік оновлюється, хоча в <code>go</code> немає жодної команди для нього?</summary>
+      <p>Команди графіка виконуються щоразу, коли спрацьовує <code>tick</code> (і <code>reset-ticks</code> у setup).</p>
+    </details>
+    </section>
+    <section data-tab="Обговоріть із ШІ">
+    <ul class="discuss">
+      <li>У моделі дружба не змінюється весь сезон, і хворий бачить друзів так само часто, як здоровий. Чи варто це змінити? Як?</li>
+      <li>Шанс 1 із 6 однаковий для всіх пар друзів. Для кого в житті він був би вищим, а для кого нижчим?</li>
+    </ul>
+    <div class="prompt"><p>Я проходжу стартовий курс із NetLogo і хочу обговорити питання: «У моделі грипу шанс заразити друга однаковий для всіх пар друзів. Чи варто зробити його різним, і від чого він мав би залежати?» Не давай готової відповіді й не пиши код за мене. Став мені по одному запитанню і чекай на мою відповідь. Заперечуй мені, наводь протилежну думку і приклади на її користь. Коли я дійду до власного висновку, скажи, що я міг пропустити.</p><button type="button" class="copy">Скопіювати запит</button></div>
+    <p class="note">Помічник може впевнено помилятися щодо NetLogo. Перевіряйте його твердження в словнику й посібнику, а числа – запуском моделі.</p>
+    </section>
+    </div>
+    <p class="src">Kermack, W. O., &amp; McKendrick, A. G. (1927). A contribution to the mathematical theory of epidemics. <i>Proceedings of the Royal Society of London. Series A, 115</i>(772), 700–721. https://doi.org/10.1098/rspa.1927.0118</p>
+    <p class="src">Center for Connected Learning and Computer-Based Modeling. (2026). Interface tab guide. In <i>NetLogo 7.0.4 user manual</i>. Northwestern University. https://docs.netlogo.org/interfacetab</p>
+  </div></details>
+
+  <!-- ============ 7 ============ -->
+  <details class="lesson" id="t7"><summary><span class="num">Тема 7 · хто пише код · 20 хвилин</span><h2>Захід як повзунок: кімната і щеплення</h2><p class="goal">Після цієї теми ви зможете перетворити захід на параметр або на змінене правило моделі.</p></summary>
+  <div class="lesson-body">
+
+    <p>Деканат обирає між двома рішеннями: хворі з четвертого дня сидять у кімнаті або третину студентів щеплять до сезону. Щоб порівняти їх на моделі, кожне рішення треба записати мовою моделі. У цій темі ви додасте обидва.</p>
+    <p>Захід потрапляє в модель одним із двох шляхів. Якщо його можна зробити більшим чи меншим, це параметр, і йому підходить повзунок: щепити можна 10&nbsp;%, третину чи всіх. Якщо захід змінює те, як агент діє, у правилі з'являється умова, а вмикає її перемикач: хворий, що сидить у кімнаті, не заражає друзів.</p>
+    <p>Повзунок і перемикач – глобальні змінні, які створює віджет. У коді їх не оголошують: якщо написати <code>globals [ vaccinated-percent ]</code> і ще мати повзунок із такою назвою, NetLogo відповість <code>There is already a global variable called VACCINATED-PERCENT</code>.</p>
+
+    <h3>Крок 5: два заходи</h3>
+    <ol>
+      <li>Add Widget → Slider. Global variable – <code>vaccinated-percent</code>, найменше значення 0, крок 1, найбільше 100, одиниці – %.</li>
+      <li>Add Widget → Switch. Global variable – <code>stay-in-room?</code>. Знак питання в кінці назви – звичай NetLogo для змінних «так чи ні».</li>
+      <li>Замініть <code>setup</code>, <code>infect-friends</code> і <code>recolor</code> на код нижче.</li>
+    </ol>
+    <pre class="code"><code>to setup
+  clear-all
+  make-students
+  ask one-of turtles [ set state "sick" ]
+  let healthy turtles with [ state = "healthy" ]
+  ask n-of round (count healthy * vaccinated-percent / 100) healthy [
+    set state "vaccinated"
+  ]
+  ask turtles [ recolor ]
+  set peak-sick 1
+  reset-ticks
+end
+
+; хворий заражає кожного здорового друга з шансом 1 із 6
+to infect-friends
+  if stay-in-room? and days-sick &gt;= 4 [ stop ]   ; з четвертого дня сидить у кімнаті
+  ask link-neighbors with [ state = "healthy" ] [
+    if random 6 = 0 [
+      set state "sick"
+      set days-sick 0
+    ]
+  ]
+end
+
+; колір показує, у якому стані студент
+to recolor
+  if state = "healthy" [ set color sky ]
+  if state = "sick" [ set color orange ]
+  if state = "recovered" [ set color gray ]
+  if state = "vaccinated" [ set color green ]
+end</code></pre>
+    <ul class="lines">
+      <li><code>ask one-of turtles [ set state "sick" ]</code><span>Першого хворого обираємо до щеплення: щеплення не може «вилікувати» вже хворого.</span></li>
+      <li><code>let healthy turtles with [ state = "healthy" ]</code><span><code>let</code> створює змінну, яка існує тільки в цій процедурі: тут це всі здорові.</span></li>
+      <li><code>ask n-of round (count healthy * vaccinated-percent / 100) healthy [ … ]</code><span>Обрати серед здорових стільки, скільки відсотків задано повзунком, і щепити. При 33&nbsp;% це 27 студентів із 83.</span></li>
+      <li><code>if stay-in-room? and days-sick &gt;= 4 [ stop ]</code><span>Якщо захід увімкнено і студент хворіє четвертий день чи довше, він нікого не заражає. <code>stop</code> завершує процедуру лише для цього студента.</span></li>
+      <li><code>if state = "vaccinated" [ set color green ]</code><span>Щеплені – зелені. Заразити їх не можна, бо правило звертається тільки до здорових друзів.</span></li>
+    </ul>
+    <p class="dl">Готова модель з описом на вкладці Info і експериментом для <a href="#t9">теми 9</a>: <a href="assets/models/flu-dormitory.nlogox" download>flu-dormitory.nlogox</a>. Ті самі правила має <a href="#sim-flu">модель грипу на сторінці</a> в темі 2.</p>
+    <div class="ai"><b>З ШІ-помічником</b>Просіть одну зміну за раз і кажіть, чого не чіпати: «Додай повзунок vaccinated-percent від 0 до 100&nbsp;%. Щепи цю частку здорових студентів у setup після того, як обрано першого хворого. Інших правил не змінюй». Потім порівняйте новий код зі старим і перевірте повзунок на 0 і 100.</div>
+    <p class="rule">Захід, який можна посилити чи послабити, стає повзунком, а захід, що змінює поведінку агента, – умовою в правилі.</p>
+    <figure class="shot"><img src="assets/netlogo/flu-vacc.png" width="1040" height="440" alt="Вкладка Interface моделі грипу: повзунок vaccinated-percent на 33&nbsp;%, перемикач stay-in-room? увімкнено, у мережі зелені щеплені студенти серед блакитних."><figcaption>Обидва заходи в моделі: щеплено 33&nbsp;%, перемикач кімнати ввімкнено, щеплені – зелені. Знімок екрана NetLogo 7.0.4.</figcaption></figure>
+    <details class="more"><summary>Увесь код готової моделі</summary>
+      <pre class="code"><code>globals [
+  peak-sick   ; найбільша кількість хворих за один день
+]
+
+turtles-own [
+  state       ; "healthy" – здоровий, "sick" – хворіє, "recovered" – одужав, "vaccinated" – щеплений
+  days-sick   ; скільки днів студент уже хворіє
+]
+
+to setup
+  clear-all
+  make-students
+  ask one-of turtles [ set state "sick" ]
+  let healthy turtles with [ state = "healthy" ]
+  ask n-of round (count healthy * vaccinated-percent / 100) healthy [
+    set state "vaccinated"
+  ]
+  ask turtles [ recolor ]
+  set peak-sick 1
+  reset-ticks
+end
+
+; один такт – один день
+to go
+  if not any? turtles with [ state = "sick" ] [ stop ]
+  ask turtles with [ state = "sick" ] [ live-a-day ]
+  ask turtles with [ state = "sick" ] [ infect-friends ]
+  ask turtles [ recolor ]
+  set peak-sick max list peak-sick count turtles with [ state = "sick" ]
+  tick
+end
+
+; хворий прожив ще один день хвороби; після п'ятого дня він одужує
+to live-a-day
+  set days-sick days-sick + 1
+  if days-sick &gt; 5 [ set state "recovered" ]
+end
+
+; хворий заражає кожного здорового друга з шансом 1 із 6
+to infect-friends
+  if stay-in-room? and days-sick &gt;= 4 [ stop ]   ; з четвертого дня сидить у кімнаті
+  ask link-neighbors with [ state = "healthy" ] [
+    if random 6 = 0 [
+      set state "sick"
+      set days-sick 0
+    ]
+  ]
+end
+
+; Студенти заселяються по одному, і кожен новий заводить двох друзів.
+; Друга обираємо через випадкову дружбу: хто має більше друзів,
+; той частіше трапляється на кінці дружби і частіше стає другом новенького.
+to make-students
+  create-turtles 3 [ set-up-student ]
+  ask turtles [ create-links-with other turtles ]
+  repeat 81 [
+    create-turtles 1 [
+      set-up-student
+      while [ count my-links &lt; 2 ] [
+        let friend one-of [ both-ends ] of one-of links
+        if friend != self [ create-link-with friend ]
+      ]
+    ]
+  ]
+  ask links [ set color gray - 3 ]
+  repeat 100 [ layout-spring turtles links 0.3 3 2 ]
+  ask turtles [ if count my-links &gt;= 10 [ set size 2 ] ]
+end
+
+to set-up-student
+  set shape "person"
+  set state "healthy"
+  set days-sick 0
+  setxy random-xcor random-ycor
+end
+
+; колір показує, у якому стані студент
+to recolor
+  if state = "healthy" [ set color sky ]
+  if state = "sick" [ set color orange ]
+  if state = "recovered" [ set color gray ]
+  if state = "vaccinated" [ set color green ]
+end</code></pre>
+    </details>
+
+    <div class="practice">
+    <section data-tab="Пройдіть тест">
+    <div class="quiz">
+      <fieldset class="q"><legend>Ви додали повзунок <code>vaccinated-percent</code> і ще й написали в коді <code>globals [ vaccinated-percent ]</code>. Що станеться?</legend>
+        <label><input type="radio" name="t7q1"> Повзунок перестане рухатися</label>
+        <label><input type="radio" name="t7q1"> Змінна завжди дорівнюватиме 0</label>
+        <label><input type="radio" name="t7q1"> Нічого: друге оголошення NetLogo пропустить</label>
+        <label><input type="radio" name="t7q1" data-ok> NetLogo покаже: <code>There is already a global variable called VACCINATED-PERCENT</code></label>
+        <p class="why" hidden>Повзунок уже створює глобальну змінну, і оголосити її вдруге не можна. Код не запуститься, доки рядок не прибрати з <code>globals</code>.</p></fieldset>
+      <fieldset class="q"><legend>Перемикач <code>stay-in-room?</code> увімкнено. Скільки днів хворий заражає друзів?</legend>
+        <label><input type="radio" name="t7q2"> П'ять днів</label>
+        <label><input type="radio" name="t7q2"> Чотири дні</label>
+        <label><input type="radio" name="t7q2" data-ok> Три дні</label>
+        <label><input type="radio" name="t7q2"> Жодного дня</label>
+        <p class="why" hidden>Умова <code>days-sick &gt;= 4</code> вимикає зараження з четвертого дня. Заражати лишається з першого по третій. «Чотири» – типова помилка: здається, що четвертий день ще входить.</p></fieldset>
+      <fieldset class="q"><legend>Помічник додав щеплення одним рядком після вибору першого хворого: <code>ask n-of 28 turtles [ set state "vaccinated" ]</code>. Що буде?</legend>
+        <label><input type="radio" name="t7q3"> NetLogo покаже помилку: <code>n-of</code> не працює з turtles</label>
+        <label><input type="radio" name="t7q3" data-ok> Приблизно в третині прогонів грип не почнеться: першого хворого теж «щеплять»</label>
+        <label><input type="radio" name="t7q3"> Щеплених буде 27, бо один студент уже хворий</label>
+        <label><input type="radio" name="t7q3"> Щеплені все одно зможуть захворіти</label>
+        <p class="why" hidden><code>n-of 28 turtles</code> обирає з усіх 84, тож хворий потрапляє серед них з шансом 28 із 84. Тоді його стан стає <code>"vaccinated"</code>, і хворих немає. Ми запустили 300 разів: так сталося в 35&nbsp;% прогонів. Тому в нашій моделі щеплюють лише здорових.</p></fieldset>
+    </div>
+    </section>
+    <section data-tab="Перевірте себе">
+    <details class="check"><summary>Деканат хоче перевірити, чи допоможе, якщо хворі сидітимуть у кімнаті не з четвертого, а з другого дня. Як це зробити в моделі?</summary>
+      <p>Замінити число 4 в умові на повзунок, наприклад <code>room-from-day</code>, і писати <code>days-sick &gt;= room-from-day</code>. Тоді день стає параметром заходу.</p>
+    </details>
+    <details class="check"><summary>Чому щеплення – повзунок, а кімната – перемикач?</summary>
+      <p>Щепити можна різну частку студентів, тобто це число. Кімната – правило, яке або діє, або ні. Але й у кімнати може бути параметр: з якого дня.</p>
+    </details>
+    </section>
+    <section data-tab="Обговоріть із ШІ">
+    <ul class="discuss">
+      <li>Що деканату легше зробити: щепити третину студентів чи домовитися, щоб хворі сиділи в кімнаті? Що з цього знає модель, а чого не знає?</li>
+      <li>Чи кожен хворий погодиться сидіти в кімнаті? Як записати в модель, що погоджуються не всі?</li>
+    </ul>
+    <div class="prompt"><p>Я проходжу стартовий курс із NetLogo і хочу обговорити питання: «У моделі грипу хворі з четвертого дня сидять у кімнаті всі без винятку. Наскільки це реалістично і як це змінити в моделі?» Не давай готової відповіді й не пиши код за мене. Став мені по одному запитанню і чекай на мою відповідь. Заперечуй мені, наводь протилежну думку і приклади на її користь. Коли я дійду до власного висновку, скажи, що я міг пропустити.</p><button type="button" class="copy">Скопіювати запит</button></div>
+    <p class="note">Помічник може впевнено помилятися щодо NetLogo. Перевіряйте його твердження в словнику й посібнику, а числа – запуском моделі.</p>
+    </section>
+    </div>
+    <p class="src">Center for Connected Learning and Computer-Based Modeling. (2026). Interface tab guide. In <i>NetLogo 7.0.4 user manual</i>. Northwestern University. https://docs.netlogo.org/interfacetab</p>
+  </div></details>
+
+  <!-- ============ 8 ============ -->
+  <details class="lesson" id="t8"><summary><span class="num">Тема 8 · хто пише код · 20 хвилин</span><h2>Програмування з ШІ-помічником</h2><p class="goal">Після цієї теми ви зможете поставити помічникові завдання так, щоб отримати потрібний код, і перевірити його, перш ніж йому вірити.</p></summary>
+  <div class="lesson-body">
+
+    <p>Помічник написав для кроку 5 такий <code>setup</code>: спершу щеплення, потім перший хворий. При 0 і 33&nbsp;% усе працює. Але поставте повзунок на 100 і натисніть <b>setup</b>, і NetLogo зупиниться з помилкою <code>ASK expected input to be an agent or agentset but got NOBODY instead.</code> Усі 84 студенти щеплені, здорових немає. <code>one-of</code> з порожньої множини повертає <code>nobody</code> – «нікого», а попросити «нікого» не можна. На звичайних значеннях код виглядав правильним, і помилку виявила тільки перевірка крайнього значення.</p>
+    <pre class="code"><code>to setup
+  clear-all
+  make-students
+  ask n-of round (84 * vaccinated-percent / 100) turtles [
+    set state "vaccinated"
+  ]
+  ask one-of turtles with [ state = "healthy" ] [ set state "sick" ]
+  ask turtles [ recolor ]
+  set peak-sick 1
+  reset-ticks
+end</code></pre>
+    <p>У нашій версії (<a href="#t7">тема 7</a>) першого хворого обирають до щеплення, і при 100&nbsp;% модель просто закінчується за шість днів: хворий одужує, нікого не заразивши.</p>
+    <p>Дослідники з команди NetLogo спостерігали, як 30 людей, новачки й досвідчені, будують моделі з мовним помічником. Кожен учасник натрапляв на вигадки помічника. Новачки здебільшого просили одразу всю модель і копіювали код, майже не читаючи. Досвідчені частіше починали з малої частини моделі й читали код критично. Помічники в дослідженні – версій 2023 року, але звички, що допомагали досвідченим, корисні й тепер.</p>
+
+    <h3>Що сказати помічникові</h3>
+    <ul>
+      <li>Версію: «NetLogo 7.0.4, без розширень».</li>
+      <li>Агентів і їхні змінні з назвами, які ви хочете бачити в коді.</li>
+      <li>Правило словами, з числами і в порядку подій: хто, що, коли, з ким.</li>
+      <li>Які віджети вже є і як називаються їхні змінні.</li>
+      <li>Одну зміну за раз і чого не можна змінювати.</li>
+    </ul>
+
+    <h3>Як перевірити те, що він повернув</h3>
+    <ol>
+      <li><b>Прочитайте кожен рядок.</b> Незнайому команду знайдіть у словнику NetLogo (<a href="#t10">тема 10</a>). Не розумієте рядка – не беріть його.</li>
+      <li><b>Запустіть.</b> Натисніть Check на вкладці Code, потім setup і go.</li>
+      <li><b>Спробуйте крайні значення.</b> Повзунки на найменше й найбільше, перемикачі в обидва положення.</li>
+      <li><b>Звірте з відомими числами.</b> 84 студенти, 165 дружб, одужання на шостий день, при 33&nbsp;% – 27 щеплених.</li>
+      <li><b>Порівняйте з власною версією.</b> Якщо ви написали той самий крок самі, запустіть обидві версії серією прогонів (<a href="#t9">тема 9</a>). Середні мають бути близькими.</li>
+    </ol>
+    <div class="ai"><b>З ШІ-помічником</b>Коли NetLogo видає помилку, дайте помічникові повний текст повідомлення, процедуру, у якій вона сталася, і що ви робили. Попросіть спершу пояснити причину, а потім виправлення.</div>
+    <p class="rule">Не прочитали – не беріть; не запустили на крайніх значеннях – не перевірили.</p>
+    <figure class="shot"><img src="assets/netlogo/err-nobody.png" width="798" height="82" alt="Вікно Runtime Error у NetLogo 7.0.4: ASK expected input to be an agent or agentset but got NOBODY instead. error while observer running ASK, called by procedure SETUP."><img src="assets/netlogo/err-nobody-code.png" width="720" height="176" alt="Процедура setup на вкладці Code: спершу ask n-of … [ set state &quot;vaccinated&quot; ], потім ask one-of turtles with [ state = &quot;healthy&quot; ] [ set state &quot;sick&quot; ]. Слово ask у рядку 16 підсвічено червоним."><figcaption>Помилка при 100&nbsp;% щеплених: вікно з повідомленням, а в коді підсвічено місце, де вона сталася. Знімки екрана NetLogo 7.0.4.</figcaption></figure>
+    <details class="more"><summary>Типові помилки помічників у NetLogo</summary>
+      <ul class="lines wide">
+        <li><code>Nothing named RANDOM-CHANCE has been defined.</code><span>Вигадана команда. Звучить правдоподібно, але в NetLogo її немає. Шукайте в словнику справжню: тут це <code>random-float</code> або <code>random</code>.</span></li>
+        <li><code>Nothing named ? has been defined.</code><span>Синтаксис старої версії. Знак <code>?</code> у <code>foreach</code> і <code>task</code> був у NetLogo 5. Від NetLogo 6 пишуть зі стрілкою: <code>foreach [ 1 2 3 ] [ x -&gt; show x ]</code>.</span></li>
+        <li><code>You can't use DAYS-SICK in an observer context, because DAYS-SICK is turtle-only.</code><span>Змінну студента використано там, де діє спостерігач. Її треба загорнути в <code>ask turtles [ … ]</code>.</span></li>
+        <li>Помилки без повідомлення<span>Інший порядок подій, інший шанс, «заодно» змінене правило. NetLogo тут мовчить, допоможуть тільки читання коду і перевірки.</span></li>
+      </ul>
+    </details>
+
+    <div class="practice">
+    <section data-tab="Пройдіть тест">
+    <div class="quiz">
+      <fieldset class="q"><legend>Помічник дав рядок <code>foreach [ 1 2 3 ] [ show ? ]</code>, і NetLogo пише <code>Nothing named ? has been defined.</code> У чому справа?</legend>
+        <label><input type="radio" name="t8q1"> Бракує закривної дужки</label>
+        <label><input type="radio" name="t8q1" data-ok> Це синтаксис NetLogo 5; тепер пишуть <code>[ x -&gt; show x ]</code></label>
+        <label><input type="radio" name="t8q1"> Команда <code>show</code> не працює всередині <code>foreach</code></label>
+        <label><input type="radio" name="t8q1"> Спершу треба натиснути setup</label>
+        <p class="why" hidden>Знак <code>?</code> був у NetLogo 5. З NetLogo 6 замість нього пишуть стрілку з назвою змінної. <code>foreach [ 1 2 3 ] [ x -&gt; show x ]</code> у NetLogo 7.0.4 показує 1, 2 і 3.</p></fieldset>
+      <fieldset class="q"><legend>Як найкраще попросити помічника про наступний крок моделі грипу?</legend>
+        <label><input type="radio" name="t8q2"> «Напиши модель грипу в гуртожитку»</label>
+        <label><input type="radio" name="t8q2"> «Зроби мою модель кращою і правильнішою»</label>
+        <label><input type="radio" name="t8q2"> «Напиши модель епідемії, як у науковій статті»</label>
+        <label><input type="radio" name="t8q2" data-ok> «NetLogo 7.0.4. Додай перемикач stay-in-room?: з четвертого дня хвороби студент нікого не заражає. Інших правил не змінюй»</label>
+        <p class="why" hidden>Останній запит називає версію, одну зміну, правило з числами і те, чого не чіпати. Перші три залишають помічникові вгадувати, що саме ви хочете, і він перепише модель по-своєму.</p></fieldset>
+      <fieldset class="q"><legend>NetLogo пише: <code>You can't use DAYS-SICK in an observer context, because DAYS-SICK is turtle-only.</code> Де шукати помилку?</legend>
+        <label><input type="radio" name="t8q3" data-ok> У рядку, де <code>days-sick</code> ужито поза <code>ask turtles [ … ]</code></label>
+        <label><input type="radio" name="t8q3"> У <code>turtles-own</code>: там <code>days-sick</code> оголошено неправильно</label>
+        <label><input type="radio" name="t8q3"> У повзунку, якщо його змінна називається так само</label>
+        <label><input type="radio" name="t8q3"> У версії NetLogo: потрібна новіша</label>
+        <p class="why" hidden><code>days-sick</code> є в кожного студента, а спостерігач її не має. Отже, рядок виконує спостерігач. Оголошення в <code>turtles-own</code> якраз правильне: саме тому NetLogo і знає, що змінна належить черепашкам.</p></fieldset>
+    </div>
+    </section>
+    <section data-tab="Перевірте себе">
+    <details class="check"><summary>Помічник дав код, який запускається без помилок. Чи можна вважати його правильним?</summary>
+      <p>Ні. Помилки в правилах NetLogo не помічає: код може робити не те, що ви задумали. Треба прочитати рядки, перевірити крайні значення й відомі числа.</p>
+    </details>
+    <details class="check"><summary>Чому краще просити по одній зміні?</summary>
+      <p>Малу зміну легко прочитати й перевірити. Якщо після неї щось зламалося, відомо, де шукати.</p>
+    </details>
+    </section>
+    <section data-tab="Обговоріть із ШІ">
+    <ul class="discuss">
+      <li>Коли ШІ-помічник прискорює навчання, а коли заважає навчитися?</li>
+      <li>Як переконатися, що ви розумієте код, який написали не ви?</li>
+    </ul>
+    <div class="prompt"><p>Я проходжу стартовий курс із NetLogo і хочу обговорити питання: «Коли ШІ-помічник допомагає навчитися програмувати моделі в NetLogo, а коли заважає?» Не давай готової відповіді й не пиши код за мене. Став мені по одному запитанню і чекай на мою відповідь. Заперечуй мені, наводь протилежну думку і приклади на її користь. Коли я дійду до власного висновку, скажи, що я міг пропустити.</p><button type="button" class="copy">Скопіювати запит</button></div>
+    <p class="note">Помічник може впевнено помилятися щодо NetLogo. Перевіряйте його твердження в словнику й посібнику, а числа – запуском моделі.</p>
+    </section>
+    </div>
+    <p class="src">Chen, J., Lu, X., Du, Y., Rejtig, M., Bagley, R., Horn, M. S., &amp; Wilensky, U. J. (2024). Learning agent-based modeling with LLM companions: Experiences of novices and experts using ChatGPT &amp; NetLogo Chat. In <i>Proceedings of the CHI Conference on Human Factors in Computing Systems</i> (pp. 1–18). ACM. https://doi.org/10.1145/3613904.3642377</p>
+  </div></details>
+
+  <!-- ============ 9 ============ -->
+  <details class="lesson" id="t9"><summary><span class="num">Тема 9 · хто пише код · 20 хвилин</span><h2>Серія прогонів у BehaviorSpace</h2><p class="goal">Після цієї теми ви зможете запустити серію прогонів моделі й відкрити таблицю результатів.</p></summary>
+  <div class="lesson-body">
+
+    <p>Запустіть модель грипу з 33&nbsp;% щеплених кілька разів. Буває, що грип згасає на першому ж студенті, а буває, що хворіє сорок людей. Який із цих прогонів «правильний»? Жоден окремо. Відповідь дає тільки серія: як часто трапляється кожен результат і яке середнє. У цій темі ви запустите таку серію в NetLogo.</p>
+    <p>BehaviorSpace запускає модель багато разів з різними значеннями повзунків і записує обрані показники в таблицю. Відкрийте його в меню Tools → BehaviorSpace і натисніть New. У вікні експерименту заповніть:</p>
+    <ul class="lines wide">
+      <li><code>Vary variables as follows</code><span><code>["vaccinated-percent" 0 33]</code><br><code>["stay-in-room?" false true]</code><br>Два значення на кожен захід – чотири поєднання.</span></li>
+      <li><code>Repetitions</code><span>50 прогонів на кожне поєднання, разом 200.</span></li>
+      <li><code>Measure runs using these reporters</code><span><code>peak-sick</code><br><code>count turtles with [ state = "recovered" ]</code><br>Найбільше хворих за день і скільки людей перехворіло.</span></li>
+      <li><code>Run metrics every step</code><span>Зніміть позначку: потрібен лише кінець прогону.</span></li>
+      <li><code>Setup commands</code> / <code>Go commands</code><span><code>setup</code> / <code>go</code></span></li>
+      <li><code>Time limit</code><span>365 – запобіжник. Модель і так зупиниться, коли хворих не стане.</span></li>
+    </ul>
+    <p>Натисніть OK, потім Run. У вікні Run Options оберіть Table output, вкажіть файл <code>.csv</code> і запустіть. У готовій моделі цей експеримент уже є під назвою measures. На звичайному ноутбуці 200 прогонів тривають кілька секунд.</p>
+    <p>Таблиця починається шістьма службовими рядками, далі – один рядок на прогін. Відкрийте файл в Excel, видаліть службові рядки і зробіть зведену таблицю: у рядках – значення двох заходів, у значеннях – середнє. Ось що вийшло в одній серії з 200 прогонів. У дужках – найменше й найбільше число тих, хто перехворів. Ваші числа будуть трохи іншими.</p>
+    <div class="tablewrap"><table class="res">
+      <thead><tr><th>Щеплено</th><th>Кімната</th><th>Найбільше хворих за день</th><th>Перехворіли</th></tr></thead>
+      <tbody>
+        <tr><td>0&nbsp;%</td><td>ні</td><td class="n">40</td><td class="n">61 (1–82)</td></tr>
+        <tr><td>0&nbsp;%</td><td>так</td><td class="n">31</td><td class="n">44 (1–70)</td></tr>
+        <tr><td>33&nbsp;%</td><td>ні</td><td class="n">16</td><td class="n">25 (1–44)</td></tr>
+        <tr><td>33&nbsp;%</td><td>так</td><td class="n">9</td><td class="n">12 (1–46)</td></tr>
+      </tbody>
+    </table></div>
+    <p>Подивіться на числа в дужках. У кожному поєднанні є прогони, де перехворів лише перший студент, і прогони, де грип охопив десятки людей. Середнє ховає цей розкид. Скільки прогонів потрібно і як порівнювати заходи, розбираємо третього дня школи.</p>
+    <p class="rule">Один прогін нічого не доводить: порівнюють серії прогонів, і не лише середні, а й розкид.</p>
+    <p>Спробуйте самі: модель на сторінці робить серію з 50 прогонів, як BehaviorSpace, і додає рядок у таблицю. Змініть заходи й запустіть ще серію.</p>
+    <figure class="sim" id="sim-series">
+      <div class="sim-controls">
+        <button type="button">50 прогонів</button>
+        <label>щеплено <input type="range" min="0" max="100" step="1" value="0"> <span class="val">0&nbsp;%</span></label>
+        <label><input type="checkbox"> кімната з 4-го дня</label>
+      </div>
+      <canvas width="720" height="260" role="img" aria-label="Гістограма: скільки студентів перехворіло в кожному з 50 прогонів"></canvas>
+      <p class="sim-out"></p>
+      <div class="tablewrap"><table class="res">
+        <thead><tr><th>Щеплено</th><th>Кімната</th><th>Найбільше хворих</th><th>Хворіли за прогін</th></tr></thead>
+        <tbody></tbody>
+      </table></div>
+      <figcaption>Стовпчик гістограми – скільки прогонів закінчилися з такою кількістю перехворілих. У таблиці – середні за серію, у дужках – найменше й найбільше. Правила ті самі, що у flu-dormitory.nlogox.</figcaption>
+    </figure>
+    <details class="more"><summary>Як виглядає таблиця і що робити з комами в Excel</summary>
+      <p>Перші рядки після службових:</p>
+      <pre class="code"><code>"[run number]","vaccinated-percent","stay-in-room?","[step]","peak-sick","count turtles with [ state = ""recovered"" ]"
+"2","0","false","31","40","80"
+"6","0","false","25","37","72"</code></pre>
+      <p>Тут <code>[step]</code> – скільки днів тривав прогін. Прогони йдуть паралельно, тому номери в таблиці не по порядку. Якщо українська версія Excel прочитала дробові числа як текст, змініть тип стовпчика з урахуванням локалі English (United States): NetLogo пише дроби з крапкою.</p>
+      <a class="video" href="https://youtu.be/enY6D_ewvIc" target="_blank" rel="noopener">Agent based modeling with NetLogo<span>Артем Сердюк, 52 хвилини, українською. BehaviorSpace і аналіз таблиці в Excel – після розбору коду</span></a>
+      <p class="note">У відео вікно BehaviorSpace має старіший вигляд, але поля ті самі. Відео показує й аналіз таблиці з ШІ-помічником. Перевіряйте його висновки так само, як код: на даних, які бачите самі.</p>
+    </details>
+
+    <div class="practice">
+    <section data-tab="Пройдіть тест">
+    <div class="quiz">
+      <fieldset class="q"><legend>Скільки прогонів зробить експеримент, якщо у Vary variables as follows записано <code>["vaccinated-percent" 0 33 66]</code> і <code>["stay-in-room?" false true]</code>, а Repetitions – 20?</legend>
+        <label><input type="radio" name="t9q1"> 26</label>
+        <label><input type="radio" name="t9q1"> 40</label>
+        <label><input type="radio" name="t9q1"> 60</label>
+        <label><input type="radio" name="t9q1" data-ok> 120</label>
+        <p class="why" hidden>3 значення × 2 значення = 6 поєднань, і кожне повторюється 20 разів. Ми запустили такий експеримент: у таблиці 120 рядків. 60 вийшло б, якби повтори множили лише на значення щеплення.</p></fieldset>
+      <fieldset class="q"><legend>У таблиці для одного прогону <code>[step]</code> дорівнює 6, а перехворів один студент. Що сталося?</legend>
+        <label><input type="radio" name="t9q2"> Експеримент зламався на шостому дні</label>
+        <label><input type="radio" name="t9q2"> Захворіло шестеро студентів</label>
+        <label><input type="radio" name="t9q2" data-ok> Перший хворий нікого не заразив і одужав, тож модель зупинилася</label>
+        <label><input type="radio" name="t9q2"> BehaviorSpace зробив 6 прогонів замість одного</label>
+        <p class="why" hidden>Хворий одужує на шостий день. Якщо він нікого не заразив, хворих не лишається, і <code>go</code> зупиняє модель. <code>[step]</code> – номер кроку, а не кількість прогонів чи хворих.</p></fieldset>
+      <fieldset class="q"><legend>Ви дали помічникові таблицю з 200 прогонів, і він пише: «Щеплення третини зменшує кількість хворих у 2,4 раза». Що робити?</legend>
+        <label><input type="radio" name="t9q3"> Вставити число у висновки: таблиця велика, отже, число точне</label>
+        <label><input type="radio" name="t9q3" data-ok> Порахувати середні за групами самому, у зведеній таблиці, і порівняти</label>
+        <label><input type="radio" name="t9q3"> Спитати помічника, чи він упевнений у числі</label>
+        <label><input type="radio" name="t9q3"> Запустити ще 200 прогонів і дати таблицю помічникові знову</label>
+        <p class="why" hidden>Число легко перевірити: середні за групами дає зведена таблиця. Помічник міг порахувати не той стовпчик або не ті рядки, а запитання «чи впевнений» нічого не перевіряє.</p></fieldset>
+    </div>
+    </section>
+    <section data-tab="Перевірте себе">
+    <details class="check"><summary>Одне й те саме поєднання заходів дає в одному прогоні 1 перехворілого, а в іншому 70. Чому?</summary>
+      <p>Через випадок: хто захворів першим (популярний чи ні), кого він заразив у перші дні. Тому один прогін нічого не доводить, і порівнюють серії.</p>
+    </details>
+    <details class="check"><summary>Ви хочете порівняти щеплення 0, 10, 20 і 30&nbsp;%. Що змінити в експерименті?</summary>
+      <p>У Vary variables as follows написати <code>["vaccinated-percent" [0 10 30]]</code> – від 0 до 30 з кроком 10. Тоді поєднань стане вісім, а прогонів – 400.</p>
+    </details>
+    </section>
+    <section data-tab="Обговоріть із ШІ">
+    <ul class="discuss">
+      <li>Скільки прогонів достатньо, щоб порівняти два заходи? Від чого це залежить?</li>
+      <li>Як розповісти деканату про розкид результатів так, щоб це не прозвучало як «модель нічого не знає»?</li>
+    </ul>
+    <div class="prompt"><p>Я проходжу стартовий курс із NetLogo і хочу обговорити питання: «Як пояснити людині без математичної освіти, чому модель грипу з тими самими заходами дає то 1, то 70 перехворілих, і що з цього випливає для рішення?» Не давай готової відповіді й не пиши код за мене. Став мені по одному запитанню і чекай на мою відповідь. Заперечуй мені, наводь протилежну думку і приклади на її користь. Коли я дійду до власного висновку, скажи, що я міг пропустити.</p><button type="button" class="copy">Скопіювати запит</button></div>
+    <p class="note">Помічник може впевнено помилятися щодо NetLogo. Перевіряйте його твердження в словнику й посібнику, а числа – запуском моделі.</p>
+    </section>
+    </div>
+    <p class="src">Center for Connected Learning and Computer-Based Modeling. (2026). BehaviorSpace guide. In <i>NetLogo 7.0.4 user manual</i>. Northwestern University. https://docs.netlogo.org/behaviorspace</p>
+  </div></details>
+
+  <!-- ============ 10 ============ -->
+  <details class="lesson" id="t10"><summary><span class="num">Тема 10 · хто пише код · 10 хвилин</span><h2>Типові помилки і де шукати довідку</h2><p class="goal">Після цієї теми ви зможете за текстом помилки зрозуміти, що сталося, і знайти потрібну команду в словнику.</p></summary>
+  <div class="lesson-body">
+
+    <p>Ви ввели в кроці 1 <code>set day-sick 0</code> замість <code>set days-sick 0</code>. NetLogo не дасть запустити модель: над кодом з'явиться смуга з повідомленням <code>Nothing named DAY-SICK has been defined.</code> Повідомлення каже, що не так і де, треба лише прочитати його уважно. У цій темі – найчастіші повідомлення і де шукати довідку.</p>
+    <p>Помилки бувають двох видів. Помилки компіляції NetLogo знаходить ще до запуску: коли ви натискаєте Check на вкладці Code або переходите на іншу вкладку. Помилки виконання стаються під час роботи: модель зупиняється й показує вікно з повідомленням. Ось ті, що трапляються найчастіше. Кожну ми відтворили в NetLogo 7.0.4.</p>
+    <ul class="lines wide">
+      <li><code>Nothing named DAY-SICK has been defined.</code><span>Описка в назві, змінну не оголошено або команди не існує. Перевірте назву в <code>turtles-own</code>, <code>globals</code>, на віджетах і в словнику.</span></li>
+      <li><code>You can't use FD in an observer context, because FD is turtle-only.</code><span>Команда черепашки там, де діє спостерігач. Загорніть її в <code>ask turtles [ … ]</code>.</span></li>
+      <li><code>No closing bracket for this open bracket.</code><span>Бракує <code>]</code>. Повідомлення вказує на дужку, що лишилася без пари.</span></li>
+      <li><code>ASK expected input to be an agent or agentset but got NOBODY instead.</code><span>Ви попросили агента, якого немає: <code>one-of</code> з порожньої множини. Перевірте крайні значення повзунків (<a href="#t8">тема 8</a>).</span></li>
+    </ul>
+    <p>Модель без помилок, але кнопка <b>go</b> ніколи не відтискається? У <code>go</code> немає умови зупинки <code>stop</code>, або вона ніколи не стає правдивою.</p>
+    <p>Де шукати довідку:</p>
+    <ul>
+      <li><a href="https://docs.netlogo.org/dictionary" target="_blank" rel="noopener">Словник NetLogo</a> (NetLogo Dictionary) – усі команди з прикладами. На вкладці Code виділіть команду й натисніть F1: відкриється її сторінка.</li>
+      <li><a href="https://ccl.northwestern.edu/netlogo/bind/" target="_blank" rel="noopener">Beginner's Interactive NetLogo Dictionary</a> – словник для початківців.</li>
+      <li>Бібліотека моделей, тека Code Examples: короткі моделі, кожна показує один прийом.</li>
+      <li><a href="https://docs.netlogo.org/" target="_blank" rel="noopener">Посібник NetLogo 7.0.4</a> – уроки, опис інтерфейсу, Programming Guide.</li>
+      <li><a href="https://forum.netlogo.org/" target="_blank" rel="noopener">Форум NetLogo</a> – якщо нічого не допомогло. Додайте текст помилки й найменший шматок коду, на якому вона повторюється.</li>
+    </ul>
+    <p>Чи робить модель те, що задумано, – окрема і більша тема: програмні перевірки, граничні значення, початкові значення генератора випадкових чисел. Її розбираємо другого дня школи.</p>
+    <p class="rule">Прочитайте повідомлення до кінця: воно каже, що не так і де.</p>
+    <figure class="shot"><img src="assets/netlogo/err-typo.png" width="760" height="404" alt="Вкладка Code у NetLogo 7.0.4: над кодом смуга з повідомленням Nothing named DAY-SICK has been defined. У рядку 11 написано set day-sick 0."><figcaption>Помилка компіляції: смуга з повідомленням над кодом. Знімок екрана NetLogo 7.0.4.</figcaption></figure>
+    <details class="more"><summary>Ще три повідомлення</summary>
+      <ul class="lines wide">
+        <li><code>END expected</code><span>Процедура не закінчена словом <code>end</code>.</span></li>
+        <li><code>The tick counter has not been started yet. Use RESET-TICKS.</code><span>У <code>setup</code> немає <code>reset-ticks</code>, а <code>go</code> вже викликає <code>tick</code>.</span></li>
+        <li><code>There is already a global variable called …</code><span>Ту саму змінну оголошено двічі: у <code>globals</code> і на повзунку чи перемикачі. Видаліть її з <code>globals</code>.</span></li>
+      </ul>
+    </details>
+
+    <div class="practice">
+    <section data-tab="Пройдіть тест">
+    <div class="quiz">
+      <fieldset class="q"><legend>Де помилка в цьому коді? <code>to setup</code> / <code>clear-all</code> / <code>create-turtles 10 [ set color red</code> / <code>reset-ticks</code> / <code>end</code></legend>
+        <label><input type="radio" name="t10q1" data-ok> У рядку <code>create-turtles 10 [ set color red</code>: бракує <code>]</code></label>
+        <label><input type="radio" name="t10q1"> Бракує <code>end</code> наприкінці процедури</label>
+        <label><input type="radio" name="t10q1"> <code>reset-ticks</code> треба поставити перед <code>clear-all</code></label>
+        <label><input type="radio" name="t10q1"> <code>clear-all</code> стирає черепашок, тому їх не буде</label>
+        <p class="why" hidden>NetLogo пише <code>No closing bracket for this open bracket.</code> і вказує на дужку після <code>create-turtles 10</code>. <code>end</code> на місці, а <code>reset-ticks</code> якраз має стояти наприкінці <code>setup</code>.</p></fieldset>
+      <fieldset class="q"><legend>Ви забули, що повертає <code>n-of</code>. Як дізнатися найшвидше?</legend>
+        <label><input type="radio" name="t10q2"> Написати питання на форумі NetLogo</label>
+        <label><input type="radio" name="t10q2" data-ok> Виділити <code>n-of</code> на вкладці Code і натиснути F1</label>
+        <label><input type="radio" name="t10q2"> Переписати код так, щоб обійтися без <code>n-of</code></label>
+        <label><input type="radio" name="t10q2"> Пробувати різні варіанти, доки код не запрацює</label>
+        <p class="why" hidden>F1 відкриває сторінку словника для виділеної команди: опис і приклади. Форум корисний, коли словник не допоміг, але відповіді доведеться чекати.</p></fieldset>
+    </div>
+    </section>
+    <section data-tab="Перевірте себе">
+    <details class="check"><summary>Модель видає <code>Nothing named INFECT has been defined.</code> Які можуть бути причини?</summary>
+      <p>Процедуру <code>infect</code> не написано, її назва в коді інша (наприклад, <code>infect-friends</code>), або це вигадана команда, якої в NetLogo немає.</p>
+    </details>
+    <details class="check"><summary>Як дізнатися, що робить <code>layout-spring</code> і які в неї три числа?</summary>
+      <p>Виділити слово на вкладці Code і натиснути F1, або знайти його в словнику NetLogo.</p>
+    </details>
+    </section>
+    <section data-tab="Обговоріть із ШІ">
+    <ul class="discuss">
+      <li>Чому помилка, про яку NetLogo мовчить, небезпечніша за ту, на якій модель зупиняється?</li>
+      <li>Який найменший шматок коду варто показати на форумі, щоб вам змогли допомогти?</li>
+    </ul>
+    <div class="prompt"><p>Я проходжу стартовий курс із NetLogo і хочу обговорити питання: «Яка помилка в агентній моделі небезпечніша: та, на якій NetLogo зупиняється, чи та, про яку він мовчить?» Не давай готової відповіді й не пиши код за мене. Став мені по одному запитанню і чекай на мою відповідь. Заперечуй мені, наводь протилежну думку і приклади на її користь. Коли я дійду до власного висновку, скажи, що я міг пропустити.</p><button type="button" class="copy">Скопіювати запит</button></div>
+    <p class="note">Помічник може впевнено помилятися щодо NetLogo. Перевіряйте його твердження в словнику й посібнику, а числа – запуском моделі.</p>
+    </section>
+    </div>
+    <p class="src">Center for Connected Learning and Computer-Based Modeling. (2026). NetLogo dictionary. In <i>NetLogo 7.0.4 user manual</i>. Northwestern University. https://docs.netlogo.org/dictionary</p>
+    <p class="src">Railsback, S. F., &amp; Grimm, V. (2019). <i>Agent-based and individual-based modeling: A practical introduction</i> (2nd ed.). Princeton University Press.</p>
+  </div></details>
+
+  <div class="course-next">
+    <a class="btn ghost" href="course-abm.html">Назад: курс 1. Агентне моделювання: основні поняття</a>
+    <a class="btn" href="course-social.html">Далі: курс 3. Соціальні науки для моделі політики</a>
+  </div>
+</div></section>
+
+<footer class="foot"><div class="wrap">
+  <div>
+    <b style="color:#fff">Зимова школа з агентного моделювання</b><br>
+    СоціоЛаб · Державний університет «Житомирська політехніка»<br>
+    Запитання: Артем Сердюк, <a class="mail" data-u="kipz_sai" data-d="ztu.edu.ua">kipz_sai [at] ztu.edu.ua</a>
+  </div>
+  <span class="brand"><span class="logo-links"><img class="logos" src="assets/logos_row_white.png" alt=""><a class="l1" href="https://ztu.edu.ua/department/59.html" target="_blank" rel="noopener" aria-label="Факультет національної безпеки, права та міжнародних відносин"></a><a class="l2" href="https://ztu.edu.ua/department/3.html" target="_blank" rel="noopener" aria-label="Факультет інформаційно-комп'ютерних технологій"></a></span><span class="brand-sep" aria-hidden="true"></span><img class="logo-lab" src="assets/sociolab_white.png" alt=""></span>
+</div></footer>
+
+<script src="assets/course.js"></script>
+<script src="assets/course-netlogo.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>
