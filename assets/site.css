@@ -198,6 +198,7 @@ table.sched tr.studio td { background: var(--pale); }
 table.sched b { color: var(--blue); }
 button.lect {
   font: inherit; color: var(--blue); background: none; border: 0; padding: 0; cursor: pointer;
+  text-align: left;
   text-decoration: underline; text-decoration-style: dotted; text-underline-offset: 3px;
 }
 button.lect:hover, button.lect:focus-visible { text-decoration-style: solid; }
@@ -255,10 +256,15 @@ details.topic { border-top: 1px solid var(--sky); border-bottom: 0; padding: 0; 
 .topic summary::after { content: "+"; position: static; grid-column: 3; grid-row: 1; text-align: right; font-size: 22px; line-height: 1; color: var(--blue); }
 .topic[open] summary::after { content: "–"; }
 .topic .tn { grid-column: 1; grid-row: 1; font-size: 14px; font-weight: 700; color: var(--soft); }
+/* schematic line icon per topic, in the opened part under the header;
+   symbols live in the sprite at the top of topics.html */
+svg.sprite { display: none; }
+.topic .tb { display: grid; grid-template-columns: 46px 1fr; gap: 0 28px; align-items: start; margin: 0 28px 0 34px; padding-bottom: 18px; }
+.topic .ti { display: block; width: 46px; height: 46px; margin: 0; color: var(--blue); fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .topic h3 { grid-column: 2; grid-row: 1; font-size: 19px; margin: 0; }
 .topic .td { grid-column: 2; margin-top: 2px; font-size: 15.5px; font-weight: 400; color: var(--blue-deep); }
 .topic summary:hover h3, .topic summary:focus-visible h3 { text-decoration: underline; }
-.topic dl { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 28px; margin: 0 28px 0 34px; padding-bottom: 18px; }
+.topic dl { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 28px; margin: 0; }
 .topic dt { font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin-bottom: 1px; }
 .topic dd { margin: 0; font-size: 14.5px; line-height: 1.5; color: var(--ink); }
 .chip { display: inline-block; border: 1px solid var(--sky); border-radius: 3px; padding: 0 8px; font-size: 13.5px; margin: 2px 4px 2px 0; color: var(--blue); }
@@ -411,7 +417,7 @@ details.more > summary { font-size: 15px; }
 .sim-controls label { display: flex; gap: 8px; align-items: center; }
 .sim-controls input[type="range"] { accent-color: var(--blue); }
 .sim-out { font-size: 14.5px; color: var(--blue-deep); margin-top: 10px; min-height: 1.6em; }
-.src { font-size: 14px; color: var(--muted); margin-top: 14px; padding-left: 1.6em; text-indent: -1.6em; }
+.src { font-size: 14px; color: var(--muted); margin-top: 14px; padding-left: 1.6em; text-indent: -1.6em; overflow-wrap: anywhere; }
 a.video { display: block; border-top: 2px solid var(--blue); padding: 12px 0; margin: 18px 0; text-decoration: none; font-weight: 700; }
 a.video span { display: block; font-weight: 400; font-size: 14px; color: var(--muted); }
 .course-next { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; margin-top: 60px; padding-top: 20px; border-top: 1px solid var(--ink); }
@@ -444,7 +450,8 @@ a.video span { display: block; font-weight: 400; font-size: 14px; color: var(--m
 }
 @media (max-width: 600px) {
   .topic summary { grid-template-columns: 26px 1fr 24px; }
-  .topic dl { margin-left: 26px; margin-right: 0; }
+  .topic .tb { grid-template-columns: 34px 1fr; gap: 0 16px; margin-left: 26px; margin-right: 0; }
+  .topic .ti { width: 34px; height: 34px; }
   body { font-size: 15.5px; }
   .lesson-body { font-size: 16px; padding-bottom: 52px; }
   .practice-row { display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; }
