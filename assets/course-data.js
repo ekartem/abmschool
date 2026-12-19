@@ -422,7 +422,7 @@
       tallyBtns.forEach((b) => { b.disabled = false; });
       go.disabled = false;
       go.textContent = C.reducedMotion ? "Наступна подія" : "Почати";
-      out.textContent = C.reducedMotion ? "Рух вимкнено: кожне натискання «Наступна подія» показує наступну мить; стрілка – куди людина рухається." : "";
+      out.textContent = C.reducedMotion ? "Рух вимкнено: кожне натискання «Наступна подія» показує, що сталося далі; стрілка – куди людина рухається." : "";
       draw(0, C.reducedMotion);
     }
     go.addEventListener("click", play);
@@ -1058,7 +1058,7 @@
       const never = counts[values.indexOf(Infinity)], fifty = counts[values.indexOf(50)];
       out.textContent = "У цьому наборі до тролейбуса чекатимуть " + never + " зі 100 агентів (в анкеті так відповіли 3 з 15, тобто 20" + NBSP +
         "%), а 50 хвилин – " + fifty + " (в анкеті 1 з 15, тобто близько 7 зі 100).";
-      svg.setAttribute("aria-label", "Угорі 15 відповідей анкети, унизу 100 агентів, набраних із них навмання; у кожному стовпчику агентів приблизно стільки ж зі 100, скільки відповідей із 15. " + out.textContent);
+      svg.setAttribute("aria-label", "Угорі 15 відповідей анкети, унизу 100 агентів, набраних із них навмання; частка агентів у кожному стовпчику приблизно така сама, як частка відповідей серед 15. " + out.textContent);
     }
     btn.addEventListener("click", drawAll);
     fig.classList.add("js");

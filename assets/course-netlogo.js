@@ -200,7 +200,7 @@
     function report() {
       const c = counts(m.state);
       if (m.done) {
-        out.textContent = `Хворих не лишилося на ${m.day}-й день. Найбільше хворих за день: ${m.peak}. Перехворіли: ${c[RECOVERED]} із 84.`;
+        out.textContent = `Хворих не лишилося на ${m.day}-й день. Найбільше хворих одночасно: ${m.peak}. Перехворіли: ${c[RECOVERED]} із 84.`;
       } else {
         out.textContent = `День ${m.day} · здорові ${c[HEALTHY]} · хворіють ${c[SICK]} · одужали ${c[RECOVERED]}` +
           (c[VACCINATED] ? ` · щеплені ${c[VACCINATED]}` : "");
@@ -275,7 +275,7 @@
       });
       ctx.fillStyle = C.muted; ctx.font = `${fs}px ${FONT}`; ctx.textBaseline = "top"; ctx.textAlign = "center";
       [0, 20, 40, 60, 84].forEach((v) => ctx.fillText(String(v), P.x + v / (BINS * BIN) * P.w, P.y + P.h + 6));
-      ctx.fillText("хворіли за прогін, студентів", P.x + P.w / 2, P.y + P.h + 1.4 * fs + 8);
+      ctx.fillText("перехворіли за прогін, студентів", P.x + P.w / 2, P.y + P.h + 1.4 * fs + 8);
       ctx.textAlign = "right"; ctx.textBaseline = "middle";
       ctx.fillText(String(yMax), P.x - 8, P.y); ctx.fillText("0", P.x - 8, P.y + P.h);
 

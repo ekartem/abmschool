@@ -143,7 +143,7 @@
       if (!done) out.textContent = "День " + day + ": нова звичка вже в " + n + " із " + N + " студентів.";
       else if (n === N) out.textContent = "Звичка охопила весь поверх за " + day + " " + days(day) + ".";
       else if (n === 1) out.textContent = "Звичка не пішла далі першої студентки: жодному з її друзів не досить одного друга.";
-      else out.textContent = "Звичка зупинилася на день " + day + ": вона в " + n + " із " + N + " студентів, і далі ніхто не приєднується.";
+      else out.textContent = "День " + day + ": звичка зупинилася. Вона в " + n + " із " + N + " студентів, і далі ніхто не приєднується.";
       stepBtn.disabled = done;
     }
     function days(n) {
@@ -248,7 +248,7 @@
       el("line", { x1: x(n), y1: 182, x2: x(n), y2: 188, stroke: SKY }, svg);
       el("text", { x: x(n), y: 204, "text-anchor": "middle", "font-size": 13, fill: MUTED }, svg).textContent = String(n);
     }
-    el("text", { x: X1, y: 226, "text-anchor": "end", "font-size": 13, fill: MUTED }, svg).textContent = "скільки студентів перехворіло, з 84";
+    el("text", { x: X1, y: 226, "text-anchor": "end", "font-size": 13, fill: MUTED }, svg).textContent = "скільки студентів із 84 перехворіло";
     const layers = { base: el("g", {}, svg), measure: el("g", {}, svg) };
     const means = {
       base: el("line", { stroke: INK, "stroke-width": 3 }, svg),
@@ -403,7 +403,7 @@
     const out = fig.querySelector(".sim-out");
     const [again, sideBtn] = fig.querySelectorAll(".sim-controls button");
     const WHOLE = "Поки всі кроки відбуваються, захід дає результат.";
-    const ASIDE = "Ланцюжок не розірвався, а звернув убік: правило діє, а хворих не поменшало.";
+    const ASIDE = "Ланцюжок не розірвався, а звернув убік: правило діє, а хворих може не поменшати.";
     let breakText = "";
     function mend() {
       lis.forEach((li) => li.classList.remove("broken", "after", "cut"));

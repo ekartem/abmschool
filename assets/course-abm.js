@@ -296,7 +296,7 @@
       const mean = (r) => r.reduce((a, b) => a + b, 0) / r.length;
       const small = (r) => pct(r.filter((v) => v < 10).length / r.length);
       const sd = (r) => { const m = mean(r); return Math.sqrt(r.reduce((a, v) => a + (v - m) ** 2, 0) / (r.length - 1)); };
-      out.textContent = "Прогонів: " + n + ". Останній: нічого не робимо – " + last[0] + ", хворі в кімнаті – " + last[1] +
+      out.textContent = "Прогонів: " + n + ". Останній прогін: нічого не робимо – " + last[0] + ", хворі в кімнаті – " + last[1] +
         " (помаранчеві стовпчики). Середнє: " + Math.round(mean(res[0])) + " і " + Math.round(mean(res[1])) +
         (n > 1 ? ". Стандартне відхилення: " + Math.round(sd(res[0])) + " і " + Math.round(sd(res[1])) : "") +
         ". Спалах згас, не дійшовши до 10 хворих: " + small(res[0]) + " і " + small(res[1]) + " прогонів.";
