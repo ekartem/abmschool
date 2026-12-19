@@ -2,7 +2,11 @@
 <html lang="uk">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://*.googletagmanager.com; connect-src 'self' https://*.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://*.googletagmanager.com https://*.google-analytics.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+<!-- Google Tag Manager -->
+<script src="assets/gtm.js"></script>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NH4GQ4T6"></script>
+<!-- End Google Tag Manager -->
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Агентне моделювання: основні поняття · Зимова школа з агентного моделювання</title>
 <link rel="stylesheet" href="assets/site.css">
@@ -34,32 +38,177 @@ table.runs { border-collapse: collapse; margin: 12px 0; font-size: 15.5px; }
 table.runs th, table.runs td { padding: 6px 16px 6px 0; border-bottom: 1px solid var(--line); text-align: left; }
 table.runs th { color: var(--blue); }
 table.runs td + td, table.runs th + th { text-align: right; }
-/* topic 7: the seven parts of ODD, and the flu model under «Докладніше» */
-.odd-map { max-width: 560px; }
-.odd-map .grp { border-left: 4px solid var(--blue); padding-left: 12px; margin: 16px 0; }
-.odd-map .grp > b { display: block; color: var(--blue); margin-bottom: 4px; }
-.odd-map .el { display: flex; gap: 12px; align-items: center; background: var(--pale); padding: 10px 14px; margin-top: 6px; line-height: 1.35; }
-.odd-map .n { flex: none; width: 28px; height: 28px; border-radius: 50%; background: var(--blue); color: #fff; font-weight: 700; font-size: 14px; display: grid; place-items: center; }
-.odd-map .el b { display: block; font-size: 16px; }
-.odd-map .el > div > span { font-size: 14px; color: var(--muted); }
-table.odd { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 15px; }
-table.odd th, table.odd td { padding: 10px 12px 10px 0; border-top: 1px solid var(--line); vertical-align: top; text-align: left; }
-table.odd th { width: 200px; color: var(--blue); }
-table.odd tr:last-child th, table.odd tr:last-child td { border-bottom: 1px solid var(--line); }
+/* topic 7: the three diagrams of the flu model, and its passport under «Докладніше».
+   The lever is pale blue, the outcome has the one orange mark. */
+.steps6 { max-width: 680px; }
+.steps6 ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); counter-reset: st; }
+.lesson .lesson-body .steps6 li { margin: 0; }
+.steps6 li { counter-increment: st; position: relative; padding: 42px 10px 0 0; font-size: 13px; line-height: 1.4; }
+.steps6 li::before { content: counter(st); position: absolute; top: 0; left: 0; z-index: 1; box-sizing: border-box; width: 30px; height: 30px; border: 2px solid var(--blue); border-radius: 50%; background: #fff; color: var(--blue); font-size: 15px; font-weight: 700; line-height: 26px; text-align: center; }
+.steps6 li::after { content: ""; position: absolute; top: 14px; left: 30px; right: 0; height: 2px; background: var(--blue); }
+.steps6 li:last-child::after { display: none; }
+.steps6 li:last-child { padding-right: 0; }
+.steps6 li.now::before { background: var(--blue); color: #fff; }
+.steps6 b { display: block; margin-bottom: 4px; font-size: 13.5px; line-height: 1.25; color: var(--blue); }
+.steps6 span { display: block; }
+@media (max-width: 640px) {
+  .steps6 ol { grid-template-columns: 1fr; }
+  .steps6 li { padding: 3px 0 20px 46px; font-size: 14.5px; }
+  .steps6 b { font-size: 15.5px; }
+  .steps6 li::after { top: 30px; bottom: 0; left: 14px; right: auto; width: 2px; height: auto; }
+}
+.schemes { --cn: var(--ink); max-width: 680px; }
+.schemes .sch + .sch { margin-top: 34px; }
+.schemes .sch-t { font-size: 14px; font-weight: 700; color: var(--blue); margin-bottom: 10px; }
+.schemes .box { border: 1px solid var(--sky); padding: 10px 14px; font-size: 14.5px; line-height: 1.45; background: #fff; }
+.schemes .box b { display: block; font-size: 16px; color: var(--blue); }
+.schemes .box .kind { display: block; font-size: 14px; color: var(--muted); margin-bottom: 6px; }
+.schemes .box .h { font-weight: 700; color: var(--ink); margin-top: 6px; }
+.schemes .box ul { margin: 2px 0 0 18px; padding: 0; }
+.schemes .box li { margin: 0; }
+.schemes .box.lever { background: var(--pale); border-color: var(--blue); }
+.schemes .box.out { box-shadow: inset 3px 0 0 var(--accent); }
+.schemes .lab { font-size: 14px; line-height: 1.3; color: var(--ink); }
+/* arrows: a 2px line with a solid head; .r .l .d point right, left, down; the tip touches the element's end */
+.schemes .ar { display: block; position: relative; background: var(--cn); }
+.schemes .ar::after { content: ""; position: absolute; width: 0; height: 0; border-style: solid; border-color: transparent; }
+.schemes .ar.r, .schemes .ar.l { height: 2px; }
+.schemes .ar.d { width: 2px; }
+.schemes .ar.r::after { right: 0; top: -5px; border-width: 6px 0 6px 11px; border-left-color: var(--cn); }
+.schemes .ar.l::after { left: 0; top: -5px; border-width: 6px 11px 6px 0; border-right-color: var(--cn); }
+.schemes .ar.d::after { bottom: 0; left: -5px; border-width: 11px 6px 0 6px; border-top-color: var(--cn); }
+/* scheme 1: big box left, two boxes right, labelled arrows between */
+.schemes .who { display: grid; grid-template-columns: minmax(0, 1fr) 150px minmax(0, 1fr); grid-template-areas: "st l1 dk" "st l2 fr"; row-gap: 22px; }
+.schemes .who .st { grid-area: st; }
+.schemes .who .dk { grid-area: dk; }
+.schemes .who .fr { grid-area: fr; }
+.schemes .who .l1 { grid-area: l1; }
+.schemes .who .l2 { grid-area: l2; }
+.schemes .who .link { align-self: center; display: flex; flex-direction: column; text-align: center; }
+.schemes .who .link .lab { padding: 0 10px 6px; }
+/* scheme 2: steps down the middle, the lever branch on the right, the loop on the left */
+.schemes .flow { --lw: 132px; --lx: 98px; --bw: 44px; --sw: 180px; display: grid; grid-template-columns: var(--lw) minmax(0, 1fr) var(--bw) var(--sw); }
+.schemes .flow .step { display: grid; grid-template-columns: 18px 1fr; gap: 8px; }
+.schemes .flow .step .n { font-weight: 700; color: var(--blue); }
+.schemes .flow .vd { position: relative; height: 28px; }
+.schemes .flow .vd .ar { position: absolute; left: calc(50% - 1px); top: 0; bottom: 0; }
+.schemes .flow .vd .lab { position: absolute; left: calc(50% + 10px); top: 3px; }
+.schemes .flow .dia { position: relative; min-height: 104px; display: flex; align-items: center; justify-content: center; text-align: center; padding: 10px 20%; }
+.schemes .flow .dia svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.schemes .flow .dia polygon { fill: #fff; stroke: var(--sky); stroke-width: 1.5px; }
+.schemes .flow .dia p { position: relative; font-size: 14.5px; line-height: 1.3; font-weight: 700; color: var(--ink); }
+.schemes .flow .hr { position: relative; }
+.schemes .flow .hr .ar { position: absolute; left: 0; right: 0; top: calc(50% - 1px); }
+.schemes .flow .hr .lab { position: absolute; left: 0; right: 0; bottom: calc(50% + 5px); text-align: center; }
+.schemes .flow .side { display: flex; align-items: center; }
+.schemes .flow .rv, .schemes .flow .re, .schemes .flow .lp { position: relative; }
+.schemes .flow .re::before, .schemes .flow .lp::before { box-sizing: border-box; }
+.schemes .flow .rv::before { content: ""; position: absolute; left: calc(50% - 1px); top: 0; bottom: 0; width: 2px; background: var(--cn); }
+.schemes .flow .re::before { content: ""; position: absolute; left: 0; top: 0; width: calc(var(--bw) + var(--sw) / 2 + 1px); height: calc(50% + 1px); border: solid var(--cn); border-width: 0 2px 2px 0; }
+.schemes .flow .re::after { content: ""; position: absolute; left: 0; top: calc(50% - 6px); border-style: solid; border-color: transparent var(--cn) transparent transparent; border-width: 6px 11px 6px 0; }
+.schemes .flow .lp::before { content: ""; position: absolute; left: var(--lx); right: 0; border: solid var(--blue); }
+.schemes .flow .lp.lp-t::before { top: calc(50% - 1px); bottom: 0; border-width: 2px 0 0 2px; }
+.schemes .flow .lp.lp-t::after { content: ""; position: absolute; right: 0; top: calc(50% - 6px); border-style: solid; border-color: transparent transparent transparent var(--blue); border-width: 6px 0 6px 11px; }
+.schemes .flow .lp.lp-m::before { top: 0; bottom: 0; border-width: 0 0 0 2px; }
+.schemes .flow .lp.lp-b::before { top: 0; height: calc(50% + 1px); border-width: 0 0 2px 2px; }
+.schemes .flow .lp .lab { position: absolute; top: 50%; right: calc(var(--lw) - var(--lx) + 10px); width: calc(var(--lx) - 10px); transform: translateY(-50%); text-align: right; font-weight: 700; color: var(--blue); }
+/* scheme 3: lever to outcome, left to right; the wrong shortcut under it */
+.schemes .path { display: grid; grid-template-columns: minmax(0, 1fr) 30px minmax(0, 1fr) 30px minmax(0, 1fr) 30px minmax(0, 1fr); }
+.schemes .path > .ar { align-self: center; }
+.schemes .wrong { display: grid; grid-template-columns: auto 120px auto; justify-content: start; align-items: center; margin-top: 22px; }
+.schemes .wrong .box { padding: 6px 12px; }
+.schemes .wrong .box b { font-size: 15px; }
+.schemes .ar.dash { height: 0; background: none; border-top: 2px dashed var(--muted); }
+.schemes .ar.dash::after { top: -7px; border-left-color: var(--muted); }
+.schemes .ar.dash svg { position: absolute; left: calc(50% - 11px); top: -12px; width: 22px; height: 22px; background: #fff; }
+.schemes .ar.dash path { stroke: var(--accent); stroke-width: 2.5px; stroke-linecap: round; fill: none; }
+.schemes .wrong-lab { margin-top: 8px; }
+table.pass { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 15px; }
+table.pass th, table.pass td { padding: 10px 12px 10px 0; border-top: 1px solid var(--line); vertical-align: top; text-align: left; }
+table.pass th { width: 190px; color: var(--blue); }
+table.pass tr:last-child th, table.pass tr:last-child td { border-bottom: 1px solid var(--line); }
+/* topic 8: the model's world and the real dormitory, with a bridge that has a gap.
+   Same box and arrow style as topic 7; orange only for the conclusion the model does not support. */
+.claim-gap { max-width: 680px; }
+.claim-gap .cg { display: grid; grid-template-columns: minmax(0, 1fr) 170px minmax(0, 1fr); grid-template-areas: "ml br rw" "ok no no"; }
+.claim-gap .cg p { margin: 0; font-size: 14.5px; line-height: 1.4; color: var(--ink); }
+.claim-gap .cg-model { grid-area: ml; }
+.claim-gap .cg-bridge { grid-area: br; }
+.claim-gap .cg-real { grid-area: rw; }
+.claim-gap .cg-ok { grid-area: ok; padding-right: 14px; }
+.claim-gap .cg-no { grid-area: no; padding-top: 26px; }
+.claim-gap .cg-panel { border: 1px solid var(--sky); padding: 10px 14px 16px; background: #fff; }
+.claim-gap .cg-panel b { display: block; font-size: 16px; line-height: 1.4; color: var(--blue); }
+.claim-gap .cg-panel .kind { display: block; font-size: 14px; line-height: 1.35; color: var(--muted); }
+.claim-gap .cg .cg-bars p { font-size: 14px; line-height: 1.3; margin: 12px 0 5px; }
+.claim-gap .cg-bar { display: block; height: 14px; background: var(--pale); }
+.claim-gap .cg-bar span { display: block; height: 100%; background: var(--blue); }
+.claim-gap .cg-real { text-align: center; }
+.claim-gap .cg-q { display: block; font-size: 64px; line-height: 1; font-weight: 700; color: var(--sky); margin: 14px 0 10px; }
+/* the bridge: two dashed halves that end in short piers, with a gap in the middle */
+.claim-gap .cg-bridge { display: flex; flex-direction: column; }
+.claim-gap .cg .cg-lab { margin-top: auto; padding: 0 10px 8px; text-align: center; font-size: 14px; line-height: 1.3; color: var(--ink); }
+.claim-gap .cg-span { display: block; position: relative; height: 12px; }
+.claim-gap .cg-span::before, .claim-gap .cg-span::after { content: ""; position: absolute; top: 0; width: calc(50% - 15px); height: 10px; box-sizing: border-box; border: 0 solid var(--muted); border-top: 2px dashed var(--muted); }
+.claim-gap .cg-span::before { left: 0; border-right-width: 2px; }
+.claim-gap .cg-span::after { right: 0; border-left-width: 2px; }
+/* the arrow that tries to cross: a 2px line and a solid head that stop at the gap, where the orange cross is */
+.claim-gap .cg-try { display: block; position: relative; height: 2px; margin: auto 0 26px; }
+.claim-gap .cg-try::before { content: ""; position: absolute; left: 0; top: 0; width: calc(50% - 22px); height: 2px; background: var(--ink); }
+.claim-gap .cg-try::after { content: ""; position: absolute; left: calc(50% - 22px); top: -5px; border-style: solid; border-color: transparent transparent transparent var(--ink); border-width: 6px 0 6px 11px; }
+.claim-gap .cg-try svg { position: absolute; left: calc(50% - 11px); top: -10px; width: 22px; height: 22px; }
+.claim-gap .cg-down { display: block; position: relative; width: 2px; height: 26px; margin-left: calc(50% - 1px); background: var(--ink); }
+.claim-gap .cg-down::after { content: ""; position: absolute; bottom: 0; left: -5px; border-style: solid; border-color: var(--ink) transparent transparent transparent; border-width: 11px 6px 0 6px; }
+.claim-gap .cg-ok > p:first-of-type { margin-top: 8px; }
+.claim-gap .cg .cg-mark { display: flex; align-items: center; gap: 6px; margin-top: 6px; font-size: 14px; font-weight: 700; }
+.claim-gap .cg-mark svg { flex: none; width: 18px; height: 18px; }
+.claim-gap .cg-yes path { stroke: var(--blue); stroke-width: 2.5px; stroke-linecap: round; stroke-linejoin: round; fill: none; }
+.claim-gap .cg-x path { stroke: var(--accent); stroke-width: 2.5px; stroke-linecap: round; fill: none; }
 @media (max-width: 600px) {
   .parts4 { grid-template-columns: 1fr; }
   .nets { grid-template-columns: 1fr; max-width: 300px; }
   #sim-threshold svg text { font-size: 26px; }
-  table.odd, table.odd tbody, table.odd tr, table.odd th, table.odd td { display: block; width: auto; }
-  table.odd th { padding-bottom: 0; }
-  table.odd td { border-top: 0; padding-top: 2px; }
+  .schemes .box { padding: 8px 10px; }
+  /* scheme 1 stacks: Деканат, arrow down, Студент, arrow down, Дружба */
+  .schemes .who { grid-template-columns: minmax(0, 1fr); grid-template-areas: "dk" "l1" "st" "l2" "fr"; row-gap: 0; }
+  .schemes .who .link { align-self: stretch; flex-direction: row; align-items: center; min-height: 46px; padding-left: 32px; text-align: left; }
+  .schemes .who .link .ar { order: -1; width: 2px; height: auto; align-self: stretch; flex: none; }
+  .schemes .who .link .ar::after { left: -5px; right: auto; top: auto; bottom: 0; border-width: 11px 6px 0 6px; border-color: var(--cn) transparent transparent transparent; }
+  .schemes .who .link .lab { padding: 6px 0 6px 12px; }
+  .schemes .flow { --lw: 30px; --lx: 22px; --bw: 34px; --sw: 104px; }
+  .schemes .flow .step { grid-template-columns: 12px 1fr; gap: 6px; }
+  .schemes .flow .dia { padding: 10px 14%; min-height: 120px; }
+  .schemes .flow .dia p { font-size: 14px; }
+  .schemes .flow .lp .lab { right: auto; left: 0; width: auto; writing-mode: vertical-rl; transform: translateY(-50%) rotate(180deg); text-align: center; }
+  /* scheme 3 stacks, arrows turn down */
+  .schemes .path { grid-template-columns: minmax(0, 1fr); }
+  .schemes .path > .ar { justify-self: center; width: 2px; height: 30px; }
+  .schemes .path > .ar::after { left: -5px; right: auto; top: auto; bottom: 0; border-width: 11px 6px 0 6px; border-color: var(--cn) transparent transparent transparent; }
+  .schemes .wrong { grid-template-columns: minmax(0, 1fr) 80px minmax(0, 1fr); }
+  table.pass, table.pass tbody, table.pass tr, table.pass th, table.pass td { display: block; width: auto; }
+  table.pass th { padding-bottom: 0; }
+  table.pass td { border-top: 0; padding-top: 2px; }
+  /* topic 8 stacks: the bridge and the arrow turn downward, the label goes to their right */
+  .claim-gap .cg { grid-template-columns: minmax(0, 1fr); grid-template-areas: "ml" "ok" "no" "br" "rw"; }
+  .claim-gap .cg-ok { padding-right: 0; }
+  .claim-gap .cg-no { padding-top: 22px; }
+  .claim-gap .cg-bridge { position: relative; min-height: 150px; padding-left: 96px; flex-direction: row; align-items: center; }
+  .claim-gap .cg .cg-lab { margin: 0; padding: 0; text-align: left; }
+  .claim-gap .cg-span { position: absolute; left: 24px; top: 0; bottom: 0; width: 12px; height: auto; }
+  .claim-gap .cg-span::before, .claim-gap .cg-span::after { left: 0; right: auto; width: 10px; height: calc(50% - 15px); border-width: 0; border-left: 2px dashed var(--muted); }
+  .claim-gap .cg-span::before { top: 0; border-bottom-width: 2px; border-bottom-style: solid; }
+  .claim-gap .cg-span::after { top: auto; bottom: 0; border-top-width: 2px; border-top-style: solid; }
+  .claim-gap .cg-try { position: absolute; left: 62px; top: 0; bottom: 0; width: 2px; height: auto; margin: 0; }
+  .claim-gap .cg-try::before { width: 2px; height: calc(50% - 22px); }
+  .claim-gap .cg-try::after { left: -5px; top: calc(50% - 22px); border-color: var(--ink) transparent transparent transparent; border-width: 11px 6px 0 6px; }
+  .claim-gap .cg-try svg { left: -10px; top: calc(50% - 11px); }
 }
 </style>
 </head>
 <body>
 
 <header class="top"><div class="wrap">
-  <span class="brand"><span class="logo-links"><img class="logos" src="assets/logos_row_color.png" alt=""><a class="l1" href="https://ztu.edu.ua/department/59.html" target="_blank" rel="noopener" aria-label="Факультет національної безпеки, права та міжнародних відносин"></a><a class="l2" href="https://ztu.edu.ua/department/3.html" target="_blank" rel="noopener" aria-label="Факультет інформаційно-комп'ютерних технологій"></a></span><span class="brand-sep" aria-hidden="true"></span><img class="logo-lab" src="assets/sociolab_color.png" alt="СоціоЛаб"></span>
+  <span class="brand"><span class="logo-links"><img class="logos" src="assets/logos_row_color.png" alt=""><a class="l1" href="https://ztu.edu.ua/department/7.html" target="_blank" rel="noopener" aria-label="Факультет національної безпеки, права та міжнародних відносин"></a><a class="l2" href="https://ztu.edu.ua/department/5.html" target="_blank" rel="noopener" aria-label="Факультет інформаційно-комп'ютерних технологій"></a></span><span class="brand-sep" aria-hidden="true"></span><img class="logo-lab" src="assets/sociolab_color.png" alt="СоціоЛаб"></span>
   <nav>
     <a href="index.html">Про школу</a>
     <a href="program.html">Програма</a>
@@ -68,12 +217,13 @@ table.odd tr:last-child th, table.odd tr:last-child td { border-bottom: 1px soli
   </nav>
 </div></header>
 
-<section class="hero small"><div class="wrap">
+<section class="hero small with-art"><div class="wrap">
   <div>
-    <div class="kicker">СТАРТОВИЙ КУРС 1 З 3</div>
+    <div class="kicker">ПІДГОТОВЧИЙ КУРС 1 З 4</div>
     <h1>Агентне моделювання: основні поняття</h1>
     <p class="lead">Що таке агентна модель, з чого вона складається і чому прості правила дають несподіваний результат. Програмувати не потрібно.</p>
   </div>
+  <svg class="course-art" viewBox="0 0 240 180" aria-hidden="true" focusable="false"><path d="M30 40L82 22M30 40L64 88M82 22L132 50M82 22L64 88M132 50L188 28M132 50L116 108M132 50L168 100M188 28L218 82M188 28L168 100M218 82L168 100M168 100L116 108M168 100L204 146M116 108L64 88M116 108L142 156M64 88L24 128M24 128L78 152M78 152L142 156M64 88L78 152M142 156L204 146"/><circle cx="30" cy="40" r="8" fill="#fff"/><circle cx="82" cy="22" r="8" fill="#fff"/><circle cx="132" cy="50" r="8" class="f" fill="currentColor"/><circle cx="188" cy="28" r="8" fill="#fff"/><circle cx="218" cy="82" r="8" fill="#fff"/><circle cx="168" cy="100" r="8" class="f" fill="currentColor"/><circle cx="116" cy="108" r="8" class="f" fill="currentColor"/><circle cx="64" cy="88" r="8" fill="#fff"/><circle cx="24" cy="128" r="8" fill="#fff"/><circle cx="78" cy="152" r="8" fill="#fff"/><circle cx="142" cy="156" r="8" class="f" fill="currentColor"/><circle cx="204" cy="146" r="8" fill="#fff"/></svg>
 </div></section>
 
 <section><div class="wrap course">
@@ -92,7 +242,7 @@ table.odd tr:last-child th, table.odd tr:last-child td { border-bottom: 1px soli
 
     <p>У гуртожитку почався грип. У деканаті обговорюють два рішення: попросити хворих не виходити з кімнати або щепити частину студентів. Перевірити обидва на живих людях не вийде: сезон один, гуртожиток один, а помилка коштує здоров'я. Тож кожен уявляє, як піде хвороба. Один каже: «Щеплення надійніше». Інший заперечує: «Головне – ізолювати хворих». Хто правий, з розмови не видно, бо кожен рахує в голові по-своєму.</p>
     <p class="rule">Модель потрібна не для того, щоб угадати майбутнє, а щоб записати припущення явно й побачити, від яких із них залежить результат.</p>
-    <p>Джошуа Епштейн відповідає на запитання «навіщо моделювати?» так: ви вже моделюєте. Хто уявляє, як піде епідемія чи скільки машин стоятиме на мосту в п'ятницю ввечері, той користується моделлю, тільки неявною. Її припущення сховані в голові, і перевірити їх ніхто не може.</p>
+    <p><a href="https://www.jasss.org/11/4/12.html" target="_blank" rel="noopener">Джошуа Епштейн</a> відповідає на запитання «навіщо моделювати?» так: ви вже моделюєте. Хто уявляє, як піде епідемія чи скільки машин стоятиме на мосту в п'ятницю ввечері, той користується моделлю, тільки неявною. Її припущення сховані в голові, і перевірити їх ніхто не може.</p>
     <p>Явна модель – та сама думка, записана так точно, що її може виконати комп'ютер. Тоді всі припущення на виду: їх можна обговорити, змінити й подивитися, що з цього вийде. Суперечка «я думаю так, а я – інакше» стає суперечкою про те, яке припущення ближче до правди і які дані могли б це показати.</p>
     <p>Модель будують не лише для прогнозу. Епштейн називає шістнадцять інших причин. Ось ті, що знадобляться на школі:</p>
     <ul>
@@ -111,16 +261,16 @@ table.odd tr:last-child th, table.odd tr:last-child td { border-bottom: 1px soli
       <section data-tab="Пройдіть тест"><div class="quiz">
       <fieldset class="q"><legend>Староста каже: «Модель тут не потрібна, я й так знаю, що на консультацію перед іспитом прийде половина групи». Що найточніше описує його слова?</legend>
         <label><input type="radio" name="t1q1"> Це досвід, а не модель, тому його не треба перевіряти</label>
-        <label><input type="radio" name="t1q1" data-ok> Це неявна модель: припущення в ній є, але їх не видно</label>
         <label><input type="radio" name="t1q1"> Це прогноз, тому він надійніший за будь-яку модель</label>
+        <label><input type="radio" name="t1q1" data-ok> Це неявна модель зі схованими припущеннями</label>
         <label><input type="radio" name="t1q1"> Це модель, але тільки якщо її запрограмувати</label>
         <p class="why" hidden>Староста щось припускає: хто і чому ходить на консультації. Ці припущення сховані в голові, тому їх не можна ні перевірити, ні обговорити. «Досвід» – найпривабливіша хибна відповідь: досвід якраз і складається з таких неявних припущень, і він теж буває хибним.</p>
       </fieldset>
       <fieldset class="q"><legend>Університет думає, чи переносити початок пар з 8:00 на 9:00, і просить побудувати модель. Що модель може дати, якщо її правил ще ніхто не звіряв з даними?</legend>
         <label><input type="radio" name="t1q2"> Точну кількість запізнень у наступному семестрі</label>
-        <label><input type="radio" name="t1q2"> Доказ того, що перенесення пар – найкраще рішення</label>
-        <label><input type="radio" name="t1q2"> Заміну опитування студентів і викладачів</label>
         <label><input type="radio" name="t1q2" data-ok> Розуміння, від яких припущень залежить наслідок</label>
+        <label><input type="radio" name="t1q2"> Доказ, що перенесення пар – найкраще рішення</label>
+        <label><input type="radio" name="t1q2"> Заміну опитування студентів і викладачів</label>
         <p class="why" hidden>Модель показує, як результат залежить від припущень, і підказує, які дані зібрати. Точного числа запізнень вона не дасть, бо її правила не звірені з майбутнім семестром. Опитування вона теж не замінює, навпаки: показує, про що саме питати.</p>
       </fieldset>
     </div></section>
@@ -150,7 +300,7 @@ table.odd tr:last-child th, table.odd tr:last-child td { border-bottom: 1px soli
 
     <p>Навколо газону в новому сквері поклали плитку, а за місяць газон перетнули три витоптані стежки. Ніхто не домовлявся, де їм бути. Кожен перехожий просто йшов до своєї мети трохи коротшим шляхом і охочіше ступав туди, де трава вже прим'ята. Що більше людей проходило, то чіткішою ставала стежка і то більше охочих нею йти. Стежки проклали сотні людей, і жоден не мав такого наміру.</p>
     <p class="rule">Агентна модель складається з агентів, середовища, правил і часу, а результат у ній ніхто не задає: його рахують з того, що зробили агенти.</p>
-    <p>Агентна модель не описує натовп чи місто як ціле. Вона описує тих, хто діє, і правила, за якими вони діють, а ціле складається з їхніх дій. Джошуа Епштейн і Роберт Акстелл назвали три складники такої моделі: агенти, середовище і правила. Четвертий складник – час: модель іде кроками, і треба домовитися, що відбувається протягом одного кроку.</p>
+    <p>Агентна модель не описує натовп чи місто як ціле. Вона описує тих, хто діє, і правила, за якими вони діють, а ціле складається з їхніх дій. <a href="https://doi.org/10.7551/mitpress/3374.001.0001" target="_blank" rel="noopener">Джошуа Епштейн і Роберт Акстелл</a> назвали три складники такої моделі: агенти, середовище і правила. Четвертий складник – час: модель іде кроками, і треба домовитися, що відбувається протягом одного кроку. Докладніше кожен складник розібрано в навчальному огляді <a href="https://doi.org/10.1057/jos.2010.3" target="_blank" rel="noopener">Чарльза Макала і Майкла Норта</a>.</p>
     <p>Агенти – ті, хто діє: у сквері це перехожі. У кожного агента є стан, наприклад де він зараз і куди йде. Агенти можуть бути різними: хтось поспішає, хтось гуляє.</p>
     <p>Середовище – те, де діють агенти і що їх пов'язує: газон, плитка і те, наскільки витоптана кожна ділянка трави. Середовище теж може змінюватися: кожен крок перехожого трохи витоптує траву, а за ніч вона трохи відростає.</p>
     <p>Правила кажуть, як агент вирішує, що робити, і як від цього змінюється його стан. Правило стосується одного агента і того, що він бачить поруч, а не всього скверу: іди до мети і, якщо обхід недовгий, ступай по прим'ятій траві.</p>
@@ -194,14 +344,14 @@ table.odd tr:last-child th, table.odd tr:last-child td { border-bottom: 1px soli
         <label><input type="radio" name="t2q2"> Одна хвилина</label>
         <label><input type="radio" name="t2q2" data-ok> Один тиждень</label>
         <label><input type="radio" name="t2q2"> Одна зима</label>
-        <label><input type="radio" name="t2q2"> Один рік</label>
+        <label><input type="radio" name="t2q2"> Один навчальний рік</label>
         <p class="why" hidden>Мешканець вирішує, чи йти, раз на тиждень, у суботу зранку, тож і крок – тиждень. Зима – найпривабливіша хибна відповідь: це весь період, за який ми хочемо побачити зміну. Якщо крок дорівнює зимі, модель зробить один крок і нічого не покаже.</p>
       </fieldset>
       <fieldset class="q"><legend>У моделі грипу правило змінили: той, кого заразили зранку, того ж дня заражає своїх друзів. Що станеться?</legend>
+        <label><input type="radio" name="t2q3" data-ok> Грип поширюватиметься швидше, ніж раніше</label>
         <label><input type="radio" name="t2q3"> Нічого, бо шанс заразити і строк хвороби ті самі</label>
         <label><input type="radio" name="t2q3"> Грип поширюватиметься повільніше, ніж раніше</label>
         <label><input type="radio" name="t2q3"> Студенти одужуватимуть швидше, ніж раніше</label>
-        <label><input type="radio" name="t2q3" data-ok> Грип поширюватиметься швидше, ніж раніше</label>
         <p class="why" hidden>Тепер за один день грип може пройти кілька «колін»: від хворого до друга, від друга до його друзів. Відповідь «нічого» приваблює тим, що числа в правилах не змінилися, але порядок дій – теж частина моделі, і від нього залежить результат.</p>
       </fieldset>
     </div></section>
@@ -232,7 +382,7 @@ table.odd tr:last-child th, table.odd tr:last-child td { border-bottom: 1px soli
 
     <p>На потокову лекцію ходять дві спеціальності, по 70 студентів, а в залі 160 місць. Кожному байдуже, хто сидить поруч, аби серед сусідів (вісім місць довкола) хоча б третина були зі своєї спеціальності. Кому своїх менше, той на наступній лекції сідає на вільне місце, де своїх достатньо, а якщо такого немає – на будь-яке вільне. На першій лекції всі сідають навмання. Що буде за кілька лекцій?</p>
     <p class="rule">Помірні бажання окремих людей можуть дати різкий поділ, якого не хотів ніхто з них.</p>
-    <p>Томас Шеллінг показав це на прикладі міста. Родини двох груп обирають, де жити, і кожна трохи хоче, щоб поруч були свої. Навіть такого помірного бажання досить, щоб місто поділилося на майже однорідні квартали.</p>
+    <p><a href="https://doi.org/10.1080/0022250X.1971.9989794" target="_blank" rel="noopener">Томас Шеллінг</a> показав це на прикладі міста. Родини двох груп обирають, де жити, і кожна трохи хоче, щоб поруч були свої. Навіть такого помірного бажання досить, щоб місто поділилося на майже однорідні квартали.</p>
     <p>Звідси два уроки. Перший: те, чого хоче кожен окремо, і те, що виходить для всіх разом, можуть дуже різнитися. Властивість цілого, якої немає в правилах жодного агента, називають емерджентною (від англ. <i>emergence</i>, «виникнення»). Другий: з картини поділу не можна зробити висновок, що люди хотіли поділу. Щоб дізнатися, чого вони хочуть, їх треба спитати.</p>
     <p>Ми запустили модель зали сто разів. На першій лекції свої становили в середньому половину сусідів, а за кілька лекцій, коли всі заспокоїлися, – близько трьох чвертей. Зала поділилася на частини, хоча кожен охоче сидів би й у меншості, якби поруч було кілька своїх.</p>
     <p>У моделі грипу теж є емерджентний результат – крива хворих. Жодне правило не каже, коли буде пік і скільки людей захворіє: крива виникає з того, як окремі студенти заражають друзів і одужують.</p>
@@ -257,7 +407,7 @@ table.odd tr:last-child th, table.odd tr:last-child td { border-bottom: 1px soli
         <label><input type="radio" name="t3q1" data-ok> Поділ міг виникнути саме з таких помірних бажань</label>
         <label><input type="radio" name="t3q1"> Поділ напевно влаштувала адміністрація гуртожитку</label>
         <label><input type="radio" name="t3q1"> Поділ випадковий і незабаром зникне сам собою</label>
-        <p class="why" hidden>Модель показує, що помірних бажань досить для різкого поділу, тож відповіді опитування і поділ не суперечать одне одному. Перша відповідь найпривабливіша: здається, що картина поділу показує бажання людей. Саме це Шеллінг і спростував.</p>
+        <p class="why" hidden>Модель показує, що помірних бажань досить для різкого поділу, тож відповіді опитування і поділ не суперечать одне одному. Відповідь «опитування помилкове» найпривабливіша: здається, що картина поділу показує бажання людей. Саме це <a href="https://doi.org/10.1080/0022250X.1971.9989794" target="_blank" rel="noopener">Шеллінг</a> і спростував.</p>
       </fieldset>
       <fieldset class="q"><legend>У моделі зали бажану частку своїх зменшили з третини до п'ятої частини. Що станеться з поділом?</legend>
         <label><input type="radio" name="t3q2" data-ok> Поділ стане слабшим, ніж за третини</label>
@@ -268,7 +418,7 @@ table.odd tr:last-child th, table.odd tr:last-child td { border-bottom: 1px soli
       </fieldset>
       <fieldset class="q"><legend>Що в моделі зали є емерджентним результатом?</legend>
         <label><input type="radio" name="t3q3"> Бажана частка своїх серед сусідів</label>
-        <label><input type="radio" name="t3q3"> Правило пересідати, коли своїх замало</label>
+        <label><input type="radio" name="t3q3"> Правило пересідати, коли своїх серед сусідів замало</label>
         <label><input type="radio" name="t3q3"> Кількість місць і студентів у залі</label>
         <label><input type="radio" name="t3q3" data-ok> Поділ зали на частини за спеціальностями</label>
         <p class="why" hidden>Поділу немає в жодному правилі, він виникає з пересідань. Правило пересідати теж може здатися відповіддю, бо саме воно «породжує» поділ, але його задали ми, а емерджентне – те, що з нього вийшло.</p>
@@ -302,7 +452,7 @@ table.odd tr:last-child th, table.odd tr:last-child td { border-bottom: 1px soli
     <p>Перша мешканка виходить. Тепер надворі одна людина, і цього досить другому. Вийшло двоє – досить третьому. Ланцюжок не рветься, і на толоку виходить увесь будинок.</p>
     <p>Тепер замінимо одного мешканця: замість того, у кого поріг 1, нехай живе сусід з порогом 2. Перша мешканка виходить, а далі ніхто: тим, у кого поріг 2, треба двох, а надворі лише одна. Будинки майже однакові, а результат протилежний: з одного вийшли всі, з другого – одна людина.</p>
     <p class="rule">Результат залежить не від середнього порогу, а від того, чи є кому почати і чи немає в ланцюжку прогалини.</p>
-    <p>Марк Грановеттер запропонував так пояснювати колективну поведінку: заворушення, страйки, поширення нововведень. Поріг людини – це скільки інших уже мають щось зробити, щоб зробила й вона. Що зробить уся група, залежить від того, як пороги розподілені. У прикладі вище середній поріг двох будинків майже однаковий.</p>
+    <p><a href="https://doi.org/10.1086/226707" target="_blank" rel="noopener">Марк Грановеттер</a> запропонував так пояснювати колективну поведінку: заворушення, страйки, поширення нововведень. Поріг людини – це скільки інших уже мають щось зробити, щоб зробила й вона. Що зробить уся група, залежить від того, як пороги розподілені. У прикладі вище середній поріг двох будинків майже однаковий.</p>
     <p>Спостерігач, який бачить лише результат, скаже: «В одному будинку дружні сусіди, в іншому всім байдуже». Насправді будинки майже не відрізняються, уся різниця – в одній людині. Тому за результатом не варто судити про характер групи. А щоб зрушити справу, корисно знайти тих, хто готовий почати першим.</p>
     <p>Нижче – двадцять мешканців одного під'їзду. Поріг кожного – випадкове ціле число від 0 до 12, мешканці стоять за зростанням порогу. Натисніть «Почати толоку» і подивіться, хто вийде. Потім візьміть кілька інших під'їздів і порівняйте: середній поріг у них схожий, а результат – ні. Натисніть на мешканця, щоб підняти його поріг на одиницю, і спробуйте зупинити ланцюжок одним таким кроком.</p>
 
@@ -328,7 +478,7 @@ table.odd tr:last-child th, table.odd tr:last-child td { border-bottom: 1px soli
       <fieldset class="q"><legend>Студентська ініціатива збирає підписи за те, щоб коворкінг працював уночі. Кожен підписує, якщо вже підписало стільки людей, скільки його поріг. Поки що підписів нуль. Що найімовірніше зрушить справу?</legend>
         <label><input type="radio" name="t4q2"> Розповісти всім, навіщо нічний коворкінг, щоб пороги трохи знизились</label>
         <label><input type="radio" name="t4q2"> Почекати, поки студенти самі почнуть підписувати одне за одним</label>
-        <label><input type="radio" name="t4q2" data-ok> Знайти кількох людей, готових підписати першими, і показати їхні підписи</label>
+        <label><input type="radio" name="t4q2" data-ok> Знайти кількох, хто підпише першим, і показати їхні підписи</label>
         <label><input type="radio" name="t4q2"> Попросити підписати насамперед тих, у кого найвищі пороги</label>
         <p class="why" hidden>Ланцюжку потрібні ті, хто почне: їхні підписи «знімають» пороги наступних. Загальне пояснення приваблює, але якщо в жодного студента поріг не впаде до нуля, ніхто так і не почне, і підписів залишиться нуль.</p>
       </fieldset>
@@ -362,9 +512,11 @@ table.odd tr:last-child th, table.odd tr:last-child td { border-bottom: 1px soli
 
     <p>Студентка з другого поверху гуртожитку застудилася. Більшість її друзів живуть на тому самому поверсі. Але вона ходить на тренування з хлопцем з іншого гуртожитку, а її сусідка по кімнаті знає половину потоку. Через ці два знайомства грип за тиждень з'являється в кількох корпусах.</p>
     <p class="rule">Як швидко щось поширюється, залежить не лише від того, наскільки воно заразне, а й від будови мережі: від далеких знайомств і від дуже популярних людей.</p>
-    <p>Дункан Воттс і Стівен Строгац порівняли мережу, де кожен знає лише сусідів, із такою самою мережею, де кілька зв'язків замінено випадковими далекими. Таких зв'язків потрібно зовсім мало, щоб шлях між будь-якими двома людьми різко скоротився, а знайомі в кожного лишилися здебільшого ті самі. Таку мережу називають «тісним світом». Хвороба поширюється в ній значно легше, ніж там, де всі знають лише сусідів.</p>
-    <p>Альберт-Ласло Барабаші й Река Альберт пояснили, звідки в мережах беруться дуже популярні вузли. Мережа росте, і новачок частіше знайомиться з тими, хто вже має багато знайомих. Тому кілька людей мають дуже багато зв'язків, а більшість – лише кілька. Саме так побудовано мережу в моделі грипу: кожен новий студент заводить двох друзів і частіше обирає популярних.</p>
-    <p>Через популярних студентів проходить багато шляхів. Якщо такий студент захворіє, він заразить багатьох; якщо його щепити, ці шляхи закриються. Ромуальдо Пастор-Саторрас і Алессандро Веспіньяні показали: у мережах з такими вузлами щепити найпопулярніших набагато дієвіше, ніж щепити навмання. Ми перевірили це на моделі з головної сторінки, 3000 прогонів на трьохстах різних гуртожитках. Коли щепили 28 випадкових студентів (третину), за спалах хворіло в середньому 24 студенти. Коли щепили лише 10 найпопулярніших – у середньому 7.</p>
+    <p><a href="https://doi.org/10.1038/30918" target="_blank" rel="noopener">Дункан Воттс і Стівен Строгац</a> порівняли мережу, де кожен знає лише сусідів, із такою самою мережею, де кілька зв'язків замінено випадковими далекими. Таких зв'язків потрібно зовсім мало, щоб шлях між будь-якими двома людьми різко скоротився, а знайомі в кожного лишилися здебільшого ті самі. Таку мережу називають «тісним світом». Хвороба поширюється в ній значно легше, ніж там, де всі знають лише сусідів.</p>
+    <p><a href="https://doi.org/10.1126/science.286.5439.509" target="_blank" rel="noopener">Альберт-Ласло Барабаші й Река Альберт</a> пояснили, звідки в мережах беруться дуже популярні вузли. Мережа росте, і новачок частіше знайомиться з тими, хто вже має багато знайомих. Цей механізм називають переважним приєднанням (<i>preferential attachment</i>): хто популярний, стає ще популярнішим. Саме так побудовано мережу в моделі грипу: кожен новий студент заводить двох друзів і частіше обирає популярних.</p>
+    <p>Мережу, яка так виросла, називають безмасштабною (<i>scale-free network</i>). Назву легко зрозуміти на порівнянні. Зріст людей має «масштаб»: майже всі дорослі – від півтора до двох метрів, і людей заввишки десять метрів не буває. Кількість друзів такого масштабу не має. У гуртожитку нашої моделі 54 студенти з 84 мають двох або трьох друзів, а найпопулярніший – двадцять. У середньому виходить чотири друзі, але це число нічого не каже про типового студента.</p>
+    <p>Звідси парадокс дружби, який описав <a href="https://doi.org/10.1086/229693" target="_blank" rel="noopener">Скотт Фелд</a>: у більшості людей друзів менше, ніж у середньому в їхніх друзів. Причина проста. Популярний студент є у списку друзів у багатьох, а непопулярний – у двох-трьох. Тому майже в кожного серед друзів є хтось популярний. У мережі нашої моделі студент має в середньому чотирьох друзів, а його друзі – у середньому по вісім. П'ятеро студентів із шести мають менше друзів, ніж у середньому їхні друзі.</p>
+    <p>Через популярних студентів проходить багато шляхів. Якщо такий студент захворіє, він заразить багатьох; якщо його щепити, ці шляхи закриються. <a href="https://doi.org/10.1103/PhysRevE.65.036104" target="_blank" rel="noopener">Ромуальдо Пастор-Саторрас і Алессандро Веспіньяні</a> показали: у безмасштабних мережах щепити найпопулярніших набагато дієвіше, ніж щепити навмання.</p>
     <p>Нижче та сама хвороба в трьох мережах по 24 студенти. Тут кожен хворий щодня заражає всіх своїх друзів, щоб усе вирішувала лише будова мережі. Натискайте «Наступний день» і порівняйте, за скільки днів захворіють усі. У третій мережі дружб навіть менше, ніж у першій.</p>
 
     <figure class="sim" id="sim-nets">
@@ -382,14 +534,15 @@ table.odd tr:last-child th, table.odd tr:last-child td { border-bottom: 1px soli
     </figure>
 
     <details class="more"><summary>Докладніше: як щепити популярних, якщо ніхто не знає, хто вони</summary>
-      <p>Реувен Коен, Шломо Гавлін і Даніель бен-Авраам запропонували спосіб для такого випадку: вибрати людей навмання і щепити не їх, а когось із їхніх друзів. Популярного студента називають другом багато людей, тож серед названих друзів популярні трапляються частіше. У нашій моделі таке щеплення 28 студентів залишило в середньому 5 хворих замість 24.</p>
+      <p>Спершу числа з нашої моделі грипу: 3000 прогонів на трьохстах різних гуртожитках. Коли щепили 28 випадкових студентів (третину), за спалах хворіло в середньому 24 студенти. Коли щепили лише 10 найпопулярніших – у середньому 7. Але в житті ніхто не має списку найпопулярніших.</p>
+      <p><a href="https://doi.org/10.1103/PhysRevLett.91.247901" target="_blank" rel="noopener">Реувен Коен, Шломо Гавлін і Даніель бен-Авраам</a> запропонували спосіб для такого випадку: вибрати людей навмання і щепити не їх, а когось із їхніх друзів. Спосіб працює саме завдяки парадоксу дружби: популярного студента називають другом багато людей, тож серед названих друзів популярні трапляються частіше. У нашій моделі таке щеплення 28 студентів залишило в середньому 5 хворих замість 24.</p>
       <p class="src">Cohen, R., Havlin, S., &amp; ben-Avraham, D. (2003). Efficient immunization strategies for computer networks and populations. <i>Physical Review Letters, 91</i>(24), 247901. <a href="https://doi.org/10.1103/PhysRevLett.91.247901" target="_blank" rel="noopener">https://doi.org/10.1103/PhysRevLett.91.247901</a></p>
     </details>
 
     <div class="practice">
       <section data-tab="Пройдіть тест"><div class="quiz">
       <fieldset class="q"><legend>Мешканці міста переказують одне одному новину про безплатний концерт у парку. Мешканці здебільшого розмовляють із сусідами, але дехто щодня їздить на роботу в інший район. Хто найбільше пришвидшить поширення новини між районами?</legend>
-        <label><input type="radio" name="t5q1"> Ті, хто має найбільше сусідів у своєму будинку</label>
+        <label><input type="radio" name="t5q1"> Ті, хто має найбільше сусідів у будинку</label>
         <label><input type="radio" name="t5q1"> Ті, хто розмовляє із сусідами щодня</label>
         <label><input type="radio" name="t5q1" data-ok> Ті, хто щодня їздить на роботу в інший район</label>
         <label><input type="radio" name="t5q1"> Ті, хто живе у своєму районі найдовше</label>
@@ -398,23 +551,33 @@ table.odd tr:last-child th, table.odd tr:last-child td { border-bottom: 1px soli
       <fieldset class="q"><legend>Студентська рада хоче, щоб про новий конкурс якнайшвидше дізнався весь університет, але особисто може розповісти лише десятьом студентам. Кого обрати?</legend>
         <label><input type="radio" name="t5q2" data-ok> Десятьох, у яких найбільше друзів</label>
         <label><input type="radio" name="t5q2"> Десятьох, вибраних навмання</label>
-        <label><input type="radio" name="t5q2"> Десятьох з одного гуртожитку</label>
+        <label><input type="radio" name="t5q2"> Десятьох із найбільшого гуртожитку</label>
         <label><input type="radio" name="t5q2"> Десятьох із перших курсів</label>
-        <p class="why" hidden>Через популярних студентів проходить найбільше шляхів, тож новина від них розійдеться найширше. Вибір навмання здається чесним і надійним, але в мережі з популярними вузлами випадковий студент здебільшого має лише кількох друзів.</p>
+        <p class="why" hidden>Через популярних студентів проходить найбільше шляхів, тож новина від них розійдеться найширше. Вибір навмання здається чесним і надійним, але в безмасштабній мережі випадковий студент здебільшого має лише кількох друзів.</p>
       </fieldset>
-      <fieldset class="q"><legend>Ви навмання вибрали студента й попросили назвати одного його друга. У кого з них, найімовірніше, більше друзів?</legend>
-        <label><input type="radio" name="t5q3"> У вибраного студента</label>
-        <label><input type="radio" name="t5q3"> В обох порівну</label>
-        <label><input type="radio" name="t5q3"> У того, хто старший</label>
-        <label><input type="radio" name="t5q3" data-ok> У названого друга</label>
-        <p class="why" hidden>Популярного студента називають другом багато людей, тож серед названих друзів популярні трапляються частіше, ніж серед вибраних навмання. «Порівну» здається логічним, бо обидва – звичайні студенти, але спосіб вибору тут не однаковий. Саме на цьому тримається щеплення друзів випадкових студентів.</p>
+      <fieldset class="q"><legend>У моделі вище в третій мережі дружб менше, ніж у першій, а захворіли всі швидше. Чому?</legend>
+        <label><input type="radio" name="t5q3"> Бо в ній хворі заражають друзів частіше, ніж у першій</label>
+        <label><input type="radio" name="t5q3"> Бо в ній у кожного студента більше друзів</label>
+        <label><input type="radio" name="t5q3" data-ok> Бо через популярних проходить більшість шляхів</label>
+        <label><input type="radio" name="t5q3"> Бо в ній першого дня захворіло більше студентів</label>
+        <p class="why" hidden>У всіх трьох мережах хворий заражає всіх друзів наступного дня, і в кожній спершу хворіє один студент, тож різниця лише в будові мережі. Популярні студенти пов'язують між собою майже всіх, і грип за кілька днів доходить до кожного. «Більше друзів» здається очевидною причиною, але дружб у третій мережі якраз менше.</p>
+      </fieldset>
+      <fieldset class="q"><legend>Кожен студент у мережі моделі грипу порівняв, скільки друзів має він сам і скільки в середньому мають його друзі. Що побачить більшість?</legend>
+        <label><input type="radio" name="t5q4"> У друзів у середньому стільки ж друзів, скільки в них</label>
+        <label><input type="radio" name="t5q4"> У друзів у середньому менше друзів, ніж у них самих</label>
+        <label><input type="radio" name="t5q4"> Половина побачить більше друзів, а половина – менше</label>
+        <label><input type="radio" name="t5q4" data-ok> У друзів у середньому більше друзів, ніж у них самих</label>
+        <p class="why" hidden>Популярний студент є у списку друзів у багатьох, тому майже в кожного серед друзів є хтось популярний, і він піднімає середнє. У мережі моделі грипу так у п'ятьох студентів із шести. «Половина на половину» здається чесною відповіддю, бо дружба взаємна. Але популярного рахують багато разів: по разу в кожному списку, де він є.</p>
       </fieldset>
     </div></section>
-      <section data-tab="Перевірте себе"><details class="check"><summary>Чому в житті важко щепити саме найпопулярніших студентів? Що можна зробити натомість?</summary>
-      <p>Ніхто не знає, хто з них найпопулярніший. Можна дізнатися це опитуванням: з ким ви бачились цього тижня. Є і хитріший спосіб: вибрати навмання студентів і щепити не їх, а когось із їхніх друзів. Друзі в середньому популярніші за випадкову людину, бо популярного студента називають другом багато людей. У нашій моделі таке щеплення 28 студентів залишило в середньому 5 хворих замість 24.</p>
+      <section data-tab="Перевірте себе"><details class="check"><summary>Звідки в мережі дружби беруться дуже популярні студенти?</summary>
+      <p>Мережа росте: новачки заводять друзів і частіше обирають тих, у кого друзів уже багато, бо їх усі знають. Хто популярний, стає ще популярнішим. Тому кілька студентів мають дуже багато друзів, а більшість – лише кілька. Так побудовано мережу й у моделі грипу.</p>
     </details>
     <details class="check"><summary>Студенти з різних гуртожитків почали разом ходити на тренування. Як це змінить поширення грипу?</summary>
       <p>З'являться далекі зв'язки, як у «тісному світі». Грип швидше перейде з одного гуртожитку в інший, навіть якщо загалом друзів у студентів не побільшало.</p>
+    </details>
+    <details class="check"><summary>Чому мережу дружби в моделі грипу називають безмасштабною?</summary>
+      <p>Бо кількість друзів у ній не має «масштабу», як його має зріст. Більшість студентів має двох-трьох друзів, а дехто – двадцять, тож середнє (близько чотирьох) нічого не каже про типового студента. Така мережа виростає, коли новачки частіше дружать із тими, у кого друзів уже багато.</p>
     </details></section>
       <section data-tab="Обговоріть із ШІ"><ul class="discuss">
       <li>Через кого у вашій групі найшвидше розходяться новини? Чи знає ця людина, що вона «вузол» мережі, і чи завжди це на краще?</li>
@@ -428,6 +591,7 @@ table.odd tr:last-child th, table.odd tr:last-child td { border-bottom: 1px soli
     <p class="src">Watts, D. J., &amp; Strogatz, S. H. (1998). Collective dynamics of ‘small-world’ networks. <i>Nature, 393</i>(6684), 440–442. <a href="https://doi.org/10.1038/30918" target="_blank" rel="noopener">https://doi.org/10.1038/30918</a></p>
     <p class="src">Barabási, A.-L., &amp; Albert, R. (1999). Emergence of scaling in random networks. <i>Science, 286</i>(5439), 509–512. <a href="https://doi.org/10.1126/science.286.5439.509" target="_blank" rel="noopener">https://doi.org/10.1126/science.286.5439.509</a></p>
     <p class="src">Pastor-Satorras, R., &amp; Vespignani, A. (2002). Immunization of complex networks. <i>Physical Review E, 65</i>(3), 036104. <a href="https://doi.org/10.1103/PhysRevE.65.036104" target="_blank" rel="noopener">https://doi.org/10.1103/PhysRevE.65.036104</a></p>
+    <p class="src">Feld, S. L. (1991). Why your friends have more friends than you do. <i>American Journal of Sociology, 96</i>(6), 1464–1477. <a href="https://doi.org/10.1086/229693" target="_blank" rel="noopener">https://doi.org/10.1086/229693</a></p>
     </div>
   </details>
 
@@ -440,8 +604,10 @@ table.odd tr:last-child th, table.odd tr:last-child td { border-bottom: 1px soli
     <p class="rule">Один прогін – одна випадкова історія, тож рішення порівнюють за багатьма прогонами: за середнім і за розкидом.</p>
     <p>У правилах є випадковість: хворий заражає друга з шансом 1 із 6. Комп'ютер щоразу «кидає кубик» заново, тому кожен прогін – інша історія, одна з багатьох можливих. Один прогін – ще не відповідь.</p>
     <p>Ми запустили кожен варіант 2000 разів. Без заходів у дев'яти прогонах зі ста грип згасає сам, зачепивши менше десяти студентів, а в інших хворіє майже весь гуртожиток. Коли хворі з четвертого дня сидять у кімнаті, спалах згасає на початку вже в третині прогонів, а в решті зупиняється на 40–65 хворих. Якщо порівняти лише по одному прогону кожного варіанта, то приблизно в одному порівнянні з п'ятнадцяти «кімната» виявиться гіршою, ніж «нічого не робимо».</p>
-    <p>Скільки прогонів досить? Тоді, коли середнє і розкид перестають помітно змінюватися від нових прогонів; у нашій моделі для цього знадобилося кілька сотень. У звіті варто наводити не лише середнє, а й розкид: «у середньому 38 хворих, але в третині прогонів спалах згас на початку». Як задавати однакові «кубики» для різних варіантів і скільки прогонів планувати, розбирають на заняттях другого і третього дня школи.</p>
-    <p>Нижче та сама модель грипу. Кожне натискання «Один прогін» запускає спалах двічі: без заходів і з хворими, які сидять у кімнаті. Натисніть кілька разів поспіль, а потім кілька разів додайте по сто прогонів, і ваші числа наблизяться до наших.</p>
+    <p>Скільки прогонів досить? Це можна перевірити без статистики. Запустіть той самий варіант п'ятьма серіями, наприклад по 30 прогонів, і порівняйте п'ять середніх. Якщо вони помітно розходяться, 30 прогонів замало. Ми так зробили для варіанта «хворі в кімнаті». У серіях по 30 прогонів середні були від 32 до 47 хворих, у серіях по 120 – від 34 до 40, у серіях по 480 – від 37 до 40. Правило таке: щоб середні розходилися вдвічі менше, прогонів потрібно вчетверо більше.</p>
+    <p>Скільки ж брати? Дивіться на різницю між варіантами, які порівнюєте. «Нічого не робимо» дає в середньому 67 хворих, «хворі в кімнаті» – 38. Таку різницю видно вже за 30 прогонів. А два заходи, які відрізняються на два-три хворих, не розрізнити навіть за 480 прогонів: настільки розходяться самі середні.</p>
+    <p>Середнє – ще не все. Коли результати розпадаються на дві групи, як тут, воно вводить в оману, тож у звіті наводьте й частку прогонів у кожній групі: «у середньому 38 хворих, але в третині прогонів спалах згас на початку». <a href="https://doi.org/10.18564/jasss.2897" target="_blank" rel="noopener">Джу-Сон Лі та його колеги</a> радять перевіряти кількість прогонів так само: додавати їх, доки середнє і розкид не перестануть помітно змінюватися. Як задати однакові «кубики» для різних варіантів, розбирають на заняттях другого і третього дня школи.</p>
+    <p>Нижче та сама модель грипу. Кожне натискання «Один прогін» запускає спалах двічі: без заходів і з хворими, які сидять у кімнаті. Натисніть кілька разів поспіль, а потім кілька разів додайте по сто прогонів, і ваші числа наблизяться до наших. Спробуйте й перевірку серіями: додайте сто прогонів, запишіть середнє, натисніть «Почати заново» і повторіть кілька разів.</p>
 
     <figure class="sim" id="sim-runs">
       <div class="sim-controls">
@@ -461,10 +627,15 @@ table.odd tr:last-child th, table.odd tr:last-child td { border-bottom: 1px soli
       </table>
     </details>
 
+    <details class="more"><summary>Докладніше: те саме формулами</summary>
+      <p>Хто знає статистику, може порахувати кількість прогонів заздалегідь. Зробіть пробну серію з 30 прогонів і порахуйте стандартне відхилення результату. Вирішіть, яка похибка середнього вас влаштовує. Тоді кількість прогонів ≈ (2 × стандартне відхилення ÷ похибка)². Для варіанта «хворі в кімнаті» стандартне відхилення – близько 27 хворих. Щоб знати середнє з точністю до ±5 хворих, потрібно (2 × 27 ÷ 5)² ≈ 120 прогонів, а до ±2 – близько 730. Стандартне відхилення вашої серії видно під графіком вище.</p>
+      <p>Щоб порівняти два варіанти, є правило, яке запропонував <a href="https://doi.org/10.1002/sim.4780110811" target="_blank" rel="noopener">Роберт Лер</a>: кількість прогонів на кожен варіант ≈ 16 × (стандартне відхилення ÷ різниця, яку хочете помітити)². «Нічого не робимо» і «хворі в кімнаті» відрізняються на 29 хворих, тож досить 16 × (27 ÷ 29)² ≈ 14 прогонів на варіант. Щоб помітити різницю в 5 хворих, потрібно 16 × (27 ÷ 5)² ≈ 470 прогонів на кожен. З такою кількістю прогонів справжню різницю ви помітите приблизно в чотирьох серіях із п'яти.</p>
+    </details>
+
     <div class="practice">
       <section data-tab="Пройдіть тест"><div class="quiz">
       <fieldset class="q"><legend>Ви натиснули «Один прогін». Без заходів захворіло 3 студенти, а коли хворі сиділи в кімнаті, – 61. Що з цього випливає?</legend>
-        <label><input type="radio" name="t6q1"> Ізоляція хворих робить спалах більшим</label>
+        <label><input type="radio" name="t6q1"> Ізоляція хворих робить спалах більшим, а не меншим</label>
         <label><input type="radio" name="t6q1"> Модель зламана, бо порушує здоровий глузд</label>
         <label><input type="radio" name="t6q1" data-ok> Один прогін нічого не доводить, потрібно багато</label>
         <label><input type="radio" name="t6q1"> Обидва заходи однаково корисні для гуртожитку</label>
@@ -474,7 +645,7 @@ table.odd tr:last-child th, table.odd tr:last-child td { border-bottom: 1px soli
         <label><input type="radio" name="t6q2"> Другий розклад кращий, бо його середнє вище</label>
         <label><input type="radio" name="t6q2" data-ok> Різниця менша за розкид, тож прогонів замало</label>
         <label><input type="radio" name="t6q2"> Перший розклад кращий, бо його середнє нижче</label>
-        <label><input type="radio" name="t6q2"> Модель зламана, бо прогони дають різне</label>
+        <label><input type="radio" name="t6q2"> Модель зламана, бо однакові прогони дають різне</label>
         <p class="why" hidden>Різниця в три відвідувачі тоне в розкиді від 20 до 45: за п'ять прогонів вона могла виникнути випадково. Треба більше прогонів, доки середні й розкид не перестануть помітно змінюватися. «Другий кращий» приваблює, бо 33 більше за 30, але середнє з п'яти випадкових прогонів саме ще дуже хитке.</p>
       </fieldset>
       <fieldset class="q"><legend>Що найкраще описує результат варіанта «хворі сидять у кімнаті» за 2000 прогонів?</legend>
@@ -484,12 +655,22 @@ table.odd tr:last-child th, table.odd tr:last-child td { border-bottom: 1px soli
         <label><input type="radio" name="t6q3"> Майже завжди хворіє понад 70 студентів, як без заходів</label>
         <p class="why" hidden>Результати розпадаються на дві групи: спалах або гасне одразу, або охоплює 40–65 студентів. Середнє 38 лежить між ними, і майже жоден прогін його не дає. Тому «близько 38» – найпривабливіша хибна відповідь.</p>
       </fieldset>
+      <fieldset class="q"><legend>П'ять серій по 50 прогонів дали середні від 30 до 38 відвідувачів. Команда хоче, щоб середні розходилися не більше ніж на 4. Скільки прогонів узяти в кожній серії?</legend>
+        <label><input type="radio" name="t6q4"> Близько 100 прогонів</label>
+        <label><input type="radio" name="t6q4" data-ok> Близько 200 прогонів</label>
+        <label><input type="radio" name="t6q4"> Близько 75 прогонів</label>
+        <label><input type="radio" name="t6q4"> Близько 60 прогонів</label>
+        <p class="why" hidden>Середні розходяться на 8, а потрібно вдвічі менше. Для цього прогонів треба вчетверо більше: 50 × 4 = 200. Відповідь 100 найпривабливіша: здається, що вдвічі більше прогонів зменшить розбіжність удвічі. Насправді вона зменшиться лише приблизно в півтора раза.</p>
+      </fieldset>
     </div></section>
       <section data-tab="Перевірте себе"><details class="check"><summary>Команда запустила кожен варіант по разу й пише: «Щеплення зменшує кількість хворих ушестеро». Що не так?</summary>
       <p>Один прогін – одна випадкова історія. Можливо, саме в цьому прогоні грип згас сам. Треба порівняти багато прогонів кожного варіанта: середнє і розкид.</p>
     </details>
     <details class="check"><summary>Чому для варіанта «хворі в кімнаті» одне середнє (38 хворих) може ввести в оману?</summary>
       <p>Бо майже жоден прогін не дає 38. Спалах або згасає на початку, або зупиняється на 40–65 хворих. Середнє лежить між двома групами результатів, тож треба показати весь розподіл.</p>
+    </details>
+    <details class="check"><summary>Щоб розрізнити два схожі заходи, потрібно близько 500 прогонів кожного, а часу в команди вистачить лише на 120. Що робити?</summary>
+      <p>Чесно сказати, що за 120 прогонів середні ще розходяться на кілька хворих (у нашій моделі – приблизно на шість), тож меншої різниці між заходами модель не показує. Або порівнювати менше варіантів, щоб на кожен лишилося більше прогонів. Не можна подавати різницю у два-три хворих як результат.</p>
     </details></section>
       <section data-tab="Обговоріть із ШІ"><ul class="discuss">
       <li>У житті в нас зазвичай лише один «прогін»: одна зима, один семестр, одна сесія. Як тоді відрізнити вдале рішення від простого везіння?</li>
@@ -501,45 +682,129 @@ table.odd tr:last-child th, table.odd tr:last-child td { border-bottom: 1px soli
     </div><p class="note">ШІ-помічник може помилятися й вигадувати факти та джерела. Перевіряйте те, що він стверджує.</p></section>
     </div>
     <p class="src">Lee, J.-S., Filatova, T., Ligmann-Zielinska, A., Hassani-Mahmooei, B., Stonedahl, F., Lorscheid, I., Voinov, A., Polhill, G., Sun, Z., &amp; Parker, D. C. (2015). The complexities of agent-based modeling output analysis. <i>Journal of Artificial Societies and Social Simulation, 18</i>(4), 4. <a href="https://doi.org/10.18564/jasss.2897" target="_blank" rel="noopener">https://doi.org/10.18564/jasss.2897</a></p>
+    <p class="src">Lehr, R. (1992). Sixteen <i>S</i>-squared over <i>D</i>-squared: A relation for crude sample size estimates. <i>Statistics in Medicine, 11</i>(8), 1099–1102. <a href="https://doi.org/10.1002/sim.4780110811" target="_blank" rel="noopener">https://doi.org/10.1002/sim.4780110811</a></p>
     </div>
   </details>
 
   <!-- ============ 7 ============ -->
   <details class="lesson" id="t7">
-    <summary><span class="num">Тема 7</span><h2>Як описати модель: протокол ODD</h2><p class="goal">Після цієї теми ви зможете описати модель за протоколом ODD так, щоб інша команда змогла її відтворити.</p></summary>
+    <summary><span class="num">Тема 7</span><h2>Три схеми і базова модель: про що домовитися до коду</h2><p class="goal">Після цієї теми ви зможете намалювати три схеми своєї моделі й вибрати для неї базову модель з бібліотеки NetLogo.</p></summary>
     <div class="lesson-body">
 
-    <p>Дві команди отримали однаковий опис моделі грипу: «Хворий заражає друзів, а потім одужує». Перша команда запрограмувала так: хворий заражає всіх друзів першого ж дня. Друга – так: щодня кожного друга з шансом 1 із 6. У першої грип за кілька днів охопив увесь гуртожиток, у другої пройшов повільнішою хвилею, а іноді й зовсім згас. Обидві команди виконали опис чесно. Просто опис був неповний.</p>
-    <p class="rule">Опис моделі повний, якщо інша команда, маючи лише його, отримає такі самі результати.</p>
-    <p>Щоб таке не траплялося, Фолькер Ґрімм і його колеги запропонували протокол ODD. Назва складається з перших літер трьох частин: огляд (<i>Overview</i>), концепції (<i>Design concepts</i>) і деталі (<i>Details</i>). Протокол – це перелік запитань, на які має відповісти опис моделі, щоразу в тому самому порядку. Згодом його двічі оновлювали, і в останній версії сім розділів. Порядок розділів однаковий для всіх моделей, тож читач завжди знає, де шукати потрібне.</p>
-    <p>Розділи йдуть від загального до конкретного: читач спершу дізнається, навіщо модель і хто в ній є, а вже потім бачить усі числа. В описах найчастіше бракує саме деталей – порядку дій протягом кроку, початкового стану і точних правил з числами. Через це дві команди з прикладу й отримали різні моделі.</p>
-    <p>На школі каркас моделі (агенти, середовище, час, показники, правила рішень) команди будують першого ж дня, і ODD допомагає не забути жодного складника. Повний опис знадобиться й тоді, коли код пише ШІ-помічник: йому теж потрібне точне завдання, інакше він угадуватиме так само, як ці дві команди.</p>
-    <p>Схема нижче показує сім розділів і запитання, на яке відповідає кожен. Під схемою можна розгорнути опис моделі грипу за цими розділами.</p>
+    <p>Дві команди отримали однаковий опис моделі грипу: «Хворий заражає друзів, а потім одужує». Перша команда запрограмувала так: хворий заражає всіх друзів першого ж дня. Друга – так: щодня кожного друга з шансом 1 із 6. У першої грип за кілька днів охопив увесь гуртожиток, у другої пройшов повільнішою хвилею, а іноді й зовсім згас. Обидві команди виконали опис чесно, і обидві моделі намалювали правдоподібні графіки. Просто опис був неповний.</p>
+    <p class="rule">Спершу команда домовляється про модель на папері, а вже потім пише код: усе, чого немає на схемі, за команду вирішить той, хто пише код, – програміст чи ШІ-помічник.</p>
+    <p>На школі команди будують модель за протоколом <a href="assets/docs/yak-pobuduvaty-model-shist-krokiv.pdf" target="_blank" rel="noopener">«Як побудувати модель: шість кроків»</a> (PDF, 10 сторінок). Кожен крок закінчується чимось, що можна показати іншим. Ця тема – про другий крок.</p>
 
-    <figure aria-label="Сім розділів протоколу ODD у трьох частинах">
-      <div class="odd-map">
-        <div class="grp"><b>Огляд</b>
-          <div class="el"><span class="n">1</span><div><b>Мета і патерни</b><span>Навіщо модель і що вона має відтворити?</span></div></div>
-          <div class="el"><span class="n">2</span><div><b>Сутності, змінні стану, масштаби</b><span>Хто є в моделі, які в нього властивості, який крок?</span></div></div>
-          <div class="el"><span class="n">3</span><div><b>Процеси і порядок дій</b><span>Що відбувається за крок і в якому порядку?</span></div></div>
-        </div>
-        <div class="grp"><b>Концепції</b>
-          <div class="el"><span class="n">4</span><div><b>Концепції</b><span>Що виникає саме, що випадкове, що міряємо?</span></div></div>
-        </div>
-        <div class="grp"><b>Деталі</b>
-          <div class="el"><span class="n">5</span><div><b>Початковий стан</b><span>З чого починається кожен прогін?</span></div></div>
-          <div class="el"><span class="n">6</span><div><b>Вхідні дані</b><span>Які дані модель бере ззовні?</span></div></div>
-          <div class="el"><span class="n">7</span><div><b>Підмоделі</b><span>Кожне правило докладно, з усіма числами</span></div></div>
-        </div>
-      </div>
+    <figure class="steps6" aria-label="Шість кроків протоколу">
+      <ol>
+        <li><b>Питання</b><span>пів сторінки: проблема, важіль, показник результату, очікування</span></li>
+        <li class="now"><b>Схема</b><span>три схеми, список «на потім» і план збирання даних</span></li>
+        <li><b>Код</b><span>модель, яка запускається і проходить три тести</span></li>
+        <li><b>Дані</b><span>таблиця чисел із джерелами</span></li>
+        <li><b>Перевірка очікувань</b><span>один графік і три речення</span></li>
+        <li><b>Доопрацю&shy;вання й фінал</b><span>готова модель і паспорт моделі</span></li>
+      </ol>
+      <figcaption>Шість кроків протоколу і те, що команда має наприкінці кожного. Зафарбовано крок цієї теми.</figcaption>
     </figure>
 
-    <details class="more"><summary>Докладніше: модель грипу за ODD</summary>
-      <table class="odd">
+    <p>Три слова з протоколу потрібні вже на схемах. Важіль – те, що може змінити той, хто ухвалює рішення: кількість, ціну, розклад, умови. Показник результату – одне число, за яким видно, краще стало чи гірше. Очікування – речення на зразок «що більше X, то менше Y», яке модель може підтвердити або спростувати.</p>
+    <p>На другому кроці команда малює три схеми. Схема 1 показує, хто є в моделі, що кожен має і що робить. Схема 2 – що відбувається за один хід моделі (у NetLogo це tick) і в якому порядку. Саме тут дві команди з прикладу розійшлися б ще на папері. Схема 3 – шлях важеля: як важіль через дії агентів змінює показник результату. Між важелем і показником має стояти хоч одна дія агентів. Якщо стрілка веде від важеля просто до показника, модель лише повторить те, що команда сама в неї заклала.</p>
+    <p>З ШІ-помічником код з'являється за кілька хвилин, і переписати його недорого. Дорого інше – не помітити рішення, яке помічник ухвалив мовчки. Три схеми – те, з чим команда звіряє написаний код, хоч би хто його писав.</p>
+    <p>Нижче три схеми моделі грипу з головної сторінки. Важіль у ній – з якого дня хвороби хворий сидить у кімнаті.</p>
+
+    <figure class="schemes" aria-label="Три схеми моделі грипу">
+      <div class="sch">
+        <p class="sch-t">Схема 1. Хто є в моделі</p>
+        <div class="who">
+          <div class="box lever dk"><b>Деканат</b><span class="kind">правило, а не агент</span>
+            <p class="h">Робить:</p>
+            <ul><li>велить хворим із четвертого дня сидіти в кімнаті</li><li>день, з якого діє правило, – це важіль</li></ul></div>
+          <div class="link l1"><span class="lab">правило кімнати</span><span class="ar l" aria-hidden="true"></span></div>
+          <div class="box st"><b>Студент</b><span class="kind">агент</span>
+            <p class="h">Має:</p>
+            <ul><li>стан – здоровий, хворий або одужав</li><li>скільки днів хворіє</li><li>друзів</li></ul>
+            <p class="h">Робить:</p>
+            <ul><li>щодня заражає кожного друга з шансом 1 із 6</li><li>за 5 днів одужує</li></ul></div>
+          <div class="link l2"><span class="lab">щодня бачиться з друзями</span><span class="ar r" aria-hidden="true"></span></div>
+          <div class="box fr"><b>Дружба</b><span class="kind">середовище</span>
+            <p class="h">Має:</p>
+            <ul><li>хто з ким дружить і бачиться щодня</li></ul></div>
+        </div>
+      </div>
+      <div class="sch">
+        <p class="sch-t">Схема 2. Один хід моделі – один день</p>
+        <div class="flow">
+          <div class="box step" style="grid-area: 1 / 2"><span class="n">1</span><span>Модель дивиться, котрий день хворіє кожен хворий</span></div>
+          <div class="vd" style="grid-area: 2 / 2" aria-hidden="true"><span class="ar d"></span></div>
+          <div class="dia" style="grid-area: 3 / 2"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polygon points="50,0 100,50 50,100 0,50" vector-effect="non-scaling-stroke"/></svg><p>Четвертий день або пізніше?</p></div>
+          <div class="hr" style="grid-area: 3 / 3"><span class="lab">так</span><span class="ar r" aria-hidden="true"></span></div>
+          <div class="box lever side" style="grid-area: 3 / 4">Сидить у кімнаті й нікого не заражає – це важіль</div>
+          <div class="vd" style="grid-area: 4 / 2"><span class="ar d" aria-hidden="true"></span><span class="lab">ні</span></div>
+          <span class="rv" style="grid-area: 4 / 4 / 7 / 5" aria-hidden="true"></span>
+          <div class="box step" style="grid-area: 5 / 2"><span class="n">2</span><span>Хворий заражає друзів за станом на ранок: кожного з шансом 1 із 6</span></div>
+          <div class="vd" style="grid-area: 6 / 2" aria-hidden="true"><span class="ar d"></span></div>
+          <div class="box step" style="grid-area: 7 / 2"><span class="n">3</span><span>Хворі додають собі день хвороби, на п'ятий день одужують</span></div>
+          <span class="re" style="grid-area: 7 / 3 / 8 / 5" aria-hidden="true"></span>
+          <div class="vd" style="grid-area: 8 / 2" aria-hidden="true"><span class="ar d"></span></div>
+          <div class="box step" style="grid-area: 9 / 2"><span class="n">4</span><span>Заражені сьогодні стають хворими</span></div>
+          <div class="vd" style="grid-area: 10 / 2" aria-hidden="true"><span class="ar d"></span></div>
+          <div class="box step out" style="grid-area: 11 / 2"><span class="n">5</span><span>Модель рахує показник результату: скільки студентів уже перехворіло</span></div>
+          <span class="lp lp-t" style="grid-area: 1 / 1" aria-hidden="true"></span>
+          <div class="lp lp-m" style="grid-area: 2 / 1 / 11 / 2"><span class="lab">наступний день, доки є хворі</span></div>
+          <span class="lp lp-b" style="grid-area: 11 / 1" aria-hidden="true"></span>
+        </div>
+      </div>
+      <div class="sch">
+        <p class="sch-t">Схема 3. Шлях важеля</p>
+        <div class="path">
+          <div class="box lever"><b>Важіль</b>з якого дня хвороби хворий сидить у кімнаті</div>
+          <span class="ar r" aria-hidden="true"></span>
+          <div class="box">скільки днів хворий бачиться з друзями</div>
+          <span class="ar r" aria-hidden="true"></span>
+          <div class="box">скільки друзів встигає заразити кожен хворий</div>
+          <span class="ar r" aria-hidden="true"></span>
+          <div class="box out"><b>Показник результату</b>скільки студентів перехворіло за спалах</div>
+        </div>
+        <div class="wrong">
+          <div class="box lever"><b>Важіль</b></div>
+          <span class="ar r dash" aria-hidden="true"><svg viewBox="0 0 22 22"><path d="M6 6 16 16M16 6 6 16"/></svg></span>
+          <div class="box out"><b>Показник результату</b></div>
+        </div>
+        <p class="lab wrong-lab">Так не можна: між важелем і показником немає жодної дії студентів</p>
+      </div>
+      <figcaption>Три схеми моделі грипу. Важіль не змінює показник результату напряму: він діє лише через те, що відбувається між студентами.</figcaption>
+    </figure>
+
+    <p>З нуля модель не починають. Спершу вибирають базову модель – найпростішу модель з бібліотеки NetLogo, у якій ті самі агенти і зв'язки. Для грипу підходить <a href="http://ccl.northwestern.edu/netlogo/models/VirusonaNetwork" target="_blank" rel="noopener">Virus on a Network</a>: вірус переходить мережею від вузла до сусідів, а вузли одужують. До базової моделі додають лише важіль і показник результату, а все, що хочеться додати ще, записують до списку «на потім».</p>
+    <p>Схеми, числа з джерелами й результати збирають у паспорт моделі – одну-дві сторінки, які починають на першому кроці й дописують після кожного наступного.</p>
+
+    <details class="more"><summary>Докладніше: модель грипу в курсі 2</summary>
+      <p>У <a href="course-netlogo.html#t5">курсі 2</a> модель грипу пишуть з нуля, але там мета інша – навчитися коду. Модель у NetLogo з <a href="course-netlogo.html#t6">курсу 2</a> робить ті самі кроки в іншому порядку: спершу хворі додають собі день, потім заражають друзів, а одужують після п'ятого дня. Тож хворий так само заражає друзів 5 днів (з правилом кімнати – 3), і результат однаковий: ми порівняли обидві версії на 300 прогонах.</p>
+    </details>
+
+    <details class="more"><summary>Докладніше: паспорт моделі грипу</summary>
+      <table class="pass">
+        <tbody>
+          <tr><th>Назва</th><td>«Грип у гуртожитку», модель з <a href="index.html#abm-demo">головної сторінки</a> школи.</td></tr>
+          <tr><th>Питання</th><td>Проблема: у гуртожитку почався грип, і хворіє багато студентів. Рішення ухвалює деканат. Важіль: з якого дня хвороби хворий сидить у кімнаті. Показник результату: скільки студентів перехворіло за спалах. Очікування 1: що раніше хворий сідає в кімнату, то менше студентів перехворіє. Очікування 2: що вищий шанс заразити друга, то менше дає правило кімнати. Чого в моделі не буде: викладачів, інших хвороб, повторного зараження тих, хто одужав.</td></tr>
+          <tr><th>Три схеми</th><td>Рисунок вище.</td></tr>
+          <tr><th>Числа та джерела</th><td>84 студенти, шанс 1 із 6, 5 днів хвороби. Усі числа умовні, з позначкою «не знаємо».</td></tr>
+          <tr><th>Що показала модель</th><td>Правило кімнати робить спалах у середньому значно меншим, але в окремих прогонах він усе одно доходить до 40–65 хворих (<a href="#t6">тема 6</a>).</td></tr>
+          <tr><th>Що перевірили й прибрали</th><td>Поки нічого. У списку «на потім»: спільні пари, поїздки додому на вихідні, різна заразність студентів.</td></tr>
+          <tr><th>Чого модель не показує</th><td>Скільки студентів захворіє в справжньому гуртожитку: її числа ще не звірені з даними.</td></tr>
+          <tr><th>Як запустити</th><td>Відкрити головну сторінку школи й натиснути кнопки під моделлю.</td></tr>
+        </tbody>
+      </table>
+    </details>
+
+    <details class="more"><summary>Докладніше: та сама модель за ODD</summary>
+      <p>Хто писатиме на основі моделі курсову чи дипломну роботу, додасть ще повний опис за протоколом ODD, стандартною формою опису агентних моделей (<a href="https://doi.org/10.18564/jasss.4259" target="_blank" rel="noopener">Grimm et al., 2020</a>).</p>
+      <p>Протокол ODD запропонували <a href="https://doi.org/10.1016/j.ecolmodel.2006.04.023" target="_blank" rel="noopener">Фолькер Ґрімм і його колеги</a>. Назва складається з перших літер трьох частин: огляд (<i>Overview</i>), концепції (<i>Design concepts</i>) і деталі (<i>Details</i>). Протокол – це перелік запитань, на які має відповісти опис моделі, щоразу в тому самому порядку. Згодом його двічі оновлювали, і в останній версії сім розділів. Ось модель грипу за цими розділами.</p>
+      <table class="pass">
         <tbody>
           <tr><th>1. Мета і патерни</th><td>Порівняти два заходи проти грипу в гуртожитку: хворі сидять у кімнаті з четвертого дня хвороби або щеплено третину студентів. Модель має відтворити звичну хвилю: хворих спершу більшає, потім меншає.</td></tr>
           <tr><th>2. Сутності, змінні стану, масштаби</th><td>Студенти: стан (здоровий, хворий, одужав, щеплений) і скільки днів хворіє. Дружба: зв'язок між двома студентами. Один крок – один день; модель зупиняється, коли хворих не лишилося.</td></tr>
-          <tr><th>3. Процеси і порядок дій</th><td>Щодня: хворі заражають друзів за станом на ранок; хворі додають собі день хвороби й на п'ятий день одужують; заражені сьогодні стають хворими; модель рахує студентів у кожному стані.</td></tr>
+          <tr><th>3. Процеси і порядок дій</th><td>Щодня: якщо діє правило кімнати, хворі з четвертого дня хвороби сидять у кімнаті й нікого не заражають; решта хворих заражають друзів за станом на ранок; хворі додають собі день хвороби й на п'ятий день одужують; заражені сьогодні стають хворими; модель рахує студентів у кожному стані.</td></tr>
           <tr><th>4. Концепції</th><td>Емерджентний результат: крива хворих і скільки людей перехворіло. Випадкові: зараження і вибір тих, кого щеплять. Студенти нічого не вирішують, вони лише заражаються й одужують.</td></tr>
           <tr><th>5. Початковий стан</th><td>84 студенти, мережа дружби будується заново щоразу, коли відкривають сторінку. Хворіє один студент, у якого близько чотирьох друзів. У варіанті «щеплення» 28 випадкових студентів щеплені.</td></tr>
           <tr><th>6. Вхідні дані</th><td>Немає: модель не бере даних ззовні. У командних моделях школи тут будуть ваші польові дані.</td></tr>
@@ -550,38 +815,57 @@ table.odd tr:last-child th, table.odd tr:last-child td { border-bottom: 1px soli
 
     <div class="practice">
       <section data-tab="Пройдіть тест"><div class="quiz">
-      <fieldset class="q"><legend>В описі моделі сказано лише: «Зранку водії обирають, якою дорогою їхати на роботу». Якого розділу ODD бракує, щоб модель можна було запрограмувати?</legend>
-        <label><input type="radio" name="t7q1"> Розділу «Мета і патерни»</label>
-        <label><input type="radio" name="t7q1"> Розділу «Вхідні дані»</label>
-        <label><input type="radio" name="t7q1"> Розділу «Початковий стан»</label>
-        <label><input type="radio" name="t7q1" data-ok> Розділу «Підмоделі»</label>
-        <p class="why" hidden>Як саме водій обирає дорогу – за відстанню, заторами чи звичкою і з якими числами – описують у підмоделях. Без цього кожен програміст напише своє правило. Мета теж потрібна, але вона каже, навіщо модель, а не як агент вирішує.</p>
+      <fieldset class="q"><legend>Дві команди по-різному запрограмували той самий опис: в одній заражений починає заражати того ж дня, в іншій – наступного. На якій схемі це мало бути вирішено?</legend>
+        <label><input type="radio" name="t7q1"> На схемі 3: шлях важеля</label>
+        <label><input type="radio" name="t7q1"> На схемі 1: хто є в моделі</label>
+        <label><input type="radio" name="t7q1"> У паспорті, у рядку «Як запустити»</label>
+        <label><input type="radio" name="t7q1" data-ok> На схемі 2: один хід моделі</label>
+        <p class="why" hidden>Коли заражений починає заражати, залежить від порядку дій за один хід, а порядок показує схема 2. Схема 1 теж здається доречною, бо там записано, що студент робить, але не те, у якій черговості.</p>
       </fieldset>
-      <fieldset class="q"><legend>Яке речення найкраще підходить для розділу «Мета» моделі про те, як водії обирають дорогу на роботу?</legend>
-        <label><input type="radio" name="t7q2"> Змоделювати рух машин вулицями міста</label>
-        <label><input type="radio" name="t7q2" data-ok> З'ясувати, чи поменшає заторів на мосту, якщо відкрити об'їзну дорогу</label>
-        <label><input type="radio" name="t7q2"> Створити якомога реалістичнішу модель міського руху</label>
-        <label><input type="radio" name="t7q2"> Показати, що місту потрібна нова об'їзна дорога</label>
-        <p class="why" hidden>Мета називає питання, на яке модель має відповісти. «Реалістична модель» звучить солідно, але не каже, що саме ми з'ясовуємо, тож незрозуміло, що в модель включати, а що ні. Остання відповідь – висновок, записаний наперед.</p>
+      <fieldset class="q"><legend>На схемі 3 команда провела стрілку від повзунка «частка щеплених» просто до показника «скільки студентів перехворіло»: модель віднімає щеплених від хворих. Що не так?</legend>
+        <label><input type="radio" name="t7q2"> Повзунок треба замінити на перемикач «так – ні»</label>
+        <label><input type="radio" name="t7q2" data-ok> Модель лише повторить те, що в неї заклали</label>
+        <label><input type="radio" name="t7q2"> Схему 3 малюють лише тоді, коли модель готова</label>
+        <label><input type="radio" name="t7q2"> Показник результату має рахувати кожен студент сам</label>
+        <p class="why" hidden>Між важелем і показником немає жодної дії студентів, тож модель видасть те саме число, яке команда задала повзунком. Щеплення має діяти через зараження: щеплений не хворіє і не передає грип далі. Схему 3 якраз малюють до коду, а не після.</p>
+      </fieldset>
+      <fieldset class="q"><legend>Команда моделюватиме, як чутка про скасовану пару поширюється мережею знайомств. Питання вже записано. З чого найкраще почати код?</legend>
+        <label><input type="radio" name="t7q3"> Написати модель з нуля, щоб не успадкувати чужих помилок</label>
+        <label><input type="radio" name="t7q3"> Взяти з бібліотеки найбільшу модель, щоб нічого не забути</label>
+        <label><input type="radio" name="t7q3"> Попросити помічника одразу написати всю модель за описом</label>
+        <label><input type="radio" name="t7q3" data-ok> Взяти з бібліотеки NetLogo найпростішу схожу модель</label>
+        <p class="why" hidden>Проста модель з бібліотеки вже перевірена авторами, і до неї досить додати важіль і показник результату. Почати з нуля здається надійніше, але новий код теж має помилки, а час піде на те, що вже давно зроблено.</p>
+      </fieldset>
+      <fieldset class="q"><legend>Поки команда малює схеми, хтось пропонує врахувати, що студенти на вихідні їдуть додому. Що з цим зробити?</legend>
+        <label><input type="radio" name="t7q4" data-ok> Записати до списку «на потім» і поки не будувати</label>
+        <label><input type="radio" name="t7q4"> Додати одразу, бо так модель стане ближчою до життя</label>
+        <label><input type="radio" name="t7q4"> Відмовитися від ідеї назавжди, бо деталі лише заважають</label>
+        <label><input type="radio" name="t7q4"> Зробити поїздки додому важелем замість правила кімнати</label>
+        <p class="why" hidden>Ідея може виявитися важливою, тому її не викидають, а записують. Але будують спершу просту модель, а деталі додають пізніше по одній і перевіряють, чи змінюють вони показник результату. Поїздками додому деканат не розпоряджається, тож важелем вони бути не можуть.</p>
       </fieldset>
     </div></section>
-      <section data-tab="Перевірте себе"><details class="check"><summary>Яких розділів ODD бракувало в описі з прикладу?</summary>
-      <p>Підмоделей (з яким шансом і як часто хворий заражає друга) і порядку дій (коли заражений сам починає заражати). Бракувало й початкового стану: скільки хворих на старті.</p>
+      <section data-tab="Перевірте себе"><details class="check"><summary>Чого бракувало в описі з прикладу і на якій схемі це треба було записати?</summary>
+      <p>Як часто і з яким шансом хворий заражає друга – схема 1, у тому, що робить студент. Коли заражений сам починає заражати – схема 2, у порядку дій за один хід. Бракувало й початкового стану, скільки хворих на старті: це число записують у паспорт, до чисел із джерелами.</p>
     </details>
-    <details class="check"><summary>Сформулюйте одним реченням мету моделі про дачників, які ввечері поливають городи з однієї водонапірної башти.</summary>
-      <p>Наприклад: «З'ясувати, чи вистачить тиску для всіх городів, якщо поливати за графіком через день, а не всім щовечора». Мета називає питання, на яке модель відповідає, а не просто тему.</p>
+    <details class="check"><summary>Чому в моделі грипу деканат – правило, а не агент?</summary>
+      <p>Під час спалаху деканат нічого не вирішує: правило кімнати задано до старту, і воно не змінюється. Агент – той, хто в моделі діє і змінює свій стан. Якби деканат щодня дивився на кількість хворих і вирішував, чи вводити правило, він став би агентом.</p>
+    </details>
+    <details class="check"><summary>Опишіть словами схему 3 для дачників, які ввечері поливають городи з однієї водонапірної башти, якщо важіль – полив за графіком через день.</summary>
+      <p>Важіль: графік поливу через день. Далі: скільки дачників поливає одночасно, потім тиск у трубах. Показник результату: скільки городів полито за вечір. Між графіком і показником стоять дії дачників: хто відкриває кран і коли.</p>
     </details></section>
       <section data-tab="Обговоріть із ШІ"><ul class="discuss">
-      <li>Візьміть тему зі сторінки <a href="topics.html">«Теми»</a> і спробуйте заповнити перші три розділи ODD. Що виявилося найважчим і чому?</li>
-      <li>Чи може повний опис бути надто довгим для того, хто ухвалює рішення? Що тоді показати йому, а що залишити для інших дослідників?</li>
+      <li>Візьміть проблему, яку ваша команда могла б обрати на школі, і намалюйте для неї схему 3. Чи стоїть між важелем і показником результату хоч одна дія людей?</li>
+      <li>У посадовця немає часу читати паспорт моделі. Що з нього він має побачити обов'язково, а що можна залишити для інших дослідників?</li>
     </ul>
     <div class="prompt">
-      <p>Я вчуся описувати агентні моделі за протоколом ODD (Grimm et al., 2020). Зараз надішлю опис своєї моделі. Уяви, що ти програміст з іншої команди, який має відтворити модель лише за цим описом. Не виправляй опис замість мене. Натомість став мені запитання щоразу, коли тобі довелося б угадувати: хто що робить, у якому порядку, з якими числами. Кажи, до якого розділу ODD належить кожне запитання.</p>
+      <p>Я вчуся описувати агентну модель трьома схемами: хто є в моделі, що відбувається за один хід моделі, шлях важеля до показника результату. Зараз надішлю свої схеми словами. Уяви, що ти програміст з іншої команди, який має запрограмувати модель лише за ними. Не виправляй схеми замість мене. Став мені по одному запитанню щоразу, коли тобі довелося б угадувати: хто що робить, у якому порядку, з якими числами. Кажи, на якій схемі має бути відповідь. Наприкінці перевір, чи стоїть на схемі 3 між важелем і показником результату хоч одна дія агентів.</p>
       <button type="button" class="copy">Скопіювати запит</button>
     </div><p class="note">ШІ-помічник може помилятися й вигадувати факти та джерела. Перевіряйте те, що він стверджує.</p></section>
     </div>
+    <p class="src">СоціоЛаб. (2026). <i>Як побудувати модель: шість кроків</i> (версія 2) [Протокол для студентів]. Житомирська політехніка. <a href="assets/docs/yak-pobuduvaty-model-shist-krokiv.pdf" target="_blank" rel="noopener">PDF, 10 сторінок</a></p>
     <p class="src">Grimm, V., Berger, U., Bastiansen, F., Eliassen, S., Ginot, V., Giske, J., Goss-Custard, J., Grand, T., Heinz, S. K., Huse, G., Huth, A., Jepsen, J. U., Jørgensen, C., Mooij, W. M., Müller, B., Pe’er, G., Piou, C., Railsback, S. F., Robbins, A. M., … DeAngelis, D. L. (2006). A standard protocol for describing individual-based and agent-based models. <i>Ecological Modelling, 198</i>(1–2), 115–126. <a href="https://doi.org/10.1016/j.ecolmodel.2006.04.023" target="_blank" rel="noopener">https://doi.org/10.1016/j.ecolmodel.2006.04.023</a></p>
     <p class="src">Grimm, V., Railsback, S. F., Vincenot, C. E., Berger, U., Gallagher, C., DeAngelis, D. L., Edmonds, B., Ge, J., Giske, J., Groeneveld, J., Johnston, A. S. A., Milles, A., Nabe-Nielsen, J., Polhill, J. G., Radchuk, V., Rohwäder, M.-S., Stillman, R. A., Thiele, J. C., &amp; Ayllón, D. (2020). The ODD protocol for describing agent-based and other simulation models: A second update to improve clarity, replication, and structural realism. <i>Journal of Artificial Societies and Social Simulation, 23</i>(2), 7. <a href="https://doi.org/10.18564/jasss.4259" target="_blank" rel="noopener">https://doi.org/10.18564/jasss.4259</a></p>
+    <p class="src">Stonedahl, F., &amp; Wilensky, U. (2008). <i>NetLogo Virus on a Network model</i> [Computer software]. Center for Connected Learning and Computer-Based Modeling, Northwestern University. <a href="http://ccl.northwestern.edu/netlogo/models/VirusonaNetwork" target="_blank" rel="noopener">http://ccl.northwestern.edu/netlogo/models/VirusonaNetwork</a></p>
     </div>
   </details>
 
@@ -590,9 +874,43 @@ table.odd tr:last-child th, table.odd tr:last-child td { border-bottom: 1px soli
     <summary><span class="num">Тема 8</span><h2>Що модель дозволяє стверджувати, а що ні</h2><p class="goal">Після цієї теми ви зможете назвати мету своєї моделі й відрізнити висновок, який модель підтримує, від того, якого вона не підтримує.</p></summary>
     <div class="lesson-body">
 
-    <p>Після прогонів моделі грипу двоє студентів написали висновки. Перший: «Цієї зими в гуртожитку захворіє 74 студенти, а якщо хворі сидітимуть у кімнатах – 53». Друга: «За правил цієї моделі спалах стає майже вдвічі меншим, якщо хворі з четвертого дня сидять у кімнаті, і ще меншим, якщо щеплено третину студентів». Перший висновок – прогноз, якого модель дати не може: її правил ніхто не звіряв зі справжнім гуртожитком. Другий – чесний переказ того, що модель справді показала.</p>
+    <p>Після прогонів моделі грипу двоє студентів написали висновки. Перший: «Цієї зими в гуртожитку захворіє 66 студентів, а якщо хворі сидітимуть у кімнатах – 38». Друга: «За правил цієї моделі спалах стає значно меншим, якщо хворі з четвертого дня сидять у кімнаті, і ще меншим, якщо щеплено третину студентів». Перший висновок – прогноз, якого модель дати не може: її правил ніхто не звіряв зі справжнім гуртожитком. Другий – чесний переказ того, що модель справді показала.</p>
     <p class="rule">Висновок моделі звучить як «якщо правила й умови такі, то…», а не як «у житті буде…».</p>
-    <p>Брюс Едмондс і його колеги виділили сім цілей, з якими будують моделі. Той самий код може слугувати різним цілям, але кожну ціль перевіряють по-своєму:</p>
+
+    <figure class="claim-gap">
+      <div class="cg">
+        <div class="cg-panel cg-model">
+          <b>Світ моделі</b><span class="kind">84 студенти, правила, серія прогонів</span>
+          <div class="cg-bars">
+            <p>без заходів – у середньому 66 хворих</p>
+            <span class="cg-bar" aria-hidden="true"><span style="width: 78.6%"></span></span>
+            <p>хворі з четвертого дня в кімнаті – у середньому 38</p>
+            <span class="cg-bar" aria-hidden="true"><span style="width: 45.2%"></span></span>
+          </div>
+        </div>
+        <div class="cg-bridge">
+          <p class="cg-lab">правил моделі ще не звіряли з даними</p>
+          <span class="cg-span" aria-hidden="true"></span>
+          <span class="cg-try cg-x" aria-hidden="true"><svg viewBox="0 0 22 22"><path d="M6 6 16 16M16 6 6 16"/></svg></span>
+        </div>
+        <div class="cg-panel cg-real">
+          <b>Справжній гуртожиток</b><span class="kind">цієї зими</span>
+          <span class="cg-q" aria-hidden="true">?</span>
+          <p>скільки студентів захворіє, ніхто не знає</p>
+        </div>
+        <div class="cg-ok">
+          <span class="cg-down" aria-hidden="true"></span>
+          <p>«За правил цієї моделі спалах стає значно меншим, якщо хворі з четвертого дня сидять у кімнаті»</p>
+          <p class="cg-mark cg-yes"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9.5 7.5 14 15 4.5"/></svg>модель це підтримує</p>
+        </div>
+        <div class="cg-no">
+          <p>«Цієї зими в гуртожитку захворіє 66 студентів»</p>
+          <p class="cg-mark cg-x"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4.5 4.5 13.5 13.5M13.5 4.5 4.5 13.5"/></svg>модель цього не підтримує</p>
+        </div>
+      </div>
+      <figcaption>Висновок лишається у світі моделі, доки її правила не звірено з даними.</figcaption>
+    </figure>
+    <p>Що саме модель дозволяє стверджувати, залежить від мети, з якою її будували. <a href="https://doi.org/10.18564/jasss.3993" target="_blank" rel="noopener">Брюс Едмондс і його колеги</a> виділили сім таких цілей. Той самий код може слугувати різним цілям, але кожну ціль перевіряють по-своєму:</p>
     <ul>
       <li><b>прогноз</b> – надійно передбачити те, чого ми ще не знаємо; перевіряють на нових даних, яких модель не бачила;</li>
       <li><b>пояснення</b> – показати, як певні причини можуть призвести до того, що ми спостерігаємо;</li>
@@ -602,38 +920,38 @@ table.odd tr:last-child th, table.odd tr:last-child td { border-bottom: 1px soli
       <li><b>аналогія</b> – дати спосіб думати про явище;</li>
       <li><b>соціальне навчання</b> – допомогти групі людей дійти спільного розуміння.</li>
     </ul>
-    <p>Модель грипу з головної сторінки – ілюстрація: вона показує ідею, а не дані. Модель Шеллінга – теоретичне дослідження і пояснення: вона показує, що поділ міг виникнути без бажання поділу, але не доводить, що він виник саме так.</p>
-    <p>Головна небезпека – непомітно поміняти мету й видати модель, побудовану для ілюстрації, за прогноз. Якщо мета змінилася, модель треба перевіряти заново, під нову мету.</p>
-    <p>На школі команди будують модель на власних польових даних, частину даних відкладають і перевіряють на них модель. Але й тоді висновки – це сценарії «що буде, якщо», а не прогноз на конкретну зиму. Як говорити про межі висновків із тими, хто ухвалює рішення, розбирають четвертого дня.</p>
+    <p>Модель грипу з головної сторінки – ілюстрація: вона показує ідею, а не дані. Модель Шеллінга з <a href="#t3">теми 3</a> – теоретичне дослідження і пояснення: вона показує, що поділ міг виникнути без бажання поділу, але не доводить, що він виник саме так.</p>
+    <p>Головна небезпека – непомітно поміняти мету й видати модель, побудовану для ілюстрації, за прогноз. Якщо мета змінилася, модель треба перевіряти заново, під нову мету. На школі команди будують модель на власних польових даних, частину даних відкладають і перевіряють на них модель. Але й тоді висновки – це сценарії «що буде, якщо», а не прогноз на конкретну зиму. Як говорити про межі висновків із тими, хто ухвалює рішення, розбирають четвертого дня.</p>
 
     <div class="practice">
       <section data-tab="Пройдіть тест"><div class="quiz">
       <fieldset class="q"><legend>Шкільна лікарка показує учням модель, у якій застуда за тиждень обходить увесь клас, щоб пояснити, навіщо мити руки. Яка мета в цієї моделі?</legend>
         <label><input type="radio" name="t8q1"> Прогноз</label>
         <label><input type="radio" name="t8q1"> Пояснення</label>
+        <label><input type="radio" name="t8q1"> Теоретичне дослідження</label>
         <label><input type="radio" name="t8q1" data-ok> Ілюстрація</label>
-        <label><input type="radio" name="t8q1"> Опис</label>
         <p class="why" hidden>Модель наочно показує ідею, і більшого від неї не вимагають. «Пояснення» найпривабливіше, бо лікарка щось пояснює. Але як мета моделі пояснення означає показати, як певні причини дають результат, який ми справді спостерігали, і перевірити це на даних.</p>
       </fieldset>
       <fieldset class="q"><legend>Модель Шеллінга відтворює поділ студентів у залі. Чого вона НЕ дозволяє стверджувати?</legend>
+        <label><input type="radio" name="t8q2"> Що з більшою бажаною часткою своїх поділ у моделі різкіший</label>
         <label><input type="radio" name="t8q2"> Що поділ може виникнути без бажання поділу</label>
-        <label><input type="radio" name="t8q2" data-ok> Що в цій залі поділ виник саме через бажання мати своїх поруч</label>
         <label><input type="radio" name="t8q2"> Що помірні бажання можуть дати різкий поділ</label>
-        <label><input type="radio" name="t8q2"> Що з більшою бажаною часткою поділ у моделі різкіший</label>
+        <label><input type="radio" name="t8q2" data-ok> Що в цій залі поділ спричинило бажання сидіти зі своїми</label>
         <p class="why" hidden>Модель показує можливий механізм, але не доводить, що в конкретній залі спрацював саме він: студенти могли сісти окремо, бо прийшли з різних корпусів чи за вказівкою викладача. Інші твердження – про те, що модель справді показує.</p>
       </fieldset>
       <fieldset class="q"><legend>Модель грипу з головної сторінки зробили як ілюстрацію. Декан хоче за нею вирішити, скільки вакцин закупити. Чого бракує?</legend>
-        <label><input type="radio" name="t8q3" data-ok> Перевірки моделі на справжніх даних під нову мету</label>
+        <label><input type="radio" name="t8q3" data-ok> Перевірки моделі на справжніх даних</label>
         <label><input type="radio" name="t8q3"> Більшої кількості прогонів тієї самої моделі</label>
         <label><input type="radio" name="t8q3"> Наочнішого графіка кількості хворих щодня</label>
         <label><input type="radio" name="t8q3"> Більшої кількості студентів у самій моделі</label>
         <p class="why" hidden>Мета змінилася з ілюстрації на прогноз, тож модель треба перевірити заново: чи схожі її мережа, шанс зараження і строк хвороби на справжні. Більше прогонів зменшить випадковий розкид, але не зробить правила правдивішими.</p>
       </fieldset>
     </div></section>
-      <section data-tab="Перевірте себе"><details class="check"><summary>Якій меті відповідає кожне твердження і чи підтримує його модель?</summary>
-      <p>а) «Поділ на лекції може виникнути, навіть якщо ніхто не хоче сидіти окремо». – Пояснення: модель Шеллінга це підтримує.<br>
-      б) «Наступної суботи на толоку вийде 23 мешканці». – Прогноз: щоб його стверджувати, модель треба перевірити на даних, яких вона не бачила.<br>
-      в) «Щепити друзів випадкових студентів дієвіше, ніж щепити випадкових студентів». – Теоретичне дослідження: це правда для моделі з такою мережею, а чи правда для гуртожитку, залежить від того, чи схожа справжня мережа дружби на модельну.</p>
+      <section data-tab="Перевірте себе"><details class="check"><summary>Команда пише у звіті: «Наступної суботи на толоку вийде 23 мешканці». Якій меті моделювання відповідає це твердження і чи підтримує його порогова модель з теми 4?</summary>
+      <p>Прогнозу. Модель цього не підтримує: щоб таке стверджувати, її треба перевірити на даних, яких вона не бачила.</p>
+    </details>
+    <details class="check"><summary>Команда пише у звіті: «У моделі грипу щепити друзів випадкових студентів дієвіше, ніж самих випадкових студентів». Якій меті моделювання відповідає це твердження і чи підтримує його модель?</summary>
+      <p>Теоретичному дослідженню. Модель це підтримує, але лише для мережі з такою будовою; чи правда це для справжнього гуртожитку, залежить від того, чи схожа справжня мережа дружби на модельну.</p>
     </details>
     <details class="check"><summary>Деканат питає вашу команду: «То скільки студентів захворіє, якщо ми нічого не робитимемо?» Що відповісти?</summary>
       <p>Назвати не одне число, а межі за багатьма прогонами і умови, за яких вони чинні. Сказати, які припущення найменш певні (наприклад, скільки друзів у студентів), і що змінилося б, якби вони були іншими.</p>
@@ -663,7 +981,7 @@ table.odd tr:last-child th, table.odd tr:last-child td { border-bottom: 1px soli
     СоціоЛаб · Державний університет «Житомирська політехніка»<br>
     Запитання: Артем Сердюк, <a class="mail" data-u="kipz_sai" data-d="ztu.edu.ua">kipz_sai [at] ztu.edu.ua</a>
   </div>
-  <span class="brand"><span class="logo-links"><img class="logos" src="assets/logos_row_white.png" alt=""><a class="l1" href="https://ztu.edu.ua/department/59.html" target="_blank" rel="noopener" aria-label="Факультет національної безпеки, права та міжнародних відносин"></a><a class="l2" href="https://ztu.edu.ua/department/3.html" target="_blank" rel="noopener" aria-label="Факультет інформаційно-комп'ютерних технологій"></a></span><span class="brand-sep" aria-hidden="true"></span><img class="logo-lab" src="assets/sociolab_white.png" alt=""></span>
+  <span class="brand"><span class="logo-links"><img class="logos" src="assets/logos_row_white.png" alt=""><a class="l1" href="https://ztu.edu.ua/department/7.html" target="_blank" rel="noopener" aria-label="Факультет національної безпеки, права та міжнародних відносин"></a><a class="l2" href="https://ztu.edu.ua/department/5.html" target="_blank" rel="noopener" aria-label="Факультет інформаційно-комп'ютерних технологій"></a></span><span class="brand-sep" aria-hidden="true"></span><img class="logo-lab" src="assets/sociolab_white.png" alt=""></span>
 </div></footer>
 
 <script src="assets/course.js"></script>

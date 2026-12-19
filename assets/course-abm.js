@@ -1,24 +1,24 @@
 // Interactive figures for starter course 1 (course-abm.html). No libraries.
 // Load after assets/course.js (it provides window.course) and before site.js.
 //
-// 1. #sim-schelling  (topic 3) Seating in a lecture hall, after Schelling (1971).
+// 1. #sim-schelling  (topic 2) Seating in a lecture hall, after Schelling (1971).
 //    160 seats, 70 + 70 students of two specialities. A student is content if
 //    among the occupied seats around them (up to 8) the share of their own is
 //    at least the wanted share. At each lecture every student who was not
 //    content at its start, in random order, moves to a random free seat where
 //    they would be content, or to any free seat if there is none.
-// 2. #sim-threshold  (topic 4) Threshold chain, after Granovetter (1978).
+// 2. #sim-threshold  (topic 3) Threshold chain, after Granovetter (1978).
 //    20 residents of one entrance come out for a yard clean-up; each threshold is
 //    a random whole number from 0 to 12. At each step every resident still at
 //    home comes out if the number already outside is at least their threshold.
 //    Clicking a resident raises their threshold by one.
-// 3. #sim-runs  (topic 6) The flu model of the front page (assets/abm.js),
+// 3. #sim-runs  (topic 5) The flu model of the front page (assets/abm.js),
 //    the same rules: 84 students, a friendship network grown by preferential
 //    attachment (each newcomer befriends two, popular ones more likely), one
 //    first case with about four friends, chance 1 in 6 per friend per day,
 //    recovery after 5 days, "room": from day 4 of illness the student infects
 //    nobody. One dormitory is built when the page opens; every run is random.
-// 4. #sim-nets  (topic 5) The same infection, day by day, on three fixed networks
+// 4. #sim-nets  (topic 4) The same infection, day by day, on three fixed networks
 //    of 24 students: neighbours only, neighbours plus three long links, and a
 //    network grown by preferential attachment. Every sick student infects all
 //    friends the next day, so only the shape of the network matters.
@@ -295,8 +295,10 @@
       if (!n) { out.textContent = "Ще жодного прогону. Натисніть «Один прогін»."; return; }
       const mean = (r) => r.reduce((a, b) => a + b, 0) / r.length;
       const small = (r) => pct(r.filter((v) => v < 10).length / r.length);
+      const sd = (r) => { const m = mean(r); return Math.sqrt(r.reduce((a, v) => a + (v - m) ** 2, 0) / (r.length - 1)); };
       out.textContent = "Прогонів: " + n + ". Останній: нічого не робимо – " + last[0] + ", хворі в кімнаті – " + last[1] +
         " (помаранчеві стовпчики). Середнє: " + Math.round(mean(res[0])) + " і " + Math.round(mean(res[1])) +
+        (n > 1 ? ". Стандартне відхилення: " + Math.round(sd(res[0])) + " і " + Math.round(sd(res[1])) : "") +
         ". Спалах згас, не дійшовши до 10 хворих: " + small(res[0]) + " і " + small(res[1]) + " прогонів.";
     }
     function stop() { clearInterval(timer); timer = null; }
@@ -321,7 +323,7 @@
   })();
 
   // ---------------------------------------------------------------- 4. networks
-  // Topic 5: the same infection, day by day, on three networks of 24 students.
+  // Topic 4: the same infection, day by day, on three networks of 24 students.
   // Here every sick student infects all friends the next day, so that only the
   // shape of the network decides how fast it spreads. Fixed networks, no chance.
   (function nets() {

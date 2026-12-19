@@ -64,11 +64,11 @@
   // ------------------------------------------------------------------
   // Topic 4. A new habit on a dormitory floor, spread by thresholds.
   // 30 students stand in a circle; each has four friends, the two nearest
-  // on each side. One student takes up the habit alone (threshold 0, the
-  // poster is enough). LOW students (the slider) need one friend in four,
-  // that is a share of 1/4; everyone else needs two in four, a share of 1/2.
+  // on each side. A threshold is a number of friends, as in the text.
+  // One student takes up the habit alone (threshold 0, the poster is
+  // enough). LOW students (the slider) have threshold 1; everyone else 2.
   // Each day every student who does not have the habit yet takes it up if
-  // the share of friends who have it is not less than their threshold
+  // the number of friends who have it is not less than their threshold
   // (all students look at yesterday's floor at once).
   // ------------------------------------------------------------------
   (function norm() {
@@ -108,7 +108,7 @@
     function newRun() {
       const low = Number(slider.value);
       const order = shuffle([...Array(N).keys()]);
-      need = new Array(N).fill(2);             // friends in four the student needs
+      need = new Array(N).fill(2);             // how many friends the student needs
       need[order[0]] = 0;                       // the one who follows the poster
       for (let k = 1; k <= low; k++) need[order[k]] = 1;
       has = need.map((n) => n === 0);
@@ -121,8 +121,8 @@
       let changed = false;
       for (let i = 0; i < N; i++) {
         if (has[i]) continue;
-        const share = friends[i].filter((j) => has[j]).length / friends[i].length;
-        if (share >= need[i] / 4) { next[i] = true; changed = true; }
+        const count = friends[i].filter((j) => has[j]).length;
+        if (count >= need[i]) { next[i] = true; changed = true; }
       }
       if (changed) { has = next; day++; } else done = true;
       if (has.every(Boolean)) done = true;
@@ -170,7 +170,7 @@
   })();
 
   // ------------------------------------------------------------------
-  // Topic 9. The measure as a parameter in a small flu model.
+  // Topic 7. The measure as a parameter in a small flu model.
   // 84 students; friendships grown once per page load (each newcomer
   // befriends two students, popular ones more likely), as on the front page.
   // A run starts with one random sick student. Each day a sick student who
@@ -184,10 +184,9 @@
   (function measure() {
     const fig = document.getElementById("sim-measure");
     if (!fig) return;
-    const N = 84, CHANCE = 1 / 6, SICK_DAYS = 5;
+    const N = 84, CHANCE = 1 / 6, SICK_DAYS = 5, RUNS = 200;
     const svg = fig.querySelector("svg");
     const out = fig.querySelector(".sim-out");
-    const [oneBtn, manyBtn] = fig.querySelectorAll(".sim-controls button");
     const [daySlider, followSlider] = fig.querySelectorAll("input[type=range]");
     const [dayOut, followOut] = fig.querySelectorAll(".sim-controls output");
 
@@ -201,17 +200,33 @@
       for (const u of chosen) { friends[v].push(u); friends[u].push(v); ends.push(u, v); }
     }
 
-    function run(withMeasure, stayFrom, compliance) {
+    // A small seeded generator. Run k of both rows starts from the same seed,
+    // so the two rows differ only because of the measure, not because of luck.
+    function generator(seed) {
+      let a = seed >>> 0;
+      return function () {
+        a = (a + 0x6D2B79F5) >>> 0;
+        let t = a;
+        t = Math.imul(t ^ (t >>> 15), t | 1);
+        t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+      };
+    }
+
+    // One run to the end of the outbreak. stayFrom: the day of illness from which
+    // a student who follows the rule stays in the room; 0 means no measure.
+    function run(seed, stayFrom, compliance) {
+      const random = generator(seed), decide = generator(seed ^ 0x9E3779B9);
       const state = new Array(N).fill(0);         // 0 healthy, 1 sick, 2 recovered
       const daysSick = new Array(N).fill(0);
-      const follows = Array.from({ length: N }, () => withMeasure && Math.random() < compliance);
-      state[Math.floor(Math.random() * N)] = 1;
+      const follows = Array.from({ length: N }, () => decide() < compliance);
+      state[Math.floor(random() * N)] = 1;
       while (state.includes(1)) {
         const fresh = new Set();
         for (let i = 0; i < N; i++) {
           if (state[i] !== 1) continue;
-          if (follows[i] && daysSick[i] + 1 >= stayFrom) continue;   // today is day daysSick + 1 of illness
-          for (const j of friends[i]) if (state[j] === 0 && Math.random() < CHANCE) fresh.add(j);
+          if (stayFrom && follows[i] && daysSick[i] + 1 >= stayFrom) continue;   // today is day daysSick + 1 of illness
+          for (const j of friends[i]) if (state[j] === 0 && random() < CHANCE) fresh.add(j);
         }
         for (let i = 0; i < N; i++)
           if (state[i] === 1 && ++daysSick[i] >= SICK_DAYS) state[i] = 2;
@@ -223,8 +238,10 @@
     // drawing: two rows of dots on one axis, 0 to 84 students
     const X0 = 30, X1 = 590, ROWS = { base: 62, measure: 142 };
     const x = (n) => X0 + ((X1 - X0) * n) / N;
-    el("text", { x: X0, y: 24, "font-size": 14, "font-weight": 700, fill: MUTED }, svg).textContent = "БЕЗ ЗАХОДУ";
-    const measureLabel = el("text", { x: X0, y: 104, "font-size": 14, "font-weight": 700, fill: BLUE }, svg);
+    const labels = {
+      base: el("text", { x: X0, y: 24, "font-size": 14, "font-weight": 700, fill: MUTED }, svg),
+      measure: el("text", { x: X0, y: 104, "font-size": 14, "font-weight": 700, fill: BLUE }, svg),
+    };
     for (const y of [ROWS.base, ROWS.measure]) el("line", { x1: X0, y1: y, x2: X1, y2: y, stroke: LINE, "stroke-width": 1 }, svg);
     el("line", { x1: X0, y1: 182, x2: X1, y2: 182, stroke: SKY, "stroke-width": 1 }, svg);
     for (const n of [0, 20, 40, 60, 84]) {
@@ -234,83 +251,48 @@
     el("text", { x: X1, y: 226, "text-anchor": "end", "font-size": 13, fill: MUTED }, svg).textContent = "скільки студентів перехворіло, з 84";
     const layers = { base: el("g", {}, svg), measure: el("g", {}, svg) };
     const means = {
-      base: el("line", { stroke: INK, "stroke-width": 3, visibility: "hidden" }, svg),
-      measure: el("line", { stroke: INK, "stroke-width": 3, visibility: "hidden" }, svg),
+      base: el("line", { stroke: INK, "stroke-width": 3 }, svg),
+      measure: el("line", { stroke: INK, "stroke-width": 3 }, svg),
     };
-    const results = { base: [], measure: [] };
-    let queue = [], timer = null;
+    let seeds = [];
+    const mean = { base: 0, measure: 0 };
 
-    function settings() {
-      const stayFrom = Number(daySlider.value), compliance = Number(followSlider.value) / 100;
-      return { stayFrom, compliance };
-    }
-    function label() {
-      const { stayFrom, compliance } = settings();
-      dayOut.textContent = stayFrom;
-      followOut.textContent = Math.round(compliance * 100) + " %";
-      measureLabel.textContent = "ІЗ ЗАХОДОМ: З " + stayFrom + "-ГО ДНЯ, ДОТРИМУЮТЬСЯ " + Math.round(compliance * 100) + " %";
-    }
-    function addDot(row, n) {
-      results[row].push(n);
-      el("circle", {
-        cx: x(n), cy: ROWS[row] + (Math.random() - 0.5) * 22, r: 6,
-        fill: row === "base" ? SOFT : BLUE, "fill-opacity": 0.5,
-      }, layers[row]);
-      const r = results[row], m = r.reduce((a, b) => a + b, 0) / r.length;
+    function drawRow(row, results) {
+      const dots = results.map((n) => {
+        const c = document.createElementNS(NS, "circle");
+        c.setAttribute("cx", x(n)); c.setAttribute("cy", ROWS[row] + (Math.random() - 0.5) * 24);
+        c.setAttribute("r", 5); c.setAttribute("fill", row === "base" ? SOFT : BLUE); c.setAttribute("fill-opacity", 0.22);
+        return c;
+      });
+      layers[row].replaceChildren(...dots);
+      mean[row] = results.reduce((a, b) => a + b, 0) / results.length;
       const line = means[row];
-      line.setAttribute("x1", x(m)); line.setAttribute("x2", x(m));
-      line.setAttribute("y1", ROWS[row] - 20); line.setAttribute("y2", ROWS[row] + 20);
-      line.setAttribute("visibility", "visible");
-      report();
-    }
-    function summary(r) {
-      if (!r.length) return "ще немає прогонів";
-      const m = Math.round(r.reduce((a, b) => a + b, 0) / r.length);
-      return r.length + " " + runs(r.length) + ", у середньому " + m + " з 84 (від " + Math.min(...r) + " до " + Math.max(...r) + ")";
-    }
-    function runs(n) {
-      const t = n % 10, h = n % 100;
-      if (t === 1 && h !== 11) return "прогін";
-      if (t >= 2 && t <= 4 && (h < 12 || h > 14)) return "прогони";
-      return "прогонів";
+      line.setAttribute("x1", x(mean[row])); line.setAttribute("x2", x(mean[row]));
+      line.setAttribute("y1", ROWS[row] - 22); line.setAttribute("y2", ROWS[row] + 22);
     }
     function report() {
-      out.textContent = "Без заходу: " + summary(results.base) + ". Із заходом: " + summary(results.measure) + ".";
+      const stayFrom = Number(daySlider.value), percent = Number(followSlider.value);
+      const base = Math.round(mean.base), measure = Math.round(mean.measure);
+      dayOut.textContent = stayFrom;
+      followOut.textContent = percent + " %";
+      labels.base.textContent = "Без заходу: у середньому " + base + " з 84";
+      labels.measure.textContent = "Із заходом (з " + stayFrom + "-го дня, дотримуються " + percent + " %): у середньому " + measure + " з 84";
+      out.textContent = "Без заходу в середньому перехворіло " + base + " з 84 студентів, із заходом – " + measure +
+        ". Різниця: " + (base - measure) + ". Кожен ряд – " + RUNS + " прогонів.";
     }
-    function add(count) {
-      const { stayFrom, compliance } = settings();
-      for (let k = 0; k < count; k++) {
-        queue.push(["base", run(false, stayFrom, compliance)]);
-        queue.push(["measure", run(true, stayFrom, compliance)]);
-      }
-      drain();
+    function measureRow() {
+      const stayFrom = Number(daySlider.value), compliance = Number(followSlider.value) / 100;
+      drawRow("measure", seeds.map((seed) => run(seed, stayFrom, compliance)));
+      report();
     }
-    function drain() {
-      if (C.reducedMotion) { flush(); return; }
-      if (timer) return;
-      timer = setInterval(() => {
-        const next = queue.shift();
-        if (next) addDot(next[0], next[1]);
-        if (!queue.length) { clearInterval(timer); timer = null; }
-      }, 70);
+    function both() {
+      seeds = Array.from({ length: RUNS }, () => Math.floor(Math.random() * 4294967296));
+      drawRow("base", seeds.map((seed) => run(seed, 0, 0)));
+      measureRow();
     }
-    function flush() {
-      clearInterval(timer); timer = null;
-      while (queue.length) { const [row, n] = queue.shift(); addDot(row, n); }
-    }
-    function clearMeasure() {
-      flush();
-      results.measure = [];
-      layers.measure.replaceChildren();
-      means.measure.setAttribute("visibility", "hidden");
-      label(); report();
-    }
-    oneBtn.addEventListener("click", () => add(1));
-    manyBtn.addEventListener("click", () => add(20));
-    daySlider.addEventListener("input", clearMeasure);
-    followSlider.addEventListener("input", clearMeasure);
-    label(); report();
-    C.onVisible(fig, () => {}, flush);
+    daySlider.addEventListener("input", measureRow);
+    followSlider.addEventListener("input", measureRow);
+    both();
   })();
   // ------------------------------------------------------------------
   // Topic 1. The chain from a complaint to what the model counts,
@@ -343,15 +325,31 @@
     const again = fig.querySelector(".sim-controls button");
     const KINDS = [["topic", "Тематика"], ["problem", "Проблема"], ["goal", "Практична мета"], ["question", "Питання"]];
     const items = Array.from(list.children);
+    const RANK = { topic: 0, problem: 1, goal: 2, question: 3 };
     let done = 0, right = 0;
     function report() {
       out.textContent = done < items.length
         ? `Розібрано ${done} із ${items.length}.`
         : `Готово: з першої спроби правильно ${right} із ${items.length}.`;
     }
-    function reset() {
+    // A shuffle is rejected if three items in a row follow the order of the
+    // buttons (topic, problem, goal, question) or two of one kind stand together:
+    // either would give the reader a pattern to lean on.
+    function patterned(order) {
+      const r = order.map((li) => RANK[li.dataset.a]);
+      for (let i = 0; i + 1 < r.length; i++) {
+        if (r[i] === r[i + 1]) return true;
+        if (i + 2 < r.length && r[i + 1] === r[i] + 1 && r[i + 2] === r[i] + 2) return true;
+      }
+      return false;
+    }
+    function reset(reshuffle) {
       done = 0; right = 0;
-      shuffle(items).forEach((li) => {
+      if (reshuffle) {
+        let tries = 0;
+        do { shuffle(items); } while (patterned(items) && ++tries < 200);
+      }
+      items.forEach((li) => {
         list.appendChild(li);
         li.querySelector(".opts")?.remove();
         li.querySelector(".verdict")?.remove();
@@ -387,36 +385,50 @@
         btn.disabled = true;
       }
     }
-    again.addEventListener("click", reset);
-    reset();
+    again.addEventListener("click", () => reset(true));
+    reset(false);   // the first time, the irregular order written in the page
   })();
 
   // ------------------------------------------------------------------
-  // Topic 8. A theory of change you can break: choose the step that
-  // does not happen, and everything after it fades.
+  // Topic 6. A theory of change you can break: choose the step that
+  // does not happen, and everything after it fades. The second button
+  // shows the side branches, where the chain turns aside without breaking.
+  // The line under the figure tells about the last thing the reader did.
   // ------------------------------------------------------------------
   (function tchain() {
     const fig = document.getElementById("sim-tchain");
     if (!fig) return;
-    const lis = Array.from(fig.querySelectorAll(".tchain li"));
+    const list = fig.querySelector(".tchain");
+    const lis = Array.from(list.children);
     const out = fig.querySelector(".sim-out");
-    const again = fig.querySelector(".sim-controls button");
-    function reset() {
+    const [again, sideBtn] = fig.querySelectorAll(".sim-controls button");
+    const WHOLE = "Поки всі кроки відбуваються, захід дає результат.";
+    const ASIDE = "Ланцюжок не розірвався, а звернув убік: правило діє, а хворих не поменшало.";
+    let breakText = "";
+    function mend() {
       lis.forEach((li) => li.classList.remove("broken", "after", "cut"));
-      out.textContent = "Поки всі кроки відбуваються, захід дає результат.";
+      breakText = "";
     }
+    function showSide(on) {
+      list.classList.toggle("tc-open", on);
+      sideBtn.setAttribute("aria-pressed", String(on));
+      out.textContent = on ? ASIDE : (breakText || WHOLE);
+    }
+    function reset() { mend(); showSide(false); }
     lis.forEach((li, i) => {
-      const btn = li.querySelector("button");
+      const btn = li.querySelector(":scope > button");
       if (!btn) return;
       btn.addEventListener("click", () => {
-        reset();
+        mend();
         lis[i - 1].classList.add("cut");
         li.classList.add("broken");
         lis.slice(i + 1).forEach((x) => x.classList.add("after"));
-        out.textContent = `Розрив перед кроком «${btn.textContent}». ${btn.dataset.fail} Модель покаже цей розрив, лише якщо в ній є цей крок.`;
+        breakText = `Розрив перед кроком «${btn.textContent}». ${btn.dataset.fail} Модель покаже цей розрив, лише якщо в ній є цей крок.`;
+        out.textContent = breakText;
       });
     });
     again.addEventListener("click", reset);
+    sideBtn.addEventListener("click", () => showSide(sideBtn.getAttribute("aria-pressed") !== "true"));
     reset();
   })();
 

@@ -289,6 +289,20 @@ details p { margin-top: 10px; max-width: 50em; }
 .ph { background: rgba(238, 120, 28, .22); padding: 0 4px; }
 
 /* ---------- starter courses (courses.html, course-*.html) ---------- */
+/* course icons and hero drawings, in the line style of the topic icons;
+   small symbols live in the sprite at the top of courses.html,
+   each course page carries its own larger drawing in the hero */
+.ci, .course-art { color: var(--blue); fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.card.cc .cb { display: grid; grid-template-columns: 46px 1fr; gap: 0 22px; align-items: start; margin-top: 8px; }
+.card.cc h3 + .meta { margin: 0; }
+.card.cc .ci { display: block; width: 46px; height: 46px; margin-top: 4px; }
+.hero.small.with-art .wrap { grid-template-columns: 1fr 280px; gap: 56px; }
+.course-art { display: block; width: 100%; height: auto; }
+@media (max-width: 860px) {
+  .hero.small.with-art .wrap { grid-template-columns: 1fr; gap: 28px; }
+  .course-art { max-width: 220px; }
+}
+
 /* one course = one page: one collapsed .lesson per topic */
 .course { max-width: 860px; }
 .toc ol { list-style: none; counter-reset: t; border-top: 2px solid var(--blue); }
@@ -337,6 +351,11 @@ article.lesson .goal { font-size: 17px; color: var(--blue-deep); }
 pre.code { background: var(--pale); border-radius: 3px; padding: 14px 18px; margin: 14px 0; overflow-x: auto; font-family: Consolas, "Courier New", monospace; font-size: 14.5px; line-height: 1.55; }
 .lesson code { font-family: Consolas, "Courier New", monospace; background: var(--pale); padding: 1px 6px; border-radius: 3px; font-size: .94em; }
 pre.code code { background: none; padding: 0; font-size: inherit; }
+/* quiet copy link in the corner of a code block (added by course.js) */
+.code-wrap { position: relative; margin: 14px 0; }
+.code-wrap pre.code { margin: 0; }
+.code-wrap .copy-code { position: absolute; top: 5px; right: 6px; font: inherit; font-size: 12px; line-height: 1.4; color: var(--muted); background: var(--pale); border: 0; border-radius: 3px; padding: 2px 6px; cursor: pointer; opacity: .65; }
+.code-wrap .copy-code:hover, .code-wrap .copy-code:focus-visible { opacity: 1; color: var(--blue); text-decoration: underline; }
 /* the same step done with an AI assistant */
 .ai { border: 1px solid var(--sky); border-radius: 4px; padding: 14px 18px; margin: 16px 0; font-size: 15.5px; }
 .ai > b:first-child { display: block; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }

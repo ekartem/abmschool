@@ -1,0 +1,1291 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://*.googletagmanager.com; connect-src 'self' https://*.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://*.googletagmanager.com https://*.google-analytics.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+<!-- Google Tag Manager -->
+<script src="assets/gtm.js"></script>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NH4GQ4T6"></script>
+<!-- End Google Tag Manager -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Дані для моделі · Зимова школа з агентного моделювання</title>
+<link rel="stylesheet" href="assets/site.css">
+<style>
+  /* course 4 only: drawn pictures in the page, interactive figures in assets/course-data.js */
+  .lesson svg text { font-family: Montserrat, "Segoe UI", sans-serif; }
+  .intro { margin-bottom: 28px; }
+  .intro p { max-width: 46em; }
+  .intro p + p { margin-top: 14px; }
+  .files { list-style: none; margin: 14px 0 0; padding: 0; max-width: 46em; border-top: 1px solid var(--line); }
+  .files li { padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 15.5px; }
+  .files a { font-weight: 700; }
+  .files span { display: block; color: var(--muted); font-size: 14.5px; }
+  .lesson-body > h3 + ol { margin-top: 6px; }
+  .lesson-body > ol > li { padding-left: 4px; }
+  .lesson figure.sketch, .lesson figure.sim { max-width: 680px; }
+  .sim-controls output { font-weight: 700; color: var(--blue); min-width: 2.4em; }
+  .sim-controls button:disabled { opacity: .45; cursor: default; }
+  .sim-controls button:disabled:hover { background: #fff; }
+  .sim:not(.js) .sim-controls { display: none; }
+  .scroll { overflow-x: auto; }
+
+  /* drawn pictures of what the student sees: a sheet, a form, a plan */
+  .sketch { border: 1px solid var(--line); border-radius: 4px; padding: 16px; }
+  .sketch figcaption { margin-top: 12px; }
+  table.sheet { border-collapse: collapse; width: 100%; font-size: 14px; line-height: 1.35; }
+  .sheet th, .sheet td { border: 1px solid var(--line); padding: 5px 8px; text-align: left; vertical-align: top; }
+  .sheet thead th { background: var(--pale); font-size: 12.5px; color: var(--muted); }
+  .sheet thead th.lt { text-align: center; font-weight: 400; color: var(--soft); }
+  .sheet .rn { width: 2em; background: var(--pale); color: var(--soft); text-align: center; font-size: 12.5px; }
+  .sheet td.val { text-align: right; font-variant-numeric: tabular-nums; }
+  .sheet .col-on { background: #E6EDF5; }
+  .sheet tr.row-on td { box-shadow: inset 0 2px 0 var(--accent), inset 0 -2px 0 var(--accent); }
+  .sheet td.cell-on { outline: 2px solid var(--blue); outline-offset: -2px; font-weight: 700; }
+  .sheet td.note { color: var(--accent); font-weight: 700; }
+  /* the raw table of step 6 fits its box on a laptop; on a phone it scrolls */
+  .raw td, .raw th { padding: 5px 6px; }
+  .raw th:nth-child(2), .raw th:nth-child(3) { text-align: right; }
+  .raw td[data-k="min"] { max-width: 104px; white-space: normal; }
+  .raw td[data-k="did"] { width: 96px; white-space: normal; }
+  .raw td:last-child { min-width: 150px; font-size: 13px; }
+  #sim-stop input[type="range"] { min-width: 0; max-width: 100%; }
+  @media (max-width: 480px) { #sim-stop label { flex-wrap: wrap; } #sim-stop input[type="range"] { width: 100%; } }
+  .sheet-tabs { display: flex; flex-wrap: wrap; gap: 4px; margin-top: -1px; font-size: 13px; }
+  .sheet-tabs span { border: 1px solid var(--line); border-top: 0; border-radius: 0 0 4px 4px; padding: 3px 10px; color: var(--muted); }
+  .sheet-tabs span.on { color: var(--ink); font-weight: 700; background: var(--pale); }
+  .marks { list-style: none; margin: 12px 0 0; padding: 0; font-size: 14.5px; line-height: 1.45; }
+  .marks li { display: flex; gap: 10px; align-items: baseline; margin: 4px 0; }
+  .marks i { flex: none; display: inline-block; width: 18px; height: 12px; border-radius: 2px; }
+  .marks .m-row { box-shadow: inset 0 2px 0 var(--accent), inset 0 -2px 0 var(--accent); }
+  .marks .m-col { background: #E6EDF5; border: 1px solid var(--line); }
+  .marks .m-cell { outline: 2px solid var(--blue); outline-offset: -2px; }
+  .marks b { color: var(--blue); }
+  .form-card { border: 1px solid var(--line); border-left: 4px solid var(--blue); border-radius: 4px; padding: 14px 16px; font-size: 15px; }
+  .form-card + .form-card { margin-top: 12px; }
+  .form-card .fq { font-weight: 700; color: var(--ink); }
+  .form-card .type { float: right; margin: 0 0 6px 12px; border: 1px solid var(--line); border-radius: 3px; padding: 2px 8px; font-size: 13px; color: var(--muted); }
+  .form-card .field { margin-top: 10px; border-bottom: 1px dotted var(--soft); color: var(--soft); width: 60%; font-size: 14px; }
+  .form-card .req { clear: both; margin-top: 12px; padding-top: 8px; border-top: 1px solid var(--line); text-align: right; font-size: 13px; color: var(--muted); }
+  .form-card .req b { display: inline-block; width: 28px; height: 14px; margin-left: 6px; vertical-align: middle; border-radius: 7px; background: var(--blue); position: relative; }
+  .form-card .req b::after { content: ""; position: absolute; right: 2px; top: 2px; width: 10px; height: 10px; border-radius: 50%; background: #fff; }
+  .scale { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 10px; font-size: 13px; color: var(--muted); }
+  .scale span.o { display: inline-flex; flex-direction: column; align-items: center; gap: 2px; color: var(--ink); }
+  .scale span.o::after { content: ""; width: 14px; height: 14px; border: 1.5px solid var(--soft); border-radius: 50%; }
+  .plan { list-style: none; margin: 0; padding: 0; counter-reset: p; font-size: 15px; }
+  .plan li { counter-increment: p; display: grid; grid-template-columns: 26px 1fr; gap: 8px; padding: 7px 0; border-top: 1px solid var(--line); }
+  .plan li:first-child { border-top: 0; }
+  .plan li::before { content: counter(p); font-weight: 700; color: var(--blue); }
+  .plan li i { color: var(--muted); }
+  .plan li b { color: var(--ink); }
+
+  /* steps 1 and 4: one item at a time, the reader picks an answer */
+  .pick ol { list-style: none; margin: 0; padding: 0; }
+  .pick li { margin: 0; padding: 14px 0; border-top: 1px solid var(--line); }
+  .pick li + li { margin: 0; }
+  .pick.js li { border-top: 0; padding-top: 0; }
+  .pick .fq { margin: 0; font-weight: 700; color: var(--ink); font-size: 17px; }
+  .pick .fopts { margin: 4px 0 12px; font-size: 15px; color: var(--muted); }
+  .opts { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 12px; }
+  .opts button { font: inherit; font-size: 14px; font-weight: 700; color: var(--blue); background: #fff; border: 1px solid var(--sky); border-radius: 999px; padding: 6px 14px; cursor: pointer; text-align: left; }
+  .opts button:hover:not(:disabled) { border-color: var(--blue); }
+  .opts button.right { background: var(--blue); border-color: var(--blue); color: #fff; }
+  .opts button.wrong { border-color: var(--accent); color: var(--accent); text-decoration: line-through; }
+  .opts button.chosen { border-color: var(--blue); box-shadow: inset 0 0 0 1px var(--blue); }
+  .opts button:disabled { cursor: default; }
+  .fans p { margin: 8px 0 0; font-size: 15.5px; }
+  .fans .fix { padding: 10px 14px; background: var(--pale); border-left: 3px solid var(--blue); }
+  .pick .sim-controls { justify-content: space-between; margin: 14px 0 0; }
+
+  /* step 2: a card of a data set, line by line */
+  .card-data { list-style: none; margin: 0; padding: 0; }
+  .card-data > li { margin: 0; padding: 12px 0; border-top: 1px solid var(--line); }
+  .card-data > li:first-child { border-top: 2px solid var(--blue); }
+  .card-data .k { display: block; font-size: 12.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+  .card-data .v { display: block; font-size: 16px; color: var(--ink); }
+  .card-data .opts { margin: 8px 0 0; }
+
+  /* step 3: counting at the stop */
+  #sim-count svg { max-width: 560px; margin: 0 auto 6px; border-bottom: 1px solid var(--line); }
+  .tally { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; margin-top: 10px; font-size: 14.5px; }
+  .tally button { font: inherit; font-size: 15px; font-weight: 700; color: #fff; background: var(--blue); border: 0; border-radius: 3px; padding: 10px 14px; cursor: pointer; }
+  .tally button:hover { background: var(--blue-deep); }
+  .tally button:disabled { opacity: .45; cursor: default; }
+  .tally output { font-weight: 700; color: var(--blue); }
+
+  /* step 5: the next question of an interview */
+  .talk .said { margin: 0 0 6px; padding: 10px 14px; border-left: 3px solid var(--sky); font-size: 16px; }
+  .talk .said b { display: block; font-size: 12.5px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+  .talk .step { margin: 0; padding: 14px 0; border-top: 1px solid var(--line); }
+  .talk.js .step { border-top: 0; padding-top: 0; }
+  .talk .ask { margin: 10px 0 0; font-weight: 700; color: var(--ink); }
+
+  /* steps 6 and 7: the table of answers */
+  .tbl table { border-collapse: collapse; font-size: 14.5px; line-height: 1.35; margin: 0; }
+  .tbl th { text-align: left; font-size: 12.5px; letter-spacing: .04em; color: var(--muted); padding: 4px 10px 6px 0; border-bottom: 2px solid var(--blue); vertical-align: bottom; }
+  .tbl td { padding: 5px 10px 5px 0; border-bottom: 1px solid var(--line); white-space: nowrap; vertical-align: top; }
+  .tbl td:first-child, .tbl th:first-child { padding-left: 8px; }
+  .tbl td.val { text-align: right; font-variant-numeric: tabular-nums; }
+  .tbl td.ans { letter-spacing: .2em; font-variant-numeric: tabular-nums; }
+  .tbl td.why { white-space: normal; min-width: 12em; max-width: 20em; color: var(--blue-deep); }
+  /* step 6: every cell of minutes and age and every row number is a button that reads as plain text */
+  .raw button.cell { font: inherit; color: inherit; background: none; border: 1px solid transparent; border-radius: 3px; padding: 0 3px; margin: -1px -4px; min-width: 2.2em; min-height: 1.4em; text-align: inherit; white-space: inherit; cursor: pointer; }
+  .raw button.cell:hover { border-color: var(--line); }
+  .raw button.cell:focus-visible { outline: 2px solid var(--blue); outline-offset: 1px; }
+  .raw button.cell.framed { outline: 2px dashed var(--blue); outline-offset: 1px; }
+  .raw button.cell.done { color: var(--blue); font-weight: 700; border-color: var(--sky); }
+  .raw button.cell.miss { color: var(--accent); font-weight: 700; border-color: var(--accent); }
+  .raw tr.gone button.cell:not(.done):not(.miss) { text-decoration: line-through; }
+  .tbl tr.gone td { color: var(--soft); text-decoration: line-through; }
+  .tbl tr.gone td button { text-decoration: none; }
+  .tbl tr.doubt td:first-child { box-shadow: inset 3px 0 0 var(--accent); }
+  .tbl tr.on td { background: var(--pale); }
+  .tbl tr.fixrow > td { padding: 0 0 8px; white-space: normal; border-bottom: 1px solid var(--line); }
+  .fixbox { position: sticky; left: 0; width: min(560px, calc(100vw - 90px)); margin-top: 6px; padding: 10px 12px; border: 1px solid var(--sky); border-radius: 4px; font-size: 15px; background: #fff; }
+  .fixbox[hidden] { display: none; }
+  .fixbox p { margin: 0 0 4px; }
+  /* step 7: the numbers as they are and with the reader's decisions */
+  table.res { border-collapse: collapse; width: 100%; margin-top: 14px; font-size: 13px; line-height: 1.3; color: var(--muted); }
+  .res th, .res td { padding: 6px 8px 6px 0; text-align: left; vertical-align: bottom; font-weight: 400; }
+  .res thead th { border-bottom: 2px solid var(--blue); }
+  .res tbody th { min-width: 6.5em; }
+  .res tbody tr + tr > * { border-top: 1px solid var(--line); }
+  .res td { font-size: 20px; font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .res tr.as-is td { font-size: 17px; color: var(--muted); }
+  .res td.moved { color: var(--accent); }
+  .decide { list-style: none; margin: 0; padding: 0; }
+  .decide > li { margin: 0; padding: 12px 0; border-top: 1px solid var(--line); }
+  .decide .row { font-size: 15px; }
+  .decide .row b { color: var(--ink); }
+
+  /* step 8: the small model of the stop */
+  #sim-stop svg { max-width: 440px; margin: 0 auto; }
+  .sim-controls input[type="range"] { width: 160px; }
+  #sim-stop .runs { margin-top: 12px; }
+  #sim-stop .runs caption { caption-side: top; text-align: left; padding: 0 0 6px; font-size: 14px; font-weight: 700; color: var(--ink); }
+  #sim-stop .runs td { font-variant-numeric: tabular-nums; }
+
+  /* instruction line above an exercise */
+  .sim-task { margin: 0 0 14px; font-size: 15.5px; color: var(--ink); }
+
+  @media (max-width: 600px) {
+    .pick .sim-controls { flex-direction: column; align-items: flex-start; }
+    table.res { font-size: 12px; }
+    .res th, .res td { padding-right: 4px; }
+    .res tbody th { min-width: 0; }
+    .res td { font-size: 16px; }
+    .res tr.as-is td { font-size: 14px; }
+    .sheet th, .sheet td { padding: 4px 5px; font-size: 13px; }
+    .sketch { padding: 12px; }
+    .form-card .field { width: 100%; }
+  }
+</style>
+</head>
+<body>
+
+<header class="top"><div class="wrap">
+  <span class="brand"><span class="logo-links"><img class="logos" src="assets/logos_row_color.png" alt=""><a class="l1" href="https://ztu.edu.ua/department/7.html" target="_blank" rel="noopener" aria-label="Факультет національної безпеки, права та міжнародних відносин"></a><a class="l2" href="https://ztu.edu.ua/department/5.html" target="_blank" rel="noopener" aria-label="Факультет інформаційно-комп'ютерних технологій"></a></span><span class="brand-sep" aria-hidden="true"></span><img class="logo-lab" src="assets/sociolab_color.png" alt="СоціоЛаб"></span>
+  <nav>
+    <a href="index.html">Про школу</a>
+    <a href="program.html">Програма</a>
+    <a href="topics.html">Теми</a>
+    <a href="register.html" class="cta">Реєстрація</a>
+  </nav>
+</div></header>
+
+<section class="hero small with-art"><div class="wrap">
+  <div>
+    <div class="kicker">ПІДГОТОВЧИЙ КУРС 4 З 4</div>
+    <h1>Дані для моделі</h1>
+    <p class="lead">Як скласти перелік чисел для моделі, знайти відкриті дані, порахувати, спитати й поговорити з людьми, почистити таблицю і перенести числа в модель.</p>
+  </div>
+  <svg class="course-art" viewBox="0 0 240 180" aria-hidden="true" focusable="false"><rect x="10" y="26" width="86" height="142" rx="6"/><path d="M20 46h66M20 74h66M20 102h66M20 130h66M20 158h66M44 46v112"/><path d="M26 60h10M26 88h10M26 116h10M26 144h10"/><rect x="50" y="56" width="34" height="8" rx="1" class="f" fill="currentColor"/><rect x="50" y="84" width="14" height="8" rx="1" class="f" fill="currentColor"/><rect x="50" y="112" width="26" height="8" rx="1" class="f" fill="currentColor"/><rect x="50" y="140" width="8" height="8" rx="1" class="f" fill="currentColor"/><path d="M36 32v-12h10a8 8 0 0 1 16 0h10v12z" fill="#fff"/><rect x="134" y="20" width="100" height="148" rx="5"/><path d="M134 36h100"/><circle cx="144" cy="28" r="2" class="f" fill="currentColor"/><circle cx="152" cy="28" r="2"/><circle cx="160" cy="28" r="2"/><path d="M100 60C126 60 140 64 163 64" stroke-dasharray="0.1 6"/><path d="M100 88C130 88 160 94 202 94" stroke-dasharray="0.1 6"/><path d="M100 116C126 116 140 122 161 122" stroke-dasharray="0.1 6"/><path d="M100 144C140 144 170 148 205 148" stroke-dasharray="0.1 6"/><circle cx="176" cy="64" r="11" class="f" fill="currentColor"/><circle cx="210" cy="94" r="6" class="f" fill="currentColor"/><circle cx="172" cy="122" r="9" class="f" fill="currentColor"/><circle cx="212" cy="148" r="5" class="f" fill="currentColor"/></svg>
+</div></section>
+
+<section><div class="wrap course">
+
+  <div class="intro">
+    <p>Курс для тих, хто ніколи не збирав даних і не працював із таблицею. На школі ваша команда будуватиме модель і в усі вільні від занять години чотирьох днів рахуватиме, питатиме й розмовлятиме з людьми, а потім чиститиме таблицю й переноситиме числа в NetLogo. Курс проходить цей шлях за дев'ять кроків. Після кожного у вас лишається щось готове для команди: перелік чисел, аркуш підрахунку, перевірена анкета, план розмови, чиста таблиця з журналом змін і числа для моделі. Тексту приблизно на годину читання, разом із вправами й тестами – близько півтори години.</p>
+    <p>Приклад на весь курс – тролейбусна зупинка в Житомирі. Людина приходить на зупинку й чекає. Якщо тролейбуса довго немає, вона йде пішки. Модель показує, скільки людей стоїть на зупинці і що зміниться, якщо тролейбуси ходитимуть частіше. Те, що може змінити місто, тут хвилини між тролейбусами: це <b>важіль</b>. Число, за яким видно, краще стало чи гірше, – кількість людей на зупинці: це <b>показник результату</b>. Так ці два поняття називає протокол, за яким команди будуватимуть моделі на школі. Як від проблеми дійти до питання, на яке відповідає модель, розповідає <a href="course-social.html#t2">тема 2 курсу 3</a>.</p>
+    <p>Анкета, відповіді й підрахунки в курсі вигадані, числа умовні. Вони потрібні, щоб навчитися, а не щоб робити висновки про житомирян. Ті самі 20 відповідей є в таблиці на сторінці, у вправах і у файлах:</p>
+    <ul class="files">
+      <li><a href="assets/data/zupynka_syri_vidpovidi.xlsx" download>zupynka_syri_vidpovidi.xlsx</a><span>Сирі відповіді, як їх кладуть у таблицю Google Форми. Для кроків 6 і 7.</span></li>
+      <li><a href="assets/data/zupynka_ochyshcheni_vidpovidi.xlsx" download>zupynka_ochyshcheni_vidpovidi.xlsx</a><span>Те саме після чистки: чиста копія, журнал змін, результати з формулами, опис стовпців. Звірте з ним свою роботу.</span></li>
+      <li><a href="assets/data/shablon_dani_komandy.xlsx" download>shablon_dani_komandy.xlsx</a><span>Порожні аркуші для команди: перелік чисел, аркуш підрахунку, журнал змін, у кожному один заповнений рядок для прикладу.</span></li>
+    </ul>
+    <p>Файли відкриваються в Google Таблицях, Excel і LibreOffice. Що робити з даними далі, розповість заняття «Робота з емпіричними даними» першого дня школи о 15:30; курс готує до нього.</p>
+  </div>
+
+  <p class="lesson-tools"><button type="button" class="toggle-all" data-open="Розгорнути всі кроки" data-close="Згорнути всі кроки"></button></p>
+
+  <!-- ===================== 1 ===================== -->
+  <details class="lesson" id="t1"><summary><span class="num">Крок 1 · 10 хвилин</span><h2>Що таке дані і які числа потрібні моделі</h2><p class="goal">Наприкінці у вас буде перелік чисел моделі, і біля кожного – звідки ви його візьмете.</p></summary>
+    <div class="lesson-body">
+
+    <p>Дані – це те, що записано: що люди сказали, що ви побачили, що хтось порахував до вас. Людей можна питати, а можна за ними спостерігати: обидва шляхи простою мовою описує <a href="https://ekmair.ukma.edu.ua/handle/123456789/7700" target="_blank" rel="noopener">посібник Олени Богдан</a>, написаний для громадських активістів. Найчастіше дані тримають у таблиці. Таблиця складається з рядків і стовпців. Рядок – один випадок: одна людина, яка заповнила анкету, або десять хвилин, коли ви рахували людей на зупинці. Стовпець – одне запитання, однакове для всіх рядків: вік, хвилини чекання, відповідь від 1 до 5. Те, що записано в стовпці, називають змінною, бо від рядка до рядка воно змінюється. На перетині рядка й стовпця стоїть клітинка: відповідь однієї людини на одне запитання.</p>
+    <p>Навіщо це моделі? Модель зупинки – програма, у якій агенти, тобто комп'ютерні «люди», приходять на зупинку, чекають і вирішують, чи йти пішки. Щоб агенти поводилися як житомиряни, а не як вигадані люди, програмі потрібні числа. Скільки людей приходить на зупинку за десять хвилин? Скільки хвилин минає між тролейбусами? Після скількох хвилин люди здаються і йдуть? Яка частка не йде ніколи? Потрібні й правила: що саме змушує людину піти.</p>
+    <p>Для кожного числа є своє джерело. <a href="https://doi.org/10.1080/17474230701201349" target="_blank" rel="noopener">Деніел Робінсон з колегами</a> порівняли п'ять способів наповнити агентну модель даними, серед них опитування і спостереження, і показали, що дає кожен. У курсі джерел чотири. Відкриті дані хтось уже зібрав і виклав для всіх: які маршрути є і скільки ними їздили (крок 2). Те, що видно на зупинці, рахують на місці (крок 3). Те, чого не видно, як-от скільки людина чекала минулого разу і чи любить вона ходити пішки, питають в анкеті (крок 4). Чому людина пішла і на що дивилася перед тим, розкаже розмова з нею, тобто інтерв'ю (крок 5). А одного числа не знає ніхто: наскільки на людину діє те, що інші вже пішли. Його підбирають так, щоб модель повторила те, що команда побачила на зупинці. Це називають калібруванням (крок 9).</p>
+    <p>Перелік, який ви складете, – початок таблиці чисел із джерелами, яку протокол побудови моделі вимагає на кроці «Дані». Якщо джерела не знаєте, так і напишіть: «не знаємо». Чесна позначка краща за число, взяте з голови.</p>
+    <p class="rule">Кожне число моделі має джерело, і команда записує його до того, як іти до людей.</p>
+
+    <h3>Як це зробити</h3>
+    <ol>
+      <li>Відкрийте файл <a href="assets/data/shablon_dani_komandy.xlsx" download>shablon_dani_komandy.xlsx</a> у Google Таблицях або Excel і перейдіть на аркуш «Перелік чисел». Аркуші – це вкладки внизу вікна. Щоб відкрити файл у Google Таблицях, спершу додайте його на свій Google Диск і відкрийте звідти.</li>
+      <li>У першому стовпці запишіть усе, що модель має знати: скільки агентів і як часто вони з'являються, чим вони різняться, що вони роблять, і окремим рядком важіль.</li>
+      <li>У другому стовпці запишіть, де це число в моделі: повзунок, правило, кількість агентів на початку.</li>
+      <li>У третьому – джерело: відкриті дані, підрахунок, анкета, інтерв'ю або «не знаємо, підбиратимемо».</li>
+      <li>Покажіть перелік тому, хто писатиме код. Якщо він питає «а звідки це візьметься?», рядок ще не готовий.</li>
+    </ol>
+
+    <figure class="sketch" aria-label="Малюнок: таблиця з відповідями трьох людей. Позначено один рядок, один стовпець і одну клітинку.">
+      <div class="scroll">
+      <table class="sheet">
+        <thead><tr><th class="rn"></th><th class="lt">A</th><th class="lt">B</th><th class="lt col-on">C</th><th class="lt">D</th></tr></thead>
+        <tbody>
+          <tr><td class="rn">1</td><td><b>Вік</b></td><td><b>Чим займаєтеся</b></td><td class="col-on"><b>Хвилини</b></td><td><b>Що зробили</b></td></tr>
+          <tr><td class="rn">2</td><td class="val">19</td><td>Навчаюся</td><td class="col-on val">10</td><td>пішов пішки</td></tr>
+          <tr class="row-on"><td class="rn">3</td><td class="val">34</td><td>Працюю</td><td class="col-on cell-on">такого не було</td><td>такого не було</td></tr>
+          <tr><td class="rn">4</td><td class="val">22</td><td>Навчаюся і працюю</td><td class="col-on val">5</td><td>пішов пішки</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <ul class="marks">
+        <li><i class="m-row"></i><span><b>Рядок</b> – одна людина, усі її відповіді.</span></li>
+        <li><i class="m-col"></i><span><b>Стовпець, або змінна</b> – одне запитання, відповіді всіх людей.</span></li>
+        <li><i class="m-cell"></i><span><b>Клітинка</b> – одна відповідь однієї людини.</span></li>
+      </ul>
+      <figcaption>Так виглядає таблиця відповідей. Літери вгорі – назви стовпців, числа ліворуч – номери рядків; у першому рядку стоять заголовки.</figcaption>
+    </figure>
+
+    <p>Перелік легко зробити надто довгим. Модель на школі будують із кількох правил, а кожне число в переліку хтось має зібрати, почистити й пояснити. Тому лишайте тільки те, без чого модель не запрацює або не відповість на ваше питання. Решту запишіть у список «на потім».</p>
+
+    <figure class="sim pick" id="sim-sources">
+      <p class="sim-task"><b>Вправа.</b> Перед вами вісім чисел, потрібних моделі зупинки, по одному. Про кожне вирішіть, звідки команда його візьме: з відкритих даних, з підрахунку на зупинці, з анкети, з інтерв'ю чи доведеться підбирати.</p>
+      <ol>
+        <li data-a="count"><p class="fq">Скільки людей приходить на зупинку за десять хвилин</p>
+          <div class="fans"><p><b>Підрахунок на зупинці.</b> Це видно на місці, і для вашої зупинки й години цього ніхто не рахував. Люди в анкеті назвуть це число хіба навмання.</p></div></li>
+        <li data-a="open"><p class="fq">Скільки людей живе в мікрорайоні навколо зупинки</p>
+          <div class="fans"><p><b>Відкриті дані.</b> Мешканців рахує місто, а не команда, і такі числа викладають для всіх. Рахувати чи питати тут нікого не треба: перевірте лише, за який рік це число і чи збігаються межі мікрорайону з тими, що потрібні вам (крок 2).</p></div></li>
+        <li data-a="survey"><p class="fq">Після скількох хвилин чекання люди здаються і йдуть пішки: таке число потрібне від кожного з кількох десятків людей</p>
+          <div class="fans"><p><b>Анкета.</b> На зупинці ви бачите, як людина йде, але не знаєте, скільки вона чекала до вашого приходу. Тому багатьох людей питають про останній раз, коли вони пішли (крок 4). Інтерв'ю тут не годиться: однакове запитання багатьом людям дає число від кожного, а розмова з кількома людьми дає причини, а не число.</p></div></li>
+        <li data-a="calib"><p class="fq">Наскільки на людину діє те, що інші вже пішли із зупинки</p>
+          <div class="fans"><p><b>Підбір, тобто калібрування.</b> Людина сама не скаже, наскільки на неї вплинули інші, а на зупинці цього не відділиш від нетерплячості. Число підбирають так, щоб модель повторила підрахунок (крок 9).</p></div></li>
+        <li data-a="interview"><p class="fq">Чому людина вирішує піти і на що вона дивиться перед тим</p>
+          <div class="fans"><p><b>Інтерв'ю.</b> Це правило «якщо…, то…», і умови, за яких людина йде, найкраще розповість вона сама (крок 5). В анкеті людина обирає з готових варіантів, а свої умови назве лише в розмові.</p></div></li>
+        <li data-a="count"><p class="fq">Скільки хвилин минає між тролейбусами</p>
+          <div class="fans"><p><b>Підрахунок на зупинці.</b> Записують час кожного тролейбуса, і видно, як тролейбуси справді ходили того ранку (крок 3). Розклад перевізника каже лише, як вони мали б ходити, а люди в анкеті назвуть свої враження.</p></div></li>
+        <li data-a="survey"><p class="fq">Наскільки людина звикла ходити пішки</p>
+          <div class="fans"><p><b>Анкета.</b> Звичку на зупинці не видно, але про неї можна спитати кількома твердженнями від 1 до 5 (крок 4).</p></div></li>
+        <li data-a="open"><p class="fq">Скільки поїздок за місяць було на кожному тролейбусному маршруті</p>
+          <div class="fans"><p><b>Відкриті дані.</b> Це рахує перевізник за даними е-квитка, і такі числа бувають викладені для всіх. Команда за кілька днів не побачить усіх маршрутів за місяць; перевірити треба лише, коли і що саме порахували (крок 2).</p></div></li>
+      </ol>
+      <div class="sim-controls"><output aria-live="polite"></output><button type="button">Наступне число</button></div>
+      <p class="sim-out" aria-live="polite"></p>
+      <figcaption>Вісім чисел моделі зупинки. Після вибору з'явиться пояснення. Відповіді нікуди не надсилаються.</figcaption>
+    </figure>
+
+    <div class="practice">
+    <section data-tab="Пройдіть тест"><div class="quiz">
+      <fieldset class="q"><legend>Подивіться на таблицю з рисунка вище. У стовпці «Хвилини» люди писали, скільки хвилин чекали, перш ніж піти із зупинки без тролейбуса. У рядку 3 там записано «такого не було». Що це означає?</legend>
+        <label><input type="radio" name="t1q1"> Людина 34 років не відповіла, скільки хвилин чекала</label>
+        <label><input type="radio" name="t1q1" data-ok> Людина 34 років ніколи не йшла із зупинки, не дочекавшись тролейбуса</label>
+        <label><input type="radio" name="t1q1"> На третє запитання анкети ніхто не відповів</label>
+        <label><input type="radio" name="t1q1"> Троє людей ніколи не йшли із зупинки, не дочекавшись тролейбуса</label>
+        <p class="why" hidden>Клітинка – відповідь однієї людини на одне запитання. Рядок 3 – людина 34 років, стовпець «Хвилини» – запитання про те, скільки вона чекала, перш ніж піти. «Такого не було» – це відповідь, а не пропуск: ця людина завжди дочікується. Число 3 – лише номер рядка: воно не каже ні про трьох людей, ні про третє запитання.</p></fieldset>
+      <fieldset class="q"><legend>Команда годину рахувала людей на зупинці відрізками по десять хвилин: за годину прийшло 72 людини. Потім 30 людей заповнили анкету. Скільки рядків із даними буде в таблиці підрахунку і скільки в таблиці анкети?</legend>
+        <label><input type="radio" name="t1q4"> 72 і 30</label>
+        <label><input type="radio" name="t1q4" data-ok> 6 і 30</label>
+        <label><input type="radio" name="t1q4"> 60 і 30</label>
+        <label><input type="radio" name="t1q4"> 1 і 30</label>
+        <p class="why" hidden>Рядок – один випадок. У таблиці підрахунку випадок – десять хвилин, а в годині їх шість; 72 людини розійдуться по клітинках цих шести рядків. В анкеті випадок – одна людина, тож рядків 30. 60 рядків було б, якби записували кожну хвилину, а один – якби всю годину записали одним числом. Ще один рядок у кожній таблиці займають заголовки.</p></fieldset>
+      <fieldset class="q"><legend>У моделі зупинки люди приходять, чекають і, якщо тролейбуса довго немає, ідуть пішки. Важіль – хвилини між тролейбусами, показник результату – скільки людей стоїть на зупинці. Чого з переліченого цій моделі знати не треба?</legend>
+        <label><input type="radio" name="t1q2"> Скільки людей приходить на зупинку за десять хвилин</label>
+        <label><input type="radio" name="t1q2"> Скільки хвилин минає між тролейбусами</label>
+        <label><input type="radio" name="t1q2" data-ok> На якій зупинці люди виходять із тролейбуса</label>
+        <label><input type="radio" name="t1q2"> Яка частка людей не йде пішки ніколи</label>
+        <p class="why" hidden>Для моделі людина зникає, щойно сіла в тролейбус або пішла пішки: куди вона їде далі, на кількість людей на зупинці не впливає. Таке число цікаво зібрати, але його місце в списку «на потім». Решта три потрібні: без потоку людей немає агентів, без хвилин між тролейбусами немає важеля, а без частки тих, хто завжди дочікується, усі агенти рано чи пізно йтимуть пішки.</p></fieldset>
+    </div></section>
+    <section data-tab="Перевірте себе">
+    <details class="check"><summary>Чому перелік чисел складають до того, як іти до людей?</summary>
+      <p>Бо інакше команда збере те, що легко спитати, а того, без чого модель не запрацює, не матиме. Коли біля кожного числа стоїть джерело, видно, що взяти готовим, що порахувати, що спитати і що доведеться підбирати.</p>
+    </details>
+    <details class="check"><summary>Чим рядок у таблиці анкети відрізняється від рядка в таблиці підрахунку?</summary>
+      <p>В анкеті рядок – одна людина, у підрахунку – десять хвилин на зупинці. Тому це дві різні таблиці, і їх не змішують на одному аркуші.</p>
+    </details>
+    <details class="check"><summary>У моделі зупинки з'явилося нове правило: у дощ люди чекають довше. Допишіть рядок до переліку чисел.</summary>
+      <p>Що модель має знати: на скільки хвилин довше людина чекає в дощ. Де це в моделі: правило агента і перемикач «дощ / без дощу». Джерело: анкета – до запитання про останній раз, коли людина пішла, додати «Чи йшов тоді дощ?» і порівняти хвилини. Якщо таких відповідей набереться мало, чесно напишіть «не знаємо, підбиратимемо».</p>
+    </details>
+    </section>
+    <section data-tab="Обговоріть із ШІ">
+    <ul class="discuss"><li>Згадайте чергу, у якій ви стояли цього тижня: у магазині, на пошті, на зупинці. Які три числа знадобилися б, щоб змоделювати її, і звідки ви їх узяли б?</li><li>Одне число іноді можна взяти з двох джерел, наприклад із підрахунку й з анкети. Котрому повірити, якщо вони різняться?</li></ul>
+    <div class="prompt"><p>Я готуюся до школи з агентного моделювання і вчуся складати перелік чисел для моделі. Цього тижня я стояв (стояла) в черзі: [де і що там відбувалося]. Не складай перелік за мене. Спитай мене, хто тут агенти, що вони вирішують і від чого залежить їхнє рішення. Потім про кожне число чи правило, яке я назву, спитай, звідки я його візьму: з відкритих даних, з підрахунку, з анкети, з інтерв'ю чи доведеться підбирати. Якщо я не знаю, попроси мене написати «не знаємо» і не підказуй числа.</p><button type="button" class="copy">Скопіювати запит</button></div>
+    <p class="note">Асистент теж помиляється і може вигадати джерело. Звіряйте те, що він каже, з текстом кроку і з джерелами під ним.</p>
+    </section>
+    </div>
+
+    <p class="src">Богдан, О. (2015). <i>Що варто знати про соціологію та соціальні дослідження? Посібник-довідник для громадських активістів та всіх зацікавлених</i>. Дух і Літера. <a href="https://ekmair.ukma.edu.ua/handle/123456789/7700" target="_blank" rel="noopener">https://ekmair.ukma.edu.ua/handle/123456789/7700</a> (розділ 3, «Які є джерела й методи дослідження?», с. 75–83: людей можна питати і можна спостерігати)</p>
+    <p class="src">Robinson, D. T., Brown, D. G., Parker, D. C., Schreinemachers, P., Janssen, M. A., Huigen, M., Wittmer, H., Gotts, N., Promburom, P., Irwin, E., Berger, T., Gatzweiler, F., &amp; Barnaud, C. (2007). Comparison of empirical methods for building agent-based models in land use science. <i>Journal of Land Use Science, 2</i>(1), 31–55. <a href="https://doi.org/10.1080/17474230701201349" target="_blank" rel="noopener">https://doi.org/10.1080/17474230701201349</a> (п'ять способів наповнити агентну модель даними, серед них опитування і спостереження, і що кожен може дати)</p>
+    </div>
+  </details>
+
+  <!-- ===================== 2 ===================== -->
+  <details class="lesson" id="t2"><summary><span class="num">Крок 2 · 10 хвилин</span><h2>Знайти відкриті дані</h2><p class="goal">Наприкінці у вас буде один відкритий файл, який ви завантажили, відкрили й перевірили.</p></summary>
+    <div class="lesson-body">
+
+    <p>Відкриті дані – це таблиці, які державні органи, міські підприємства чи журналісти виклали для всіх. Державну статистику й дані органів влади як готове джерело описує <a href="https://ekmair.ukma.edu.ua/handle/123456789/7700" target="_blank" rel="noopener">посібник Олени Богдан</a>. Моделі зупинки відкриті дані дають рамку: які маршрути є, де зупинки, скільки людей ними їздить. З цього видно, яку зупинку варто моделювати і скільки агентів запускати. Поведінки людей на вашій зупинці у відкритих даних немає.</p>
+    <p>Ось що знайшлося для Житомира 19 грудня 2026 року. На державному порталі <a href="https://data.gov.ua" target="_blank" rel="noopener">data.gov.ua</a> КП «Житомиртранс» виклало набір «<a href="https://data.gov.ua/dataset/18a" target="_blank" rel="noopener">Перелік перевізників, що надають послуги пасажирського автомобільного транспорту, та маршрутів перевезення</a>». Найновіший файл у ньому, у форматі XLS, – від лютого 2024 року. У файлі перевізники й номери автобусних маршрутів; тролейбусів і пасажирів там немає. Журналісти «Текстів» зробили сторінку «<a href="https://texty.org.ua/d/2019/zhytomyr/" target="_blank" rel="noopener">Відкритий е-квиток Житомира</a>». За її словами, це понад 5 мільйонів транзакцій е-квитка з листопада 2018 до січня 2019 року на 18 тролейбусних, 2 автобусних і 1 трамвайному маршруті, понад 400 зупинок. Джерелом сторінка називає відкриті дані перевізника на data.gov.ua, але серед шести наборів, які перевізник там тримає, транзакцій зараз немає. Лишаються графіки сторінки й таблиці, з яких вона їх малює. З однієї такої таблиці перемальовано рисунок нижче. Державна служба статистики (<a href="https://stat.gov.ua" target="_blank" rel="noopener">stat.gov.ua</a>) дає числа здебільшого за країною й областями, а не за зупинками.</p>
+    <p>Старі чи неповні дані – звичайна річ, а не провал. Зима 2018–2019 років була до 2022-го, і відтоді змінилися і місто, і розклад. Транзакція – це оплата, а не людина: одна людина може заплатити кілька разів за день, а того, хто платить інакше, у цих даних немає. Тому з відкритих даних беруть те, що вони справді кажуть, наприклад, на яких маршрутах тоді було найбільше оплат, і чесно пишуть, чого вони не кажуть.</p>
+
+    <figure class="sketch" aria-label="Малюнок: стовпчики з кількістю оплат е-квитка на вісьмох маршрутах Житомира, де їх було найбільше, з листопада 2018 до січня 2019 року. Найбільше на трамваї, 710 тисяч; на тролейбусі 4 – 296 тисяч.">
+    <svg viewBox="0 0 480 296" role="img" aria-hidden="true" width="100%" font-family="Montserrat, Arial, sans-serif">
+    <line x1="136" y1="4" x2="136" y2="288" stroke="#D3DBE6" stroke-width="2"/>
+    <text x="128" y="27" text-anchor="end" font-size="16" fill="#0E1F34">Трамвай</text>
+    <rect x="136" y="8" width="235" height="26" fill="#224D83"/>
+    <text x="379" y="27" font-size="16" font-weight="700" fill="#0E1F34">710 тис.</text>
+    <text x="128" y="62" text-anchor="end" font-size="16" fill="#0E1F34">Тролейбус 1</text>
+    <rect x="136" y="43" width="207" height="26" fill="#224D83"/>
+    <text x="351" y="62" font-size="16" font-weight="700" fill="#0E1F34">626 тис.</text>
+    <text x="128" y="97" text-anchor="end" font-size="16" fill="#0E1F34">Тролейбус 3</text>
+    <rect x="136" y="78" width="202" height="26" fill="#224D83"/>
+    <text x="346" y="97" font-size="16" font-weight="700" fill="#0E1F34">609 тис.</text>
+    <text x="128" y="132" text-anchor="end" font-size="16" fill="#0E1F34">Тролейбус 2</text>
+    <rect x="136" y="113" width="200" height="26" fill="#224D83"/>
+    <text x="344" y="132" font-size="16" font-weight="700" fill="#0E1F34">604 тис.</text>
+    <text x="128" y="167" text-anchor="end" font-size="16" fill="#0E1F34">Автобус 53А</text>
+    <rect x="136" y="148" width="184" height="26" fill="#224D83"/>
+    <text x="328" y="167" font-size="16" font-weight="700" fill="#0E1F34">556 тис.</text>
+    <text x="128" y="202" text-anchor="end" font-size="16" fill="#0E1F34">Автобус 53</text>
+    <rect x="136" y="183" width="177" height="26" fill="#224D83"/>
+    <text x="321" y="202" font-size="16" font-weight="700" fill="#0E1F34">533 тис.</text>
+    <text x="128" y="237" text-anchor="end" font-size="16" fill="#0E1F34">Тролейбус 15А</text>
+    <rect x="136" y="218" width="148" height="26" fill="#224D83"/>
+    <text x="292" y="237" font-size="16" font-weight="700" fill="#0E1F34">447 тис.</text>
+    <text x="128" y="272" text-anchor="end" font-size="16" fill="#0E1F34">Тролейбус 4</text>
+    <rect x="136" y="253" width="98" height="26" fill="#224D83"/>
+    <text x="242" y="272" font-size="16" font-weight="700" fill="#0E1F34">296 тис.</text>
+    </svg>
+    <figcaption>Вісім маршрутів Житомира, на яких з 1 листопада 2018 до 31 січня 2019 року було найбільше оплат е-квитка; усього за ці три місяці – понад 5,5 мільйона оплат. Це оплати, а не люди: одна людина платить багато разів. Перемальовано за таблицею, з якої малює графіки сторінка «Текстів» «Відкритий е-квиток Житомира» (перевірено 19 грудня 2026 року).</figcaption>
+    </figure>
+    <p>Не всі готові дані викладено на сайтах. Відвідувачів бібліотеки рахує сама бібліотека, продані квитки – перевізник, а звернення мешканців – міська служба. Попросіть у них підсумки без імен, наприклад скільки людей приходило щодня, і спитайте, хто й як це записував. Число, якого команда сама не виміряє, скажімо скільки днів триває хвороба, беруть з опублікованого дослідження, а в переліку чисел записують, з якого саме.</p>
+    <p class="rule">Перш ніж брати число з відкритих даних, з'ясуйте, хто його порахував, коли, про яке місце і в чому.</p>
+
+    <h3>Як це зробити</h3>
+    <ol>
+      <li>На порталі <a href="https://data.gov.ua" target="_blank" rel="noopener">data.gov.ua</a> напишіть у пошуку назву міста й тему, наприклад «Житомир транспорт». Відкрийте набір і подивіться, хто його виклав і коли востаннє оновив.</li>
+      <li>Завантажте файл і збережіть його в спільну папку команди. Цей файл ніхто не змінює: працюють на копії.</li>
+      <li>Відкрийте файл у Google Таблицях або Excel. Файл CSV – це таблиця у звичайному тексті, де клітинки розділено комами чи крапками з комою; його відкриває будь-яка програма для таблиць.</li>
+      <li>Знайдіть у файлі відповіді на чотири запитання: хто зібрав дані, за який час, про яке місце (місто, маршрут, зупинка) і в чому рахували (люди, оплати, рейси; за день чи за місяць).</li>
+      <li>Перепишіть у перелік чисел лише те, що потрібне моделі, з посиланням на набір і датою, коли ви його завантажили.</li>
+    </ol>
+
+    <figure class="sketch" aria-label="Малюнок: перші рядки файлу з маршрутами і чотири запитання до нього.">
+      <div class="scroll">
+      <table class="sheet">
+        <thead><tr><th class="rn"></th><th class="lt">A</th><th class="lt">B</th><th class="lt">C</th></tr></thead>
+        <tbody>
+          <tr><td class="rn">1</td><td><b>Перевізник</b></td><td><b>Номер маршруту</b></td><td><b>Назва маршруту</b></td></tr>
+          <tr><td class="rn">2</td><td>КП «Житомирське трамвайно-тролейбусне управління»</td><td class="val">23</td><td>Богунія – Слобода-Селець</td></tr>
+          <tr><td class="rn">3</td><td></td><td class="val">33</td><td>Корабельна – Селецька</td></tr>
+          <tr><td class="rn">4</td><td></td><td class="val">44</td><td>Малинська – Гідропарк</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <ul class="marks">
+        <li><span><b>Хто?</b> КП «Житомиртранс», за сторінкою набору на data.gov.ua.</span></li>
+        <li><span><b>Коли?</b> Файл завантажено в лютому 2024 року.</span></li>
+        <li><span><b>Де?</b> Житомир, автобусні маршрути; тролейбусів і зупинок немає.</span></li>
+        <li><span><b>У чому?</b> Перелік маршрутів, а не люди: пасажирів тут не рахували.</span></li>
+      </ul>
+      <figcaption>Перші рядки файлу з набору «Перелік перевізників…» (data.gov.ua, файл від лютого 2024 року; назви маршрутів скорочено, стовпці з контактами пропущено) і чотири запитання до нього.</figcaption>
+    </figure>
+
+    <h3>Якщо файл не відкривається</h3>
+    <p>Буває, що замість українських літер видно знаки на зразок «Ð¡Ñ‚». Це означає, що програма не вгадала кодування, тобто спосіб, яким літери записано у файлі. Спробуйте відкрити файл у Google Таблицях: вони здебільшого вгадують правильно. В Excel не відкривайте CSV подвійним клацанням, а імпортуйте: «Дані» > «З тексту або CSV», а потім у вікні попереднього перегляду оберіть кодування UTF-8 або, для давніх файлів, 1251 (кирилиця Windows). Якщо всі дані стоять в одному стовпці, програма не вгадала роздільник: там же оберіть кому або крапку з комою. Старий файл XLS, який не відкривається в одній програмі, відкрийте в іншій і збережіть як XLSX. Якщо набір зник з порталу, запишіть, де і коли ви його бачили, і шукайте, хто зібрав ці дані: першоджерело часто ще є.</p>
+
+    <figure class="sim" id="sim-card">
+      <p class="sim-task"><b>Вправа.</b> Прочитайте картку сторінки «Відкритий е-квиток Житомира». Під нею шість речень, які команда хоче написати в переліку чисел чи у звіті. Про кожне речення вирішіть, чи картка дозволяє його написати.</p>
+      <ul class="card-data">
+        <li><span class="k">Хто зробив</span><span class="v">«Тексти» на даних КП «Житомирське трамвайно-тролейбусне управління»</span></li>
+        <li><span class="k">Коли</span><span class="v">Листопад 2018 – січень 2019 року</span></li>
+        <li><span class="k">Що порахували</span><span class="v">Понад 5 мільйонів транзакцій е-квитка</span></li>
+        <li><span class="k">Де</span><span class="v">18 тролейбусних, 2 автобусні й 1 трамвайний маршрут; понад 400 зупинок</span></li>
+        <li><span class="k">Що видно на сторінці</span><span class="v">Графік руху маршруту за день: кружечок на зупинці тим більший, що більше квитків там продали</span></li>
+        <li><span class="k">Файл</span><span class="v">Посилання на сторінку перевізника на data.gov.ua; серед його наборів файлу з транзакціями зараз немає</span></li>
+      </ul>
+      <p>Що команда хоче написати:</p>
+      <ol class="card-data claims">
+        <li data-a="yes"><span class="v">Узимку 2018–2019 років на нашій зупинці купували більше квитків, ніж на сусідніх.</span>
+          <div class="fans"><p><b>Картка це дозволяє.</b> Саме це показують кружечки на графіку руху: скільки квитків продали на кожній зупинці. Те, що дані старі, тут не заважає: речення прямо каже, за яку зиму, і говорить про квитки, а не про людей.</p></div></li>
+        <li data-a="no"><span class="v">Щодня нашою зупинкою користується близько 900 людей.</span>
+          <div class="fans"><p><b>Картка цього не дозволяє.</b> Сторінка рахує квитки, тобто оплати, а не людей. Одна людина платить кілька разів за день, а хто платить інакше, на карту не потрапив. До того ж «щодня» звучить як сьогодні, а дані за зиму 2018–2019 років.</p></div></li>
+        <li data-a="yes"><span class="v">Дані зібрав перевізник, а графіки й карту зробили журналісти.</span>
+          <div class="fans"><p><b>Картка це дозволяє.</b> Так написано в рядку «Хто зробив»: числа – перевізника, графіки – «Текстів». Тож за самі числа відповідає перевізник.</p></div></li>
+        <li data-a="no"><span class="v">Сьогодні наша зупинка – найлюдніша в місті.</span>
+          <div class="fans"><p><b>Картка цього не дозволяє.</b> Дані за листопад 2018 – січень 2019 року, а відтоді змінилися і місто, і розклад. Про ту зиму можна написати, що квитків там купували найбільше; про сьогодні – ні.</p></div></li>
+        <li data-a="no"><span class="v">Ми перерахували числа з файлу перевізника, і вони збіглися з графіками.</span>
+          <div class="fans"><p><b>Картка цього не дозволяє.</b> Файлу з транзакціями на data.gov.ua зараз немає, тож перерахувати нічого не можна. Чесно написати можна лише, що числа взято зі сторінки «Текстів».</p></div></li>
+        <li data-a="yes"><span class="v">Тоді е-квиток працював на 18 тролейбусних маршрутах.</span>
+          <div class="fans"><p><b>Картка це дозволяє.</b> Це рядок «Де». Слово «тоді» прив'язує речення до зими 2018–2019 років, тож вік даних названо.</p></div></li>
+      </ol>
+      <p class="sim-out" aria-live="polite"></p>
+      <figcaption>Картка сторінки «Відкритий е-квиток Житомира», як її перевірено 19 грудня 2026 року, і шість речень, вигаданих для курсу. Після вибору з'явиться пояснення.</figcaption>
+    </figure>
+
+    <div class="practice">
+    <section data-tab="Пройдіть тест"><div class="quiz">
+      <fieldset class="q"><legend>У таблиці перевізника стовпець називається «Перевезено пасажирів, тис.», а в клітинці стоїть 38,4. Скільки пасажирів записано в цій клітинці?</legend>
+        <label><input type="radio" name="t2q1"> 38</label>
+        <label><input type="radio" name="t2q1"> 384</label>
+        <label><input type="radio" name="t2q1" data-ok> 38&nbsp;400</label>
+        <label><input type="radio" name="t2q1"> 3&nbsp;840</label>
+        <p class="why" hidden>«Тис.» у заголовку означає, що кожне число стовпця – у тисячах: 38,4 тисячі – це 38&nbsp;400. Кома відділяє дробову частину, тож це не 384 і не 3&nbsp;840. А хто читає просто 38, губить слово «тис.» із заголовка. У чому рахували, читають у заголовку стовпця.</p></fieldset>
+      <fieldset class="q"><legend>Ви відкрили CSV. Стовпці стоять на своїх місцях, числа в них правильні, а замість назв зупинок видно «Ð–Ð¸Ñ‚Ð¾Ð¼Ð¸Ñ€». Що зробити?</legend>
+        <label><input type="radio" name="t2q2" data-ok> Імпортувати файл і обрати інше кодування</label>
+        <label><input type="radio" name="t2q2"> Імпортувати файл і обрати інший роздільник</label>
+        <label><input type="radio" name="t2q2"> Задати стовпцю з назвами формат «Текстовий»</label>
+        <label><input type="radio" name="t2q2"> Зберегти файл як XLSX і відкрити його знову</label>
+        <p class="why" hidden>Криві літери при цілих стовпцях – ознака кодування: програма не вгадала, як записано літери. Роздільник винен, коли всі дані стоять в одному стовпці, а тут стовпці на місці. Формат клітинки змінює вигляд чисел і дат, а не літер. Збереження як XLSX збереже й криві літери.</p></fieldset>
+    </div></section>
+    <section data-tab="Перевірте себе">
+    <details class="check"><summary>У переліку чисел записано: «Пасажирів на маршруті – 1&nbsp;240 (відкриті дані)». Чого бракує в цьому рядку? Допишіть.</summary>
+      <p>Бракує відповідей на чотири запитання: хто порахував, за який час, про яке місце і в чому. «Пасажирів» – чи це люди, чи оплати? Наприклад: «Оплат е-квитка на маршруті [номер] – 1&nbsp;240 за [день чи місяць], [період]. Джерело: [хто зібрав], набір „[назва]“ на data.gov.ua, [посилання], завантажено [дата]».</p>
+    </details>
+    <details class="check"><summary>Набір даних, на який ви послалися, зник з порталу. Що записати в перелік чисел?</summary>
+      <p>Де і коли ви бачили набір: назву, адресу й дату. Хто зібрав ці дані: за цим шукатимете першоджерело, яке часто ще є. Якщо ви встигли зберегти копію файлу в спільну папку команди, напишіть і це: тоді числа ще можна перевірити.</p>
+    </details>
+    </section>
+    <section data-tab="Обговоріть із ШІ">
+    <ul class="discuss"><li>Знайдіть на data.gov.ua один набір про транспорт свого міста. Хто його виклав, коли, і чого він не скаже моделі зупинки?</li></ul>
+    <div class="prompt"><p>Я знайшов (знайшла) на data.gov.ua набір даних про транспорт свого міста: [назва, посилання]. Я хочу зрозуміти, чи знадобиться він навчальній агентній моделі: люди чекають тролейбус на зупинці і йдуть пішки, якщо він довго не приходить. Не оцінюй набір за мене. Спитай мене по черзі: хто зібрав ці дані, за який час, про яке місце і в чому їх рахували. Після кожної моєї відповіді спитай, що з цього випливає для моделі. Наприкінці попроси мене одним реченням написати, чого цей набір не скаже.</p><button type="button" class="copy">Скопіювати запит</button></div>
+    <p class="note">Асистент теж помиляється і може вигадати набір даних, якого немає. Відкривайте кожне посилання самі.</p>
+    </section>
+    </div>
+
+    <p class="src">Богдан, О. (2015). <i>Що варто знати про соціологію та соціальні дослідження? Посібник-довідник для громадських активістів та всіх зацікавлених</i>. Дух і Літера. <a href="https://ekmair.ukma.edu.ua/handle/123456789/7700" target="_blank" rel="noopener">https://ekmair.ukma.edu.ua/handle/123456789/7700</a> (розділ 2, «Як конкретизувати мету дослідження? І навіщо це робити?», с. 57–65, зокрема державна статистика й дані органів влади як джерело, с. 64–65)</p>
+    <p class="src">Тексти. (2019). <i>Відкритий е-квиток Житомира: Інтерактивна візуалізація роботи громадського транспорту</i> [Інтерактивна візуалізація]. <a href="https://texty.org.ua/d/2019/zhytomyr/" target="_blank" rel="noopener">https://texty.org.ua/d/2019/zhytomyr/</a> (оплати е-квитка за маршрутами й днями, листопад 2018 – січень 2019 року; авторів і дати на сторінці не вказано, рік – з адреси)</p>
+    <p class="src">КП «Житомиртранс». (2024). <i>Перелік перевізників, що надають послуги пасажирського автомобільного транспорту, та маршрутів перевезення</i> [Набір даних]. Портал відкритих даних. <a href="https://data.gov.ua/dataset/18a" target="_blank" rel="noopener">https://data.gov.ua/dataset/18a</a> (перевізники й автобусні маршрути; набір оновлено в червні 2024 року)</p>
+    </div>
+  </details>
+
+  <!-- ===================== 3 ===================== -->
+  <details class="lesson" id="t3"><summary><span class="num">Крок 3 · 12 хвилин</span><h2>Порахувати на місці</h2><p class="goal">Наприкінці у вас буде аркуш підрахунку з правилами і перші десять хвилин, пораховані вдвох.</p></summary>
+    <div class="lesson-body">
+
+    <p>Те, що можна побачити, краще побачити, ніж питати. У <a href="https://ekmair.ukma.edu.ua/handle/123456789/7700" target="_blank" rel="noopener">посібнику Олени Богдан</a> спостереження стоїть поруч з опитуванням як окремий спосіб збирати дані. Скільки людей приходить на зупинку і як часто підходить тролейбус, люди в анкеті назвуть приблизно, а підрахунок покаже точно для вашої зупинки й вашої години. Моделі звідси потрібні два числа: як часто з'являються нові агенти і яке сьогодні значення важеля, тобто скільки хвилин минає між тролейбусами. А ще підрахунок дає те, з чим потім порівнюють модель: скільки людей пішло, не дочекавшись тролейбуса, і скільки стоїть на зупинці.</p>
+    <p>Підрахунок починається не на зупинці, а за столом. Оберіть зупинку й години, коли там є люди: ранок буднього дня, вечір після роботи. Домовтеся, кого рахувати. «Прийшов» – людина зупинилася і чекає; хто йде тротуаром повз, не рахується. «Пішов пішки» – людина пішла із зупинки до того, як підійшов тролейбус, і не сіла в маршрутку. Хто сів у маршрутку, позначайте окремо, у примітках. Без таких правил двоє рахуватимуть різне, і жодне з двох чисел не буде правильним.</p>
+    <p>Рахують відрізками по десять хвилин: так легше не збитися, а потім просто знайти середнє. Перший відрізок пробний. Двоє рахують те саме, кожен на своєму аркуші, а потім порівнюють. Якщо числа різняться більш ніж на одну-дві людини, уточніть правила й спробуйте ще раз. Записують одразу, на місці: дату, зупинку, відрізок, хто рахував, числа, погоду. Один день підрахунку варто відкласти: на ньому потім перевірять модель (крок 9).</p>
+    <p>На зупинці ви рахуєте людей, а не стежите за ними. Не записуйте імен і прикмет, не фотографуйте людей. Не знімайте й не позначайте на карті нічого, що показує військові чи критичні об'єкти: у воєнний час це небезпечно.</p>
+    <p class="rule">Спершу правила рахунку, потім пробні десять хвилин удвох, і лише тоді справжній підрахунок.</p>
+
+    <h3>Як це зробити</h3>
+    <ol>
+      <li>Оберіть зупинку й години. Подивіться, які маршрути там зупиняються.</li>
+      <li>Запишіть правила: кого рахуєте як «прийшов», кого як «пішов пішки», що робите з тими, хто сів у маршрутку.</li>
+      <li>Відкрийте «Аркуш підрахунку» в <a href="assets/data/shablon_dani_komandy.xlsx" download>шаблоні</a> або перемалюйте його в зошит: один рядок на десять хвилин.</li>
+      <li>Станьте так, щоб бачити всю зупинку і не заважати людям. Перші десять хвилин двоє рахують окремо.</li>
+      <li>Порівняйте числа. Якщо вони різняться, уточніть правила і повторіть пробу.</li>
+      <li>Рахуйте далі відрізками по десять хвилин. Наприкінці кожного запишіть, скільки людей стоїть на зупинці.</li>
+      <li>Того ж дня перенесіть аркуш у спільну таблицю команди.</li>
+    </ol>
+
+    <figure class="sketch" aria-label="Малюнок: аркуш підрахунку на чотири відрізки по десять хвилин.">
+      <div class="scroll">
+      <table class="sheet">
+        <thead><tr><th>Відрізок</th><th>Прийшли</th><th>Пішли пішки</th><th>Тролейбус</th><th>Стоять наприкінці</th><th>Примітки</th></tr></thead>
+        <tbody>
+          <tr><td>8:00–8:10</td><td class="val">14</td><td class="val">1</td><td>8:05</td><td class="val">6</td><td>рахували вдвох: 14 і 14</td></tr>
+          <tr><td>8:10–8:20</td><td class="val">11</td><td class="val">2</td><td>8:14</td><td class="val">5</td><td>троє пройшли повз</td></tr>
+          <tr><td>8:20–8:30</td><td class="val">13</td><td class="val">1</td><td>8:29</td><td class="val">1</td><td></td></tr>
+          <tr><td>8:30–8:40</td><td class="val">10</td><td class="val">4</td><td class="note">не було</td><td class="val">5</td><td>двоє сіли в маршрутку</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <figcaption>Аркуш підрахунку, 14 грудня 2026 року, зупинка біля університету; числа умовні. Того ранку команда рахувала годину: за шість відрізків прийшло 14, 11, 13, 10, 12 і 12 людей, у середньому 12 за десять хвилин. Тролейбуси підійшли о 8:05, 8:14, 8:29, 8:41 і 8:53, тобто через 9, 15, 12 і 12 хвилин, у середньому через 12. Не дочекалися тролейбуса 18 людей із 72: 15 пішли пішки (1, 2, 1, 4, 3 і 4 за відрізками), ще троє поїхали маршруткою.</figcaption>
+    </figure>
+
+    <h3>Якщо щось пішло не так</h3>
+    <p><b>Тролейбус не приходить.</b> Це теж дані. Напишіть у клітинці «не було» і рахуйте далі: саме в такі відрізки найбільше людей іде пішки, і модель має це знати. Порожня клітинка тут збрехала б, бо її не відрізнити від забутої.</p>
+    <p><b>Двоє нарахували різне.</b> Не беріть мовчки середнє. З'ясуйте, кого порахував лише один: найчастіше це люди, які підійшли й одразу пішли, або ті, хто стояв осторонь. Допишіть правило, а в примітках позначте, що відрізок рахували до уточнення.</p>
+    <p><b>Ви збилися.</b> Пішов дощ, підійшли два тролейбуси підряд, вас відволікли. Напишіть про це в примітках, а відрізок позначте сумнівним. Не виправляйте числа з пам'яті.</p>
+
+    <figure class="sim" id="sim-count" aria-describedby="count-cap">
+      <p class="sim-task"><b>Вправа.</b> Перед вами десять хвилин на зупинці, з 8:10 до 8:20. Кнопками рахуйте тих, хто прийшов, тобто зупинився й чекає, і тих, хто пішов пішки, не дочекавшись тролейбуса. Не рахуйте тих, хто йде тротуаром повз, а шістьох, які вже стоять о 8:10, не рахуйте як тих, що прийшли: їх порахували в попередньому відрізку.</p>
+      <svg viewBox="0 0 400 190" role="img" aria-label="Зупинка тролейбуса: навіс, тротуар і дорога. Люди приходять зліва і стають біля навісу, дехто йде тротуаром повз, тролейбус під'їжджає справа."></svg>
+      <div class="sim-controls"><button type="button" class="go">Почати</button><button type="button" class="again">Спочатку</button><span>Час: <output class="clock">8:10</output></span></div>
+      <div class="tally" role="group" aria-label="Ваш підрахунок"><button type="button" data-t="came">+1 прийшов</button><span>Прийшли: <output data-o="came">0</output></span><button type="button" data-t="left">+1 пішов пішки</button><span>Пішли пішки: <output data-o="left">0</output></span></div>
+      <p class="sim-out" aria-live="polite"></p>
+      <figcaption id="count-cap">Зупинка тролейбуса, десять хвилин пришвидшено вдесятеро: одна хвилина триває 6 секунд. Анімацію можна поставити на паузу; якщо в системі вимкнено рух, хвилини змінюються кнопкою. Наприкінці ви побачите справжні числа.</figcaption>
+    </figure>
+
+    <div class="practice">
+    <section data-tab="Пройдіть тест"><div class="quiz">
+      <fieldset class="q"><legend>Чоловік зупинився під навісом, а за хвилину сів у маршрутку. Як його записати за правилами рахунку?</legend>
+        <label><input type="radio" name="t3q1"> Ніяк: тролейбуса він не дочекався, але й пішки не пішов</label>
+        <label><input type="radio" name="t3q1" data-ok> «Прийшов», а маршрутку записати в примітки</label>
+        <label><input type="radio" name="t3q1"> І «прийшов», і «пішов пішки»: тролейбуса він не дочекався</label>
+        <label><input type="radio" name="t3q1"> Лише в примітках, бо він поїхав маршруткою</label>
+        <p class="why" hidden>Він зупинився й чекав, тож за правилом це «прийшов». «Пішов пішки» – лише той, хто не сів у маршрутку. Примітки кажуть, як людина пішла, а не замінюють «прийшов»: якщо записати його лише там, загубиться людина, яка чекала на зупинці.</p></fieldset>
+      <fieldset class="q"><legend>На пробному відрізку одна людина нарахувала 12 тих, хто прийшов, а друга – 13. Чи треба уточнювати правила й повторювати пробу?</legend>
+        <label><input type="radio" name="t3q2"> Так: числа мають збігтися точно, інакше правила нечіткі</label>
+        <label><input type="radio" name="t3q2"> Так: з'ясувати, кого порахувала лише одна, і дописати правило</label>
+        <label><input type="radio" name="t3q2"> Ні, але в аркуш записати 12,5 – середнє двох чисел</label>
+        <label><input type="radio" name="t3q2" data-ok> Ні: різниця на одну людину допустима</label>
+        <p class="why" hidden>Пробу повторюють, якщо числа різняться більш ніж на одну-дві людини. Різниця на одну – звичайна неточність, а не різні правила, тож точного збігу не чекають і правила не переписують. А середнє мовчки не беруть: 12,5 людини на зупинці не буває.</p></fieldset>
+      <fieldset class="q"><legend>За один десятихвилинний відрізок підійшли два тролейбуси: о 8:41 і о 8:49. Що записати в стовпці «Тролейбус»?</legend>
+        <label><input type="radio" name="t3q3" data-ok> Обидва часи: 8:41 і 8:49</label>
+        <label><input type="radio" name="t3q3"> 8:41 – час першого тролейбуса відрізка</label>
+        <label><input type="radio" name="t3q3"> 8:49 – після нього люди почали чекати знову</label>
+        <label><input type="radio" name="t3q3"> Число 2 – скільки тролейбусів підійшло</label>
+        <p class="why" hidden>Моделі потрібні хвилини між тролейбусами, а їх рахують за часом кожного тролейбуса. Якщо записати один час, проміжок у 8 хвилин зникне, і середнє вийде більшим, ніж було. Число 2 не скаже, коли саме тролейбуси підійшли.</p></fieldset>
+      <fieldset class="q"><legend>Тролейбуси підійшли о 7:02, 7:12, 7:26 і 7:38. Скільки хвилин у середньому минало між ними?</legend>
+        <label><input type="radio" name="t3q4"> 9 хвилин</label>
+        <label><input type="radio" name="t3q4"> 36 хвилин</label>
+        <label><input type="radio" name="t3q4" data-ok> 12 хвилин</label>
+        <label><input type="radio" name="t3q4"> 10 хвилин</label>
+        <p class="why" hidden>Чотири тролейбуси дають три проміжки: 10, 14 і 12 хвилин, разом 36, у середньому 12. Хто ділить 36 на чотири, рахує тролейбуси замість проміжків і отримує 9. 36 – сума, а не середнє, а 10 – лише перший проміжок.</p></fieldset>
+    </div></section>
+    <section data-tab="Перевірте себе">
+    <details class="check"><summary>Навіщо пробний відрізок, якщо потім ви все одно рахуватимете багато відрізків?</summary>
+      <p>Щоб побачити, чи двоє рахують однаково. Якщо ні, правила нечіткі, і всі наступні відрізки дадуть числа, яким не можна вірити.</p>
+    </details>
+    <details class="check"><summary>Чому рахують відрізками по десять хвилин, а не одним числом за годину?</summary>
+      <p>Так легше не збитися, видно, як змінюється потік людей, і відрізок з помилкою можна позначити, не викидаючи всієї години. Середнє за відрізками і стане числом для моделі.</p>
+    </details>
+    <details class="check"><summary>Людина підійшла до зупинки, глянула на табло і одразу пішла далі. Напишіть для такого випадку правило рахунку.</summary>
+      <p>Одне з можливих правил: «„Прийшов“ – той, хто простояв на зупинці хоча б пів хвилини. Хто глянув на табло й одразу пішов, не рахується ні як „прийшов“, ні як „пішов пішки“; таких позначаємо рисками в примітках». Можна домовитися й інакше. Важливо, щоб правило було записане до підрахунку і обидва, хто рахує, рахували за ним однаково.</p>
+    </details>
+    </section>
+    <section data-tab="Обговоріть із ШІ">
+    <ul class="discuss"><li>Що ще можна порахувати на зупинці? Що з цього справді потрібне моделі, а що цікаве, але зайве?</li><li>На якій зупинці і в які години ви рахували б у своєму місті? Кого ви там побачите, а кого ні?</li></ul>
+    <div class="prompt"><p>Я готую підрахунок для навчальної агентної моделі: люди чекають тролейбус чи автобус і йдуть пішки, якщо він довго не приходить. Рахувати я буду на зупинці [яка] у своєму місті о [години]. Не пиши правила за мене. Спершу спитай, що ще можна порахувати на цій зупинці і що з цього справді потрібне моделі. Потім спитай, кого саме я рахую і кого ні. Далі придумай п'ять незвичних випадків, наприклад, людина чекала, а потім перейшла на сусідню зупинку, і про кожен спитай, як його записати за моїми правилами. Якщо мої правила не дають відповіді, скажи про це.</p><button type="button" class="copy">Скопіювати запит</button></div>
+    <p class="note">Асистент теж помиляється. Звіряйте те, що він каже, з текстом кроку і з джерелами під ним.</p>
+    </section>
+    </div>
+
+    <p class="src">Богдан, О. (2015). <i>Що варто знати про соціологію та соціальні дослідження? Посібник-довідник для громадських активістів та всіх зацікавлених</i>. Дух і Літера. <a href="https://ekmair.ukma.edu.ua/handle/123456789/7700" target="_blank" rel="noopener">https://ekmair.ukma.edu.ua/handle/123456789/7700</a> (розділ 3, «Які є джерела й методи дослідження?», с. 75–83: спостереження як окремий спосіб збирати дані)</p>
+    </div>
+  </details>
+
+  <!-- ===================== 4 ===================== -->
+  <details class="lesson" id="t4"><summary><span class="num">Крок 4 · 12 хвилин</span><h2>Скласти анкету</h2><p class="goal">Наприкінці у вас буде анкета в Google Формах, перевірена на трьох-п'яти людях.</p></summary>
+    <div class="lesson-body">
+
+    <p>Двох чисел на зупинці не побачиш. Перше – після скількох хвилин людина здається і йде. Ви бачите, як вона йде, але не знаєте, скільки вона чекала до вашого приходу. Друге – чи звикла вона ходити пішки. Про такі речі питають в анкеті, тобто однаковими для всіх запитаннями, на які люди відповідають самі.</p>
+    <p>Головне запитання курсу – про останній раз: «Згадайте останній раз, коли ви пішли із зупинки, не дочекавшись тролейбуса. Скільки хвилин ви тоді чекали?» Поруч варіант «такого не було»: хто завжди дочікується, не мусить вигадувати хвилин, а частка таких людей теж потрібна моделі. Чому не простіше? Можна спитати тих, хто дочекався, скільки вони чекали. Але це не покаже, скільки вони чекали б ще: тролейбус прийшов раніше, ніж урвався їхній терпець. А запитання «Скільки хвилин ви готові чекати?» – про намір: люди відповідають, якими вони себе бачать. Останній раз людина пам'ятає, і це вже вчинок, а не намір.</p>
+    <p>Звичку ходити пішки одним запитанням не виміряти: «Ви любите ходити пішки?» кожен зрозуміє по-своєму. Тому ставлять три твердження про різні прояви звички і просять оцінити кожне від 1 («зовсім не про мене») до 5 («точно про мене»): А «Відстань у дві-три зупинки я зазвичай проходжу пішки», Б «Я охоче ходжу містом пішки», В «Пішки я ходжу майже щодня». Далі в курсі це твердження А, Б і В. Якщо три відповіді йдуть разом, їхнє середнє стане рисою агента (кроки 7 і 8).</p>
+    <p>Відповідь залежить не лише від людини, а й від запитання: від його слів, варіантів і сусідніх запитань. Психолог <a href="https://doi.org/10.1037/0003-066X.54.2.93" target="_blank" rel="noopener">Норберт Шварц</a> зібрав багато дослідів, які це показують. Типові помилки в запитаннях анкети розбирає <a href="https://ekmair.ukma.edu.ua/handle/123456789/7700" target="_blank" rel="noopener">посібник Олени Богдан</a>; у курсі їх зведено до семи вад. Чотири ховаються в самому запитанні:</p>
+    <ul>
+      <li>розмиті слова: «регулярно», «поруч», «недорого» кожен розуміє по-своєму;</li>
+      <li>варіанти неповні, перетинаються або перекошені: комусь бракує своєї відповіді, комусь підходять дві, або варіантів «за» більше, ніж «проти»;</li>
+      <li>два запитання в одному: «і» з'єднує дві різні речі, а відповідь одна;</li>
+      <li>заперечення в запитанні: через «не», а надто через два «не», уже неясно, що означає відповідь «так».</li>
+    </ul>
+    <p>Три вади – у людині:</p>
+    <ul>
+      <li>оцінне слово: людина прикрашає відповідь, бо слово звучить як докір чи похвала;</li>
+      <li>людина не пам'ятає, коли питають про давнє або про суму дрібниць за довгий час;</li>
+      <li>людина не знає, що зробить, коли питають «якби» чи «чи будете».</li>
+    </ul>
+    <p>Знайдіть ці вади у вправі нижче.</p>
+    <p class="rule">Питайте про останній конкретний випадок, а не про те, що людина робить «зазвичай» чи «зробила б».</p>
+
+    <h3>Як це зробити</h3>
+    <ol>
+      <li>Відкрийте <a href="https://forms.google.com" target="_blank" rel="noopener">forms.google.com</a>, натисніть значок «+» і вкажіть назву форми.</li>
+      <li>В описі форми напишіть два-три речення: хто ви, навіщо анкета, що вона анонімна, займе три хвилини і будь-яке запитання можна пропустити.</li>
+      <li>Додайте запитання. Для віку і хвилин оберіть тип «Коротка відповідь», для «Що ви тоді зробили?» – «Кілька варіантів» з варіантами «Пішов (пішла) пішки», «Поїхав (поїхала) маршруткою чи автобусом», «Викликав (викликала) таксі» і «Такого не було». Для трьох тверджень оберіть «Лінійна шкала» від 1 до 5 і підпишіть краї.</li>
+      <li>Для головних запитань увімкніть перемикач «Обов'язкове запитання». «Чому ви тоді пішли?» залиште необов'язковим.</li>
+      <li>Відкрийте вкладку «Відповіді», натисніть значок угорі праворуч і оберіть «Створити нову таблицю»: відповіді самі збиратимуться в Google Таблиці (<a href="https://support.google.com/docs/answer/2917686?hl=uk" target="_blank" rel="noopener">довідка Google</a>).</li>
+      <li>Перевірте форму на трьох-п'яти різних людях: нехай заповнять при вас і скажуть уголос, що їм незрозуміло. Їхні пробні відповіді потім вилучіть (крок 6).</li>
+      <li>Виправте запитання і лише тоді давайте посилання іншим.</li>
+    </ol>
+
+    <figure class="sketch" aria-label="Малюнок: два запитання анкети в Google Формах, коротка відповідь і лінійна шкала від 1 до 5.">
+      <div class="form-card">
+        <span class="type">Коротка відповідь</span>
+        <div class="fq">Згадайте останній раз, коли ви пішли із зупинки, не дочекавшись тролейбуса. Скільки хвилин ви тоді чекали? Якщо такого не було, напишіть «такого не було».</div>
+        <div class="field">Ваша відповідь</div>
+        <div class="req">Обов'язкове запитання <b aria-hidden="true"></b></div>
+      </div>
+      <div class="form-card">
+        <span class="type">Лінійна шкала</span>
+        <div class="fq">Наскільки це про вас? Відстань у дві-три зупинки я зазвичай проходжу пішки</div>
+        <div class="scale"><span>зовсім не про мене</span><span class="o">1</span><span class="o">2</span><span class="o">3</span><span class="o">4</span><span class="o">5</span><span>точно про мене</span></div>
+      </div>
+      <figcaption>Два запитання навчальної анкети так, як їх бачить той, хто складає форму. Ще два твердження шкали мають такий самий вигляд.</figcaption>
+    </figure>
+
+    <h3>Якщо щось пішло не так</h3>
+    <p><b>Форму розіслали з помилкою.</b> Не видаляйте форму разом із відповідями і не міняйте запитання мовчки. Виправте помилку, а в журналі змін (це аркуш, куди записують кожну зміну; про нього крок 6) запишіть дату й час: відповіді до і після виправлення потім розглядатимете окремо.</p>
+    <p><b>Відповіді прийшли в різному вигляді.</b> У навчальній анкеті хвилини записують вільним текстом, щоб лишити місце для «такого не було». За це доведеться заплатити чисткою: «10 хв», «пів години», «довго» (крок 6). Краще розбити запитання на два: «Чи було таке?» з варіантами «так» і «ні», а потім «Скільки хвилин?» лише з числом.</p>
+    <p><b>Людині ще немає 18.</b> Подякуйте й не опитуйте: неповнолітніх на школі не опитують ні в анкеті, ні в розмові. В онлайн-анкеті перше запитання – вік: відповіді тих, кому менше 18, під час чистки вилучають і записують це в журнал змін.</p>
+
+    <figure class="sim pick" id="sim-flaws">
+      <p class="sim-task"><b>Вправа.</b> Перед вами десять невдалих запитань про транспорт, по одному. У кожному одна вада: оберіть її. Вад сім, тож деякі трапляться не раз.</p>
+      <ol>
+        <li data-a="options"><p class="fq">Як ви оцінюєте чистоту в салонах тролейбусів?</p><p class="fopts">Відмінно / Дуже добре / Добре / Погано</p>
+          <div class="fans"><p><b>Варіанти неповні, перетинаються або перекошені.</b> Три варіанти хвалять і лише один ганить, тож шкала тягне до похвали: кому «так собі», той обере «Добре». Саме запитання просте, і про чистоту людина судить з того, що бачила сама.</p><p class="fix"><b>Виправлений варіант.</b> Як ви оцінюєте чистоту в салонах тролейбусів? Дуже добре / Скоріше добре / Скоріше погано / Дуже погано / Важко сказати</p></div></li>
+        <li data-a="memory"><p class="fq">Скільки разів за останній рік ви їздили тролейбусом?</p><p class="fopts">___ разів</p>
+          <div class="fans"><p><b>Людина не пам'ятає.</b> Ніхто не рахує буденних поїздок за рік, тож людина назве число навмання. Про часте й буденне питають за короткий недавній відрізок.</p><p class="fix"><b>Виправлений варіант.</b> Скільки разів за останні сім днів ви їздили тролейбусом? Жодного / 1–2 / 3–5 / 6–10 / понад 10</p></div></li>
+        <li data-a="words"><p class="fq">Ви часто їздите громадським транспортом?</p><p class="fopts">Так / Ні</p>
+          <div class="fans"><p><b>Розмиті слова.</b> Для одного «часто» – щодня, для іншого – раз на тиждень. У таблиці обидва «так» однакові, хоча за ними різне. Докладніші варіанти не допоможуть: «дуже часто», «часто» і «рідко» кожен теж розуміє по-своєму. Допоможе число.</p><p class="fix"><b>Виправлений варіант.</b> Скільки днів за останні сім днів ви їздили тролейбусом, автобусом чи маршруткою? Жодного / 1–2 / 3–5 / 6–7</p></div></li>
+        <li data-a="double"><p class="fq">Чи є на вашій зупинці лавка й табло з часом прибуття?</p><p class="fopts">Так / Ні</p>
+          <div class="fans"><p><b>Два запитання в одному.</b> Якщо лавка є, а табло немає, чесної відповіді людина не має. Видає таку ваду «і» чи «й» між двома різними речами. Може здатися, що бракує варіантів, але й варіант «частково» не скаже, чого саме немає.</p><p class="fix"><b>Виправлений варіант:</b> два окремі запитання. Чи є на вашій зупинці лавка? Так / Ні. Чи є на вашій зупинці табло з часом прибуття? Так / Ні.</p></div></li>
+        <li data-a="judge"><p class="fq">Чи траплялося вам їхати тролейбусом «зайцем»?</p><p class="fopts">Так / Ні</p>
+          <div class="fans"><p><b>Оцінне слово: людина прикрашає відповідь.</b> «Заєць» звучить як докір, тож частина людей скаже «ні», навіть якщо таке бувало. Допомагають нейтральні слова, вступ, який знімає осуд, і анкета без свідків. Чи бувало таке хоч раз, людина пам'ятає, тож вада не в пам'яті.</p><p class="fix"><b>Виправлений варіант.</b> Буває, що людина не встигає оплатити проїзд. Скільки разів за останній місяць ви їхали без оплаченого квитка? Жодного / 1–2 / 3 і більше</p></div></li>
+        <li data-a="options"><p class="fq">Як ви найчастіше добираєтеся на навчання?</p><p class="fopts">Тролейбусом / Автобусом / Маршруткою</p>
+          <div class="fans"><p><b>Варіанти неповні, перетинаються або перекошені.</b> Немає варіантів «пішки», «велосипедом», «автомобілем», «інше», і людина без своєї відповіді клацне навмання. А автобус і маршрутка для багатьох – одне й те саме. Слово «найчастіше» тут не розмите: людина знає, як добирається більшість днів.</p><p class="fix"><b>Виправлений варіант.</b> Як ви найчастіше добираєтеся на навчання? Тролейбусом або трамваєм / Автобусом чи маршруткою / Пішки / Велосипедом чи самокатом / Автомобілем або таксі / Інше</p></div></li>
+        <li data-a="memory"><p class="fq">Скільки хвилин загалом ви простояли на зупинках за минулий місяць?</p><p class="fopts">___ хвилин</p>
+          <div class="fans"><p><b>Людина не пам'ятає.</b> Ніхто не складає хвилин чекання за місяць, тож людина помножить щось навмання. Пам'ять тримає окремі недавні випадки, а не їхню суму.</p><p class="fix"><b>Виправлений варіант.</b> Скільки хвилин ви чекали тролейбус, коли їхали ним останнього разу? ___ хвилин</p></div></li>
+        <li data-a="negation"><p class="fq">Чи не вважаєте ви, що місту не варто скорочувати кількість тролейбусів?</p><p class="fopts">Так / Ні / Важко сказати</p>
+          <div class="fans"><p><b>Заперечення в запитанні.</b> У запитанні два «не», і вже неясно, що означає «так»: «так, скорочувати не варто» чи «так, вважаю, що варто». Двоє людей із протилежними думками можуть обрати ту саму відповідь. Варіантів тут досить, оцінних слів немає: плутає саме заперечення.</p><p class="fix"><b>Виправлений варіант.</b> Що, на вашу думку, місту слід зробити з кількістю тролейбусів? Збільшити / Залишити як є / Скоротити / Важко сказати</p></div></li>
+        <li data-a="intent"><p class="fq">Якби проїзд у тролейбусі подорожчав удвічі, ви б і далі ним їздили?</p><p class="fopts">Так / Ні / Важко сказати</p>
+          <div class="fans"><p><b>Людина не знає, що зробить.</b> Запитання про уявну ситуацію, і відповідь – лише здогад про себе. Насправді людина вирішуватиме, коли побачить нову ціну і порівняє її з ціною маршрутки.</p><p class="fix"><b>Виправлений варіант:</b> запитання про те, що вже було. Згадайте, коли проїзд у місті востаннє подорожчав. Чи перейшли ви тоді з тролейбуса на інший транспорт або на ходьбу? Так / Ні / Тоді я тролейбусом не їздив (не їздила)</p></div></li>
+        <li data-a="words"><p class="fq">Чи далеко від вашого дому до зупинки тролейбуса?</p><p class="fopts">Так / Ні</p>
+          <div class="fans"><p><b>Розмиті слова.</b> Для одного п'ять хвилин пішки – уже далеко, для іншого й п'ятнадцять – поруч. Однакове «так» означатиме різну відстань. Свою дорогу до зупинки людина знає добре, тож вада не в пам'яті, а в слові «далеко».</p><p class="fix"><b>Виправлений варіант.</b> Скільки хвилин ви йдете від дому до найближчої зупинки тролейбуса? ___ хвилин</p></div></li>
+      </ol>
+      <div class="sim-controls"><output aria-live="polite"></output><button type="button">Наступне запитання</button></div>
+      <p class="sim-out" aria-live="polite"></p>
+      <figcaption>Десять запитань, вигаданих для курсу. Після вибору з'являться пояснення і виправлений варіант. Відповіді нікуди не надсилаються.</figcaption>
+    </figure>
+
+    <div class="practice">
+    <section data-tab="Пройдіть тест"><div class="quiz">
+      <fieldset class="q"><legend>Троє людей ніколи не йшли із зупинки, не дочекавшись тролейбуса. Варіанта «такого не було» вони не помітили і в хвилинах написали 0. Під час чистки цього ніхто не побачив, і нулі потрапили в список терпіння агентів. Якими через це стануть агенти моделі?</legend>
+        <label><input type="radio" name="t4q1"> Терплячішими, ніж люди: нуль хвилин означає, що людина не йшла</label>
+        <label><input type="radio" name="t4q1" data-ok> Нетерплячішими, ніж люди: копії цих трьох ітимуть із зупинки одразу</label>
+        <label><input type="radio" name="t4q1"> Такими самими: нуль нічого не додає до суми хвилин</label>
+        <label><input type="radio" name="t4q1"> Такими самими: відповідь 0 формули пропускають, як порожню клітинку</label>
+        <p class="why" hidden>Нуль – це число, і для моделі він означає «чекав нуль хвилин». Троє людей, які завжди дочікуються, стануть агентами, що йдуть із зупинки, щойно прийшли: найтерплячіші перетворяться на найнетерплячіших. Що людина мала на увазі, модель не знає. До суми нуль справді нічого не додає, але відповідей стає більше, тож середнє хвилин падає. Формули нуль не пропускають: пропускають вони текст і порожні клітинки. Тому для тих, хто не йшов, і потрібен окремий варіант «такого не було».</p></fieldset>
+      <fieldset class="q"><legend>Команда хоче додати до шкали звички ходити пішки ще одне твердження. Яке з них підійде?</legend>
+        <label><input type="radio" name="t4q2"> «Ходити пішки корисно для здоров'я»</label>
+        <label><input type="radio" name="t4q2"> «Я хотів би (хотіла б) ходити пішки більше, ніж тепер»</label>
+        <label><input type="radio" name="t4q2"> «Від мого дому до центру міста три кілометри»</label>
+        <label><input type="radio" name="t4q2" data-ok> «Якщо йти менш як двадцять хвилин, я йду пішки»</label>
+        <p class="why" hidden>Звичка – це те, що людина робить, і останнє твердження описує вчинок, як і три твердження шкали. Що ходити корисно, думає й той, хто всюди їздить: це думка, а не звичка. Бажання ходити більше каже радше про те, що ходить людина мало. А відстань до центру – факт про місце, однаковий для сусідів з різними звичками.</p></fieldset>
+      <fieldset class="q"><legend>Ви зібрали 30 відповідей і помітили, що в запитанні «Що ви тоді зробили?» забули варіант про таксі. Що зробити?</legend>
+        <label><input type="radio" name="t4q3"> Створити нову форму з таксі, щоб усі відповідали на ту саму форму</label>
+        <label><input type="radio" name="t4q3" data-ok> Додати варіант і записати, коли саме його додали</label>
+        <label><input type="radio" name="t4q3"> Попросити перших 30 людей заповнити форму ще раз</label>
+        <label><input type="radio" name="t4q3"> Додати варіант, а за відповідями на «Чому» визначити, хто з перших 30 їхав таксі</label>
+        <p class="why" hidden>Перші 30 відповідей цінні, і їх не викидають, а записаний час покаже, які відповіді давали без таксі: їх розглянуть окремо. Нова форма не змінить того, що перші 30 людей відповідали без таксі, лише розділить відповіді на дві таблиці. Анкета анонімна, тож тих людей уже не знайти. А в «Чому» люди пишуть причину, а не те, що зробили, тож таксі там довелося б угадувати.</p></fieldset>
+    </div></section>
+    <section data-tab="Перевірте себе">
+    <details class="check"><summary>Чому про хвилини питають про останній раз, коли людина пішла, а не про те, скільки вона чекала сьогодні?</summary>
+      <p>Хто сьогодні дочекався, той не показав, скільки чекав би ще: тролейбус прийшов раніше. А той, хто пішов, якраз показав межу свого терпіння.</p>
+    </details>
+    <details class="check"><summary>Навіщо три твердження про звичку, а не одне?</summary>
+      <p>Одне твердження кожен розуміє трохи по-своєму, і випадковість у ньому велика. Три різні прояви разом дають надійніше число, а якщо одне з них не йде разом з іншими, це видно (крок 7).</p>
+    </details>
+    <details class="check"><summary>Знайдіть дві вади і перепишіть запитання: «Чи часто ви запізнюєтеся через тролейбус і чи дратує це вас? Так / Ні».</summary>
+      <p>Перша вада – розмиті слова: «часто» кожен розуміє по-своєму. Друга – два запитання в одному: про запізнення і про досаду, а відповідь одна. Виправлений варіант – два запитання. «Скільки разів за останні два тижні ви запізнилися через те, що довго не було тролейбуса? Жодного / 1–2 / 3 і більше». «Наскільки вас дратує, коли тролейбус довго не приходить? Від 1 („зовсім не дратує“) до 5 („дуже дратує“)».</p>
+    </details>
+    </section>
+    <section data-tab="Обговоріть із ШІ">
+    <ul class="discuss"><li>Про що ще варто спитати людей для моделі зупинки? Що з цього людина справді пам'ятає?</li><li>Згадайте анкету, яку ви нещодавно заповнювали. На якому запитанні ви вагалися і яка в ньому була вада?</li></ul>
+    <div class="prompt"><p>Я складаю анкету для навчальної агентної моделі: люди чекають тролейбус на зупинці і йдуть пішки, якщо він довго не приходить. Ось два-три запитання з варіантами, яких, на мою думку, анкеті ще бракує: [запитання]. Не переписуй їх за мене. Про кожне спершу спитай, що саме я хочу дізнатися і чи людина справді це пам'ятає. Потім перевір його на сім вад: розмиті слова; варіанти неповні, перетинаються або перекошені; два запитання в одному; заперечення в запитанні; оцінне слово: людина прикрашає відповідь; людина не пам'ятає; людина не знає, що зробить. Про кожну знайдену ваду спитай, як я її виправлю.</p><button type="button" class="copy">Скопіювати запит</button></div>
+    <p class="note">Асистент теж помиляється. Звіряйте те, що він каже, з текстом кроку і з джерелами під ним.</p>
+    </section>
+    </div>
+
+    <p class="src">Богдан, О. (2015). <i>Що варто знати про соціологію та соціальні дослідження? Посібник-довідник для громадських активістів та всіх зацікавлених</i>. Дух і Літера. <a href="https://ekmair.ukma.edu.ua/handle/123456789/7700" target="_blank" rel="noopener">https://ekmair.ukma.edu.ua/handle/123456789/7700</a> (розділ 6, «Як уникнути типових помилок при формулюванні запитань анкети?», с. 247–260, перелік перевірок на с. 259–260; «Як і навіщо досвідчені фахівці тестують анкети?», с. 261–263: для пробного опитування досить трьох-п'яти різних людей)</p>
+    <p class="src">Schwarz, N. (1999). Self-reports: How the questions shape the answers. <i>American Psychologist, 54</i>(2), 93–105. <a href="https://doi.org/10.1037/0003-066X.54.2.93" target="_blank" rel="noopener">https://doi.org/10.1037/0003-066X.54.2.93</a> (відповідь залежить від слів, формату й контексту запитання)</p>
+    </div>
+  </details>
+
+  <!-- ===================== 5 ===================== -->
+  <details class="lesson" id="t5"><summary><span class="num">Крок 5 · 11 хвилин</span><h2>Поговорити з людьми</h2><p class="goal">Наприкінці у вас буде план розмови на п'ять-шість запитань і перші записані відповіді.</p></summary>
+    <div class="lesson-body">
+
+    <p>Анкета дає числа, але не пояснює їх. Чому людина пішла на восьмій хвилині, а не на п'ятнадцятій? На що вона дивилася: на годинник, на табло, на інших людей? Для моделі це правило агента: «якщо…, то людина йде». Таке правило не вигадують за столом, його чують у розмові. Розмову, у якій запитання відомі наперед, але порядок вільний і можна перепитати, називають напівструктурованим інтерв'ю. Види інтерв'ю і типові помилки того, хто питає, розбирає <a href="https://ekmair.ukma.edu.ua/handle/123456789/7700" target="_blank" rel="noopener">посібник Олени Богдан</a>.</p>
+    <p>Найважче – почати. Підійдіть до людини, привітайтеся і скажіть одним реченням, хто ви і навіщо: «Ми студенти, вивчаємо, як довго люди чекають на тролейбус. Можна поставити вам кілька запитань? Це забере кілька хвилин, імені ми не записуємо». Якщо людина відмовляється, подякуйте й відійдіть: відмова – нормальна відповідь, і вмовляти не треба. Якщо ніхто не хоче зупинятися, змініть час чи місце: у годину пік люди поспішають, а на кінцевій зупинці мають кілька вільних хвилин. Часто допомагає почати з одного короткого запитання, а розмову продовжити, якщо людина не проти.</p>
+    <p>Питайте про останній раз і просіть розповісти більше: «А що було далі?», «А чому саме тоді?» Не підказуйте відповіді і не оцінюйте. Записуйте слова людини дослівно, у лапках, а свої думки – окремо. «Побачив, що двоє пішли, і теж пішов» – це дані. «Людина піддається натовпу» – уже ваш висновок, і перевірити його ніхто не зможе.</p>
+    <p>Пам'ятайте, кого на зупинці немає. Ті, хто вже пішов пішки, з вами не говоритимуть: ви застаєте тих, хто ще чекає, а серед них більше терплячих: хто стоїть довго, того легше застати. Тому частину розмов проведіть деінде – в університеті, у гуртожитку, серед знайомих, які їздять цим маршрутом, – і спитайте саме про той раз, коли вони пішли. З анкетою так само: зібрана лише на зупинці, вона покаже людей терплячішими, ніж вони є.</p>
+    <p class="rule">Питайте про останній раз, записуйте слова людини дослівно, а правило для агента виводьте вже після розмови.</p>
+
+    <h3>Як це зробити</h3>
+    <ol>
+      <li>Напишіть вступ на одне-два речення: хто ви, навіщо розмова, скільки вона триває, що імені не буде.</li>
+      <li>Запишіть п'ять-шість запитань про останній раз, коли людина пішла із зупинки або дочекалася: що сталося, скільки вона чекала, на що дивилася, що вирішило справу.</li>
+      <li>Під кожним допишіть одне-два уточнення: «А що було далі?», «Чому саме тоді?»</li>
+      <li>Наприкінці спитайте вік і заняття, як в анкеті.</li>
+      <li>Розмовляйте вдвох: один питає, другий записує дослівно.</li>
+      <li>Того ж дня перенесіть записи в таблицю: одна розмова – один рядок, слова людини в одному стовпці, а в сусідньому – що з цього для моделі.</li>
+    </ol>
+
+    <figure class="sketch" aria-label="Малюнок: план розмови на одну сторінку зошита.">
+      <ol class="plan">
+        <li><span><b>Вступ.</b> «Ми студенти, вивчаємо, як довго люди чекають на тролейбус. Можна поставити вам кілька запитань? Це забере кілька хвилин, імені ми не записуємо».</span></li>
+        <li><span><b>Згода і вік.</b> «Вам уже є 18?» Так – продовжуємо. Ні – дякуємо й відходимо.</span></li>
+        <li><span><b>Останній раз.</b> «Пригадайте, коли ви востаннє пішли із зупинки, не дочекавшись тролейбуса. Як це було?» <i>Уточнення: скільки чекали? що було далі?</i></span></li>
+        <li><span><b>Що вирішило.</b> «Що саме вас тоді підштовхнуло піти?» <i>Уточнення: на що дивилися? хто був поруч?</i></span></li>
+        <li><span><b>Інший раз.</b> «А коли ви дочекалися, хоч тролейбуса довго не було, чому лишилися?»</span></li>
+        <li><span><b>Наприкінці.</b> Вік, заняття. Подякувати.</span></li>
+      </ol>
+      <figcaption>План розмови для моделі зупинки. Запитання про останній раз, кожне з уточненнями; точний вік і заняття наприкінці, коли людина вже розговорилася.</figcaption>
+    </figure>
+
+    <p>Кількох розмов досить, щоб почути різні причини, але порахувати з них нічого не можна. Як із таких записів зробити правила агентів, показали <a href="https://doi.org/10.18564/jasss.2573" target="_blank" rel="noopener">Аміне Горбані з колегами</a>: у записах шукають, хто діє, за якої умови і що робить. Із розповідей виходить правило, наприклад: «Коли кілька людей ідуть, людина вирішує, що тролейбуса не буде, і теж іде». А скільки людей так роблять і наскільки сильно це діє, покажуть анкета, підрахунок і калібрування (крок 9).</p>
+
+    <figure class="sim talk" id="sim-talk">
+      <p class="sim-task"><b>Вправа.</b> Ви розмовляєте з людиною на зупинці. На кожному з трьох кроків розмови оберіть, що ви скажете чи запишете далі. Ввічливих ходів кілька, але найкращий один; після вибору з'явиться пояснення.</p>
+      <div class="step" data-best="b">
+        <p class="said"><b>Студент, 20 років, після згоди</b>«Ну, буває, іду пішки, коли тролейбуса нема».</p>
+        <p class="ask">Що ви спитаєте далі?</p>
+        <ul class="choices"><li data-k="a">«Ви часто так робите?»</li><li data-k="b">«А коли це було востаннє? Розкажіть, як усе було»</li><li data-k="c">«Розумію, тролейбуси тепер ходять рідко. Ви через це йдете?»</li></ul>
+        <div class="fans"><p data-for="a">Ні. Запитання ввічливе, але закрите: людина відповість «та буває», і розмова закінчиться. Ви не дізнаєтеся, що саме сталося.</p><p data-for="b">Так. Ви просите розповісти про конкретний випадок, який уже був. Людина його пам'ятає, і в розповіді будуть подробиці.</p><p data-for="c">Ні. Співчуття тут доречне, але в запитанні вже є готова причина. Людина погодиться, бо так простіше, і ви почуєте власну здогадку, а не її історію.</p></div>
+      </div>
+      <div class="step" data-best="c">
+        <p class="said"><b>Студент</b>«Учора. Я постояв хвилин сім, а потім побачив, що двоє пішли, і теж пішов».</p>
+        <p class="ask">Що ви спитаєте далі?</p>
+        <ul class="choices"><li data-k="a">«Тобто ви пішли через інших?»</li><li data-k="b">«А скільки ви зазвичай чекаєте, перш ніж піти?»</li><li data-k="c">«А що ви подумали, коли побачили, що ті двоє йдуть?»</li></ul>
+        <div class="fans"><p data-for="a">Ні. Звучить як уважне уточнення, але це ваш висновок у формі запитання. Людина скаже «так», і ви не почуєте, що вона тоді подумала.</p><p data-for="b">Ні. Ви повертаєте розмову від учорашнього випадку до «зазвичай», а таке люди пам'ятають погано. До того ж людина щойно назвала причину, а ви пройшли повз.</p><p data-for="c">Так. Ви уточнюєте те, що людина сама назвала, – чужий відхід – і не підказуєте відповіді. Саме з цього може вийти правило для агента.</p></div>
+      </div>
+      <div class="step" data-best="b">
+        <p class="said"><b>Студент</b>«Подумав, що вони щось знають. Може, тролейбус зламався. Якби всі стояли, я б ще почекав».</p>
+        <p class="ask">Що ви запишете?</p>
+        <ul class="choices"><li data-k="a">Учора ≈ 7 хв; легко піддається іншим: коли люди навколо йдуть, швидко втрачає терпіння і теж іде</li><li data-k="b">Учора ≈ 7 хв; пішов, коли пішли двоє: «Подумав, що вони щось знають… Якби всі стояли, я б ще почекав»</li><li data-k="c">Учора ≈ 7 хв; пішов слідом за тими двома, бо подумав, що тролейбус, мабуть, зламався</li></ul>
+        <div class="fans"><p data-for="a">Ні. Це ваш висновок, хоч і записаний як факт. Людина не казала, що легко піддається іншим, а перевірити такий запис ніхто не зможе.</p><p data-for="b">Так. Факти і слова людини, дослівно. З цього запису видно умову («коли інші йдуть») і дію («теж іде»), тобто майбутнє правило агента.</p><p data-for="c">Ні. Схоже на запис, але це переказ, і загублено умову: якби всі стояли, людина ще чекала б. Без неї не видно, що вирішили не сім хвилин, а відхід інших.</p></div>
+      </div>
+      <div class="sim-controls"><output aria-live="polite"></output><button type="button">Далі</button></div>
+      <p class="sim-out" aria-live="polite"></p>
+      <figcaption>Три кроки однієї розмови, вигаданої для курсу. Відповіді нікуди не надсилаються.</figcaption>
+    </figure>
+
+    <div class="practice">
+    <section data-tab="Пройдіть тест"><div class="quiz">
+      <fieldset class="q"><legend>Жінка, 40 років, у розмові: «Я дивлюся на табло. Якщо там більше десяти хвилин, іду одразу, бо до роботи пішки п'ятнадцять». Яке правило для агента випливає з цього запису?</legend>
+        <label><input type="radio" name="t5q1"> Агент іде, коли простояв на зупинці понад 10 хвилин</label>
+        <label><input type="radio" name="t5q1"> Агент, якому близько до роботи, нетерплячий і йде раніше за інших</label>
+        <label><input type="radio" name="t5q1"> Усі агенти вирішують за табло, бо так робить людина, з якою говорили</label>
+        <label><input type="radio" name="t5q1" data-ok> Якщо на табло понад 10 хвилин, агент іде, зовсім не чекаючи</label>
+        <p class="why" hidden>Жінка не чекає десяти хвилин: вона дивиться на табло і, якщо там понад десять, іде одразу. Тож умова правила – число на табло, а не час, який агент уже простояв. Що їй близько до роботи – причина, чому їй вигідно йти, а «нетерплячий» – уже ваше тлумачення. А скільки людей вирішують за табло, одна розмова не скаже: це покажуть анкета, підрахунок і калібрування.</p></fieldset>
+      <fieldset class="q"><legend>Людина на зупинці вислухала вступ і відмовилася говорити. Що робити?</legend>
+        <label><input type="radio" name="t5q2"> Спитати, чому вона не хоче: це теж цікаві дані</label>
+        <label><input type="radio" name="t5q2" data-ok> Подякувати й підійти до іншої людини</label>
+        <label><input type="radio" name="t5q2"> Сказати, що це забере лише хвилину, і поставити перше запитання</label>
+        <label><input type="radio" name="t5q2"> Постояти поруч: може, за кілька хвилин вона передумає</label>
+        <p class="why" hidden>Відмова – нормальна відповідь, і вмовляти не треба. «Лише хвилина» і запитання одразу після відмови – це вмовляння, а людина, яку вмовили, відповідає абияк. Запитання «чому ви не хочете» – той самий тиск: людина мусить виправдовуватися, хоча вже сказала «ні». А якщо стояти поруч, вона відчуває, що на неї чекають.</p></fieldset>
+      <fieldset class="q"><legend>Команда зібрала анкету лише на зупинці, серед тих, хто чекав тролейбус. Якою вийде терплячість агентів, якщо взяти хвилини з цієї анкети?</legend>
+        <label><input type="radio" name="t5q3"> Меншою, ніж у людей насправді: на зупинці всі вже втомилися чекати</label>
+        <label><input type="radio" name="t5q3"> Такою самою, якщо опитати досить багато людей</label>
+        <label><input type="radio" name="t5q3" data-ok> Більшою, ніж у людей насправді</label>
+        <label><input type="radio" name="t5q3"> Такою самою, бо анкета анонімна і люди відповідають чесно</label>
+        <p class="why" hidden>На зупинці ви застаєте тих, хто ще чекає, а хто здається швидко, той уже пішов. Тож серед опитаних більше терплячих, і хвилини вийдуть більшими, ніж є. Втома не змінює того, кого ви застали. Більше людей не допоможе: ви лише збільшите ту саму перекошену вибірку. А анонімність робить відповіді чеснішими, але не повертає тих, хто пішов.</p></fieldset>
+    </div></section>
+    <section data-tab="Перевірте себе">
+    <details class="check"><summary>Чому розмову записують дослівно, а не одразу висновком?</summary>
+      <p>Слова людини – це дані, а висновок – ваше тлумачення. Пізніше команда може тлумачити інакше, а без дослівного запису перевірити вже нічого не можна. До того ж у дослівному записі лишаються умови («якби всі стояли»), з яких роблять правило.</p>
+    </details>
+    <details class="check"><summary>Що дає розмова моделі і чого вона не дає?</summary>
+      <p>Розмова дає правило: за яких умов людина йде. Скільки людей так роблять і наскільки сильно це діє, вона не скаже: для цього потрібні анкета, підрахунок і калібрування.</p>
+    </details>
+    <details class="check"><summary>Перепишіть для розмови запитання: «Вас дратує, коли тролейбус запізнюється, так?»</summary>
+      <p>Наприклад: «Пригадайте, коли ви востаннє довго чекали тролейбус. Як це було? Що ви тоді робили?» Початкове запитання закрите, питає про почуття взагалі і вже підказує відповідь: «дратує», «так?». Нове питає про конкретний останній раз і не каже людині, що вона мала відчувати.</p>
+    </details>
+    </section>
+    <section data-tab="Обговоріть із ШІ">
+    <ul class="discuss"><li>Згадайте зупинку у вашому місті, з якої ви їздите. Де, крім самої зупинки, знайти людей, які з неї пішли пішки, не дочекавшись тролейбуса? Кого ви легко пропустите?</li></ul>
+    <div class="prompt"><p>Я готую розмови з людьми для навчальної агентної моделі зупинки тролейбуса у своєму місті. Спершу спитай мене, де, крім самої зупинки, я знайду людей, які пішли з неї пішки, і кого я легко пропущу. Потім попроси мене написати п'ять-шість запитань для такого рішення агента: [рішення, наприклад: коли людина перестає чекати тролейбус і йде пішки]. Не пиши план за мене. Перевір кожне запитання: чи можна відповісти одним словом, чи немає підказки, чи воно про те, що вже було. Потім зіграй людину для тренування: відповідай коротко, доки я не попрошу розповісти докладніше. Твої відповіді я не використовуватиму як дані. Після розмови спитай, яке правило я з неї виведу.</p><button type="button" class="copy">Скопіювати запит</button></div>
+    <p class="note">Асистент відповідає як середній автор текстів, на яких його вчили, а не як люди з вашого міста. Тренуйтеся з ним, а дані збирайте в людей.</p>
+    </section>
+    </div>
+
+    <p class="src">Богдан, О. (2015). <i>Що варто знати про соціологію та соціальні дослідження? Посібник-довідник для громадських активістів та всіх зацікавлених</i>. Дух і Літера. <a href="https://ekmair.ukma.edu.ua/handle/123456789/7700" target="_blank" rel="noopener">https://ekmair.ukma.edu.ua/handle/123456789/7700</a> (види інтерв'ю і план розмови, с. 78–81; «Як умовити бути щирими…» і «Як уникнути типових помилок глибинного інтерв'ювання?», с. 230–237)</p>
+    <p class="src">Ghorbani, A., Dijkema, G., &amp; Schrauwen, N. (2015). Structuring qualitative data for agent-based modelling. <i>Journal of Artificial Societies and Social Simulation, 18</i>(1), Article 2. <a href="https://doi.org/10.18564/jasss.2573" target="_blank" rel="noopener">https://doi.org/10.18564/jasss.2573</a> (як записи польового дослідження перетворюють на агентну модель)</p>
+    </div>
+  </details>
+
+  <!-- ===================== 6 ===================== -->
+  <details class="lesson" id="t6"><summary><span class="num">Крок 6 · 12 хвилин</span><h2>Чистка 1: навести лад у таблиці</h2><p class="goal">Наприкінці у вас буде охайна копія таблиці відповідей і журнал змін.</p></summary>
+    <div class="lesson-body">
+
+    <p>Відкрийте файл <a href="assets/data/zupynka_syri_vidpovidi.xlsx" download>zupynka_syri_vidpovidi.xlsx</a>: так виглядають 20 відповідей на навчальну анкету, які Google Форми поклали в таблицю. У стовпці хвилин записано «10 хв», «пів години», «довго», «5-7» і «12.5». Хтось замість віку написав рік народження, хтось не написав нічого. Одна відповідь прийшла двічі, а найперший рядок – перевірка форми, яку команда зробила напередодні ввечері. Таблиця не знає, що «пів години» – це 30: формула пропустить цю клітинку, і модель отримає числа, пораховані не з усіх людей. Ніхто цього не помітить.</p>
+    <p>Чистка – не прикрашання. Ви нічого не вигадуєте і не викидаєте того, що не сподобалося. Ви приводите записи до одного вигляду і пишете, що змінили. Правило перше: оригінал не чіпають. Сирі відповіді лишаються як прийшли, а працюють на копії. Правило друге: в одному стовпці один формат. Хвилини – лише числа; хто не йшов – однакові слова «такого не було»; чого не знаємо – слово «немає». Порожню клітинку не відрізнити від забутої: чи людина не відповіла, чи ви не переписали? Правило третє: кожна зміна йде в журнал змін, тобто окремий аркуш, де записано номер відповіді, стовпець, що було, що стало і чому. Ці правила не вигадано для курсу: їх радять <a href="https://doi.org/10.1080/00031305.2017.1375989" target="_blank" rel="noopener">Карл Броман і Кара Ву</a> у статті про те, як тримати дані в таблицях.</p>
+    <p>Дублі шукають за часом і відповідями. Якщо два рядки збігаються в усьому і надіслані з різницею в кілька секунд, людина двічі натиснула кнопку надсилання. Пробні рядки команди видно за часом, раніше від початку опитування, і за словами на зразок «перевірка». Обидва вилучають, записавши в журнал. Число «7,5» з комою чіпати не треба: в українських налаштуваннях таблиць дробову частину відділяють саме комою, а «12.5» з крапкою таблиця може прочитати як текст або навіть як дату, 12 травня. А рядок, який просто здається дивним, на цьому кроці не чіпають: це робота кроку 7.</p>
+    <p class="rule">Оригінал не чіпають; на копії в кожному стовпці один формат, а кожна зміна записана в журнал.</p>
+
+    <h3>Як це зробити</h3>
+    <ol>
+      <li>Зробіть копію файлу з відповідями і назвіть її з датою, наприклад «Зупинка_чиста_2026-12-15». Оригінал більше не відкривайте для змін. У копії клацніть правою кнопкою на вкладці аркуша з відповідями, створіть копію аркуша і назвіть її «Чиста копія»: далі працюйте лише в ній, а аркуш сирих відповідей тільки читайте.</li>
+      <li>Ліворуч додайте стовпець «№» і пронумеруйте відповіді: 1, 2, 3… Номери не зміняться, навіть коли ви вилучите рядки.</li>
+      <li>Додайте аркуш «Журнал змін» зі стовпцями: дата, хто змінив, № відповіді, стовпець, було, стало, чому.</li>
+      <li>Ідіть стовпцем за стовпцем. У хвилинах лишіть тільки числа: «10 хв» → 10, «пів години» → 30, проміжок «5-7» → 6, тобто середина, «12.5» → 12,5. Те, чого не перекласти в число, як-от «довго», замініть на «немає». Рік народження у стовпці віку перетворіть на вік (2026 мінус рік) і запишіть у журнал, що вік приблизний.</li>
+      <li>Знайдіть дублі й пробні рядки команди і вилучіть їх: клацніть правою кнопкою на номері рядка ліворуч і оберіть видалення рядка.</li>
+      <li>Порожні клітинки заповніть словом «немає».</li>
+      <li>Кожну зміну одразу запишіть у журнал.</li>
+    </ol>
+
+    <figure class="sketch" aria-label="Малюнок: файл з трьома аркушами – сирі відповіді, чиста копія і журнал змін; відкрито журнал змін.">
+      <div class="scroll">
+      <table class="sheet">
+        <thead><tr><th>Дата</th><th>Хто</th><th>№</th><th>Стовпець</th><th>Було</th><th>Стало</th><th>Чому</th></tr></thead>
+        <tbody>
+          <tr><td>2026-12-15</td><td>Тарас</td><td class="val">5</td><td>Хвилини</td><td>пів години</td><td class="val">30</td><td>число, записане словами</td></tr>
+          <tr><td>2026-12-15</td><td>Тарас</td><td class="val">11</td><td>увесь рядок</td><td></td><td>вилучено</td><td>дубль відповіді 10, через 6 секунд</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <div class="sheet-tabs"><span>Сирі відповіді (лише читати)</span><span>Чиста копія</span><span class="on">Журнал змін</span></div>
+      <figcaption>Один файл, три аркуші. Сирі відповіді лише читають, працюють у чистій копії, а кожну зміну записують у журнал. Дату пишуть як рік-місяць-день: так її однаково прочитають усі програми.</figcaption>
+    </figure>
+
+    <p>Якщо ви помилилися під час чистки, нічого страшного: оригінал недоторканий. Відкрийте його і за журналом повторіть зміни, крім помилкової. Готову копію з журналом можна звірити з файлом <a href="assets/data/zupynka_ochyshcheni_vidpovidi.xlsx" download>zupynka_ochyshcheni_vidpovidi.xlsx</a>.</p>
+
+    <figure class="sim tbl" id="sim-tidy">
+      <p class="sim-task"><b>Вправа.</b> У цій таблиці десять записів треба привести до ладу саме на цьому кроці. Знайдіть їх: вада може бути в клітинці стовпця «Хвилини» чи «Вік» або в цілому рядку – тоді натисніть номер рядка. Якщо вада там, де ви натиснули, оберіть, що записати в чистій копії.</p>
+      <div class="scroll">
+<!-- raw-table -->
+<table class="raw">
+<thead><tr><th>№</th><th>Хвилини</th><th>Вік</th><th>Шкала</th><th>Що зробили</th><th>Чому</th></tr></thead>
+<tbody>
+<tr data-n="1" data-time="13.12.2026 21:47:12" data-job="Навчаюся"><td class="val">1</td><td class="val" data-k="min">10</td><td class="val" data-k="age">20</td><td class="ans" data-k="abc">3 3 3</td><td data-k="did" data-v="Пішов (пішла) пішки">пішки</td><td class="why" data-k="why">перевірка форми</td></tr>
+<tr data-n="2" data-time="14.12.2026 8:02:11" data-job="Навчаюся"><td class="val">2</td><td class="val" data-k="min">10 хв</td><td class="val" data-k="age">19</td><td class="ans" data-k="abc">4 4 5</td><td data-k="did" data-v="Пішов (пішла) пішки">пішки</td><td class="why" data-k="why">Запізнювався на пару</td></tr>
+<tr data-n="3" data-time="14.12.2026 8:05:40" data-job="Працюю"><td class="val">3</td><td class="val" data-k="min">такого не було</td><td class="val" data-k="age">34</td><td class="ans" data-k="abc">2 2 1</td><td data-k="did" data-v="Такого не було">такого не було</td><td class="why" data-k="why"></td></tr>
+<tr data-n="4" data-time="14.12.2026 8:07:03" data-job="Навчаюся і працюю"><td class="val">4</td><td class="val" data-k="min">5</td><td class="val" data-k="age">2004</td><td class="ans" data-k="abc">5 4 5</td><td data-k="did" data-v="Пішов (пішла) пішки">пішки</td><td class="why" data-k="why">До роботи дві зупинки</td></tr>
+<tr data-n="5" data-time="14.12.2026 8:11:52" data-job="Працюю"><td class="val">5</td><td class="val" data-k="min">пів години</td><td class="val" data-k="age">45</td><td class="ans" data-k="abc">2 3 2</td><td data-k="did" data-v="Поїхав (поїхала) маршруткою чи автобусом">маршрутка, автобус</td><td class="why" data-k="why">Спізнювалася, а тролейбуса все не було</td></tr>
+<tr data-n="6" data-time="14.12.2026 8:12:30" data-job="Навчаюся"><td class="val">6</td><td class="val" data-k="min">7,5</td><td class="val" data-k="age">20</td><td class="ans" data-k="abc">4 5 4</td><td data-k="did" data-v="Пішов (пішла) пішки">пішки</td><td class="why" data-k="why">Побачив, що всі пішли</td></tr>
+<tr data-n="7" data-time="14.12.2026 8:15:18" data-job="Працюю"><td class="val">7</td><td class="val" data-k="min">15</td><td class="val" data-k="age">52</td><td class="ans" data-k="abc">3 2 3</td><td data-k="did" data-v="Такого не було">такого не було</td><td class="why" data-k="why">Пішов, бо тролейбуса довго не було</td></tr>
+<tr data-n="8" data-time="14.12.2026 8:18:44" data-job="Навчаюся"><td class="val">8</td><td class="val" data-k="min">довго</td><td class="val" data-k="age">18</td><td class="ans" data-k="abc">4 4 4</td><td data-k="did" data-v="Пішов (пішла) пішки">пішки</td><td class="why" data-k="why">набридло</td></tr>
+<tr data-n="9" data-time="14.12.2026 8:21:09" data-job="Працюю"><td class="val">9</td><td class="val" data-k="min">5-7</td><td class="val" data-k="age">27</td><td class="ans" data-k="abc">3 2 3</td><td data-k="did" data-v="Викликав (викликала) таксі">таксі</td><td class="why" data-k="why">Поспішав на співбесіду</td></tr>
+<tr data-n="10" data-time="14.12.2026 8:24:57" data-job="Інше"><td class="val">10</td><td class="val" data-k="min">такого не було</td><td class="val" data-k="age">63</td><td class="ans" data-k="abc">1 2 2</td><td data-k="did" data-v="Такого не було">такого не було</td><td class="why" data-k="why"></td></tr>
+<tr data-n="11" data-time="14.12.2026 8:25:03" data-job="Інше"><td class="val">11</td><td class="val" data-k="min">такого не було</td><td class="val" data-k="age">63</td><td class="ans" data-k="abc">1 2 2</td><td data-k="did" data-v="Такого не було">такого не було</td><td class="why" data-k="why"></td></tr>
+<tr data-n="12" data-time="14.12.2026 8:30:26" data-job="Навчаюся"><td class="val">12</td><td class="val" data-k="min">12.5</td><td class="val" data-k="age">21</td><td class="ans" data-k="abc">5 4 4</td><td data-k="did" data-v="Пішов (пішла) пішки">пішки</td><td class="why" data-k="why">Подумав, що пішки швидше</td></tr>
+<tr data-n="13" data-time="14.12.2026 8:33:15" data-job="Працюю"><td class="val">13</td><td class="val" data-k="min">8</td><td class="val" data-k="age">38</td><td class="ans" data-k="abc">3 3 4</td><td data-k="did" data-v="Поїхав (поїхала) маршруткою чи автобусом">маршрутка, автобус</td><td class="why" data-k="why">Підійшла маршрутка</td></tr>
+<tr data-n="14" data-time="14.12.2026 8:40:02" data-job="Навчаюся"><td class="val">14</td><td class="val" data-k="min">300</td><td class="val" data-k="age">19</td><td class="ans" data-k="abc">4 5 5</td><td data-k="did" data-v="Пішов (пішла) пішки">пішки</td><td class="why" data-k="why">Не захотів чекати</td></tr>
+<tr data-n="15" data-time="15.12.2026 17:05:48" data-job="Інше"><td class="val">15</td><td class="val" data-k="min">50</td><td class="val" data-k="age">71</td><td class="ans" data-k="abc">1 1 1</td><td data-k="did" data-v="Поїхав (поїхала) маршруткою чи автобусом">маршрутка, автобус</td><td class="why" data-k="why">Мені важко ходити, тому чекаю довго. Того дня тролейбус зламався, і я поїхала маршруткою</td></tr>
+<tr data-n="16" data-time="15.12.2026 17:09:33" data-job="Навчаюся і працюю"><td class="val">16</td><td class="val" data-k="min">20</td><td class="val" data-k="age">24</td><td class="ans" data-k="abc">4 3 4</td><td data-k="did" data-v="Пішов (пішла) пішки">пішки</td><td class="why" data-k="why">Було тепло, вирішила прогулятися</td></tr>
+<tr data-n="17" data-time="15.12.2026 17:12:10" data-job="Навчаюся"><td class="val">17</td><td class="val" data-k="min">3</td><td class="val" data-k="age">20</td><td class="ans" data-k="abc">5 5 5</td><td data-k="did" data-v="Викликав (викликала) таксі">таксі</td><td class="why" data-k="why">ааа</td></tr>
+<tr data-n="18" data-time="15.12.2026 17:15:41" data-job="Працюю"><td class="val">18</td><td class="val" data-k="min">10</td><td class="val" data-k="age">33</td><td class="ans" data-k="abc">3 4 3</td><td data-k="did" data-v="Пішов (пішла) пішки">пішки</td><td class="why" data-k="why">Додому недалеко</td></tr>
+<tr data-n="19" data-time="15.12.2026 17:20:06" data-job="Навчаюся"><td class="val">19</td><td class="val" data-k="min">6</td><td class="val" data-k="age"></td><td class="ans" data-k="abc">4 4 3</td><td data-k="did" data-v="Пішов (пішла) пішки">пішки</td><td class="why" data-k="why">Замерзла</td></tr>
+<tr data-n="20" data-time="15.12.2026 17:24:55" data-job="Працюю"><td class="val">20</td><td class="val" data-k="min">не було жодного разу</td><td class="val" data-k="age">41</td><td class="ans" data-k="abc">2 1 2</td><td data-k="did" data-v="Такого не було">такого не було</td><td class="why" data-k="why">Я завжди чекаю</td></tr>
+</tbody>
+</table>
+<!-- /raw-table -->
+      </div>
+      <div class="fixbox" hidden aria-live="polite"></div>
+      <div class="sim-controls"><output aria-live="polite"></output><button type="button" class="tip">Підказка</button><button type="button" class="again">Спочатку</button></div>
+      <p class="sim-out" aria-live="polite"></p>
+      <figcaption>20 сирих відповідей навчальної анкети; ширшу таблицю можна гортати вбік. «Шкала» – три відповіді від 1 («зовсім не про мене») до 5 («точно про мене») на твердження з кроку 4: А «Відстань у дві-три зупинки я зазвичай проходжу пішки», Б «Я охоче ходжу містом пішки», В «Пішки я ходжу майже щодня».</figcaption>
+    </figure>
+
+    <div class="practice">
+    <section data-tab="Пройдіть тест"><div class="quiz">
+      <fieldset class="q"><legend>У стовпці хвилин хтось написав «1,5 години». Що записати в цю клітинку чистої копії?</legend>
+        <label><input type="radio" name="t6q1"> 1,5</label>
+        <label><input type="radio" name="t6q1" data-ok> 90</label>
+        <label><input type="radio" name="t6q1"> 15</label>
+        <label><input type="radio" name="t6q1"> немає</label>
+        <p class="why" hidden>Стовпець – у хвилинах, а півтори години – це 90 хвилин; зміну записують у журнал. 1,5 модель прочитала б як півтори хвилини. 15 виходить, якщо прибрати кому разом зі словом, але це вже інше число. «Немає» пишуть, коли числа отримати не можна, а тут його легко обчислити. Чи не завелике це число, вирішують на кроці 7.</p></fieldset>
+      <fieldset class="q"><legend>Навіщо писати «немає» замість того, щоб лишити клітинку порожньою?</legend>
+        <label><input type="radio" name="t6q2"> Щоб формули рахували цю клітинку як нуль</label>
+        <label><input type="radio" name="t6q2"> Щоб таблиця виглядала охайніше для читача</label>
+        <label><input type="radio" name="t6q2"> Щоб потім знайти ці клітинки й заповнити їх середнім за стовпцем</label>
+        <label><input type="radio" name="t6q2" data-ok> Щоб було видно: відповіді немає, її не забули переписати</label>
+        <p class="why" hidden>Порожня клітинка нічого не каже про те, чому вона порожня. Слово «немає» формули пропускають, а не рахують як нуль, тож середнє не зіпсується. Охайність тут ні до чого: «немає» – це запис про відповідь. А середнє за стовпцем – вигадка про цю людину: відповіді за людей не дописують.</p></fieldset>
+      <fieldset class="q"><legend>Дві відповіді надіслано з різницею 6 секунд. В одній вік 19, хвилини 8, «пішов пішки»; в іншій вік 23, хвилини 15, «поїхав маршруткою». Що з ними зробити?</legend>
+        <label><input type="radio" name="t6q3"> Це дубль: другу відповідь вилучити і записати в журнал</label>
+        <label><input type="radio" name="t6q3"> Вилучити обидві як підозрілі: так швидко не відповідають</label>
+        <label><input type="radio" name="t6q3" data-ok> Залишити обидві: це дві різні людини</label>
+        <label><input type="radio" name="t6q3"> Вилучити обидві: це пробні рядки команди</label>
+        <p class="why" hidden>Дубль – це два рядки, які збігаються в усьому. Тут різні вік, хвилини і дія, тож це дві людини, які, мабуть, заповнювали форму поруч: шість секунд – це різниця між натисканнями «Надіслати», а не час заповнення. Вилучати відповідь лише тому, що вона здається підозрілою, на цьому кроці не можна. Пробні рядки видно за часом до початку опитування і за словами на зразок «перевірка», а тут нічого такого немає.</p></fieldset>
+    </div></section>
+    <section data-tab="Перевірте себе">
+    <details class="check"><summary>Чому чистять копію, а не оригінал?</summary>
+      <p>Бо будь-яке рішення може виявитися помилковим. Поки оригінал цілий, кожну зміну можна перевірити й переробити за журналом. Виправлений оригінал назад не повернеш.</p>
+    </details>
+    <details class="check"><summary>У відповіді № 12 хвилини «12.5» ви замінили на «12,5». Запишіть цю зміну рядком журналу змін.</summary>
+      <p>Наприклад: 2026-12-15 · Оксана · 12 · Хвилини · 12.5 · 12,5 · крапку замінено комою, бо з крапкою таблиця читає число як текст або дату. Потрібні всі сім стовпців журналу: дата, хто змінив, № відповіді, стовпець, було, стало, чому. За таким рядком інша людина повторить зміну на оригіналі.</p>
+    </details>
+    </section>
+    <section data-tab="Обговоріть із ШІ">
+    <ul class="discuss"><li>Яку ваду таблиці найважче помітити оком? Як її шукати, коли рядків не 20, а 200?</li></ul>
+    <div class="prompt"><p>Я вчуся чистити таблицю відповідей анкети для агентної моделі. Поки що беру навчальний файл zupynka_syri_vidpovidi.xlsx, а на школі вставлю таблицю своєї команди. Ось назви стовпців і кілька рядків без імен: [вставте]. Спершу спитай мене, яку ваду в цих рядках найважче помітити оком і як її шукати, коли рядків не 20, а 200. Не виправляй таблицю за мене. Потім покажи, у яких стовпцях записи мають різний вигляд, і про кожен такий стовпець спитай, що я з ним зроблю і що запишу в журнал змін. Якщо я хочу вилучити рядок, спитай чому.</p><button type="button" class="copy">Скопіювати запит</button></div>
+    <p class="note">Не надсилайте асистентові таблиць з іменами, телефонами чи іншими особистими даними.</p>
+    </section>
+    </div>
+
+    <p class="src">Broman, K. W., &amp; Woo, K. H. (2018). Data organization in spreadsheets. <i>The American Statistician, 72</i>(1), 2–10. <a href="https://doi.org/10.1080/00031305.2017.1375989" target="_blank" rel="noopener">https://doi.org/10.1080/00031305.2017.1375989</a> (будьте послідовні, не лишайте клітинок порожніми, одне значення в клітинці, дати як рік-місяць-день, робіть резервні копії)</p>
+    </div>
+  </details>
+
+  <!-- ===================== 7 ===================== -->
+  <details class="lesson" id="t7"><summary><span class="num">Крок 7 · 12 хвилин</span><h2>Чистка 2: сумнівні відповіді</h2><p class="goal">Наприкінці у вас буде рішення щодо кожного сумнівного рядка і причина в журналі змін.</p></summary>
+    <div class="lesson-body">
+
+    <p>Тепер таблиця охайна, але деяким відповідям важко вірити. <a href="https://doi.org/10.1371/journal.pmed.0020267" target="_blank" rel="noopener">Ян Ван ден Брук з колегами</a> описують таку чистку як три дії: знайти підозріле, з'ясувати, що за ним стоїть, і вирішити, що з ним робити. Сумнівні відповіді бувають трьох видів. Неможливі: оцінка 7 на шкалі від 1 до 5. Суперечливі: людина пише, що їздить тролейбусом щодня, а в іншому запитанні – що тролейбусом не користується. Однакові: в усіх запитаннях обрано перший варіант, а в «Чому» написано «йцук».</p>
+    <p>Для кожного сумнівного рядка є чотири рішення. Залишити, якщо відповідь незвична, але можлива. Спитати ще раз, якщо людину можна знайти: наприклад, розмову вів ваш колега, і людина сама залишила контакт. В анонімній анкеті так не вийде. Позначити: рядок лишити, а одну клітинку прибрати або взяти під сумнів. Вилучити рядок, якщо ознак кілька і рядок не описує жодної справжньої людини. Рішення і причину записують у журнал змін.</p>
+
+    <figure class="sim" id="sim-decide">
+      <p class="sim-task"><b>Вправа.</b> Перед вами чотири сумнівні відповіді з навчальної таблиці. Для кожної оберіть, що з нею зробити; спитати людину ще раз не вийде, бо анкета анонімна. Після кожного вибору числа в рядку «З вашими рішеннями» перераховуються, а наприкінці ви побачите, що вирішила команда.</p>
+      <ol class="decide">
+        <li data-n="7" data-best="mark"><p class="row"><b>№&nbsp;7.</b> 52 роки, працює. Чекав 15 хвилин, але в «Що зробили» обрав «Такого не було». Шкала 3, 2, 3. «Пішов, бо тролейбуса довго не було».</p>
+          <ul class="choices"><li data-k="drop">Вилучити рядок</li><li data-k="keep">Залишити як є</li><li data-k="mark">Позначити: хвилини лишити, у «Що зробили» – «немає»</li></ul>
+          <div class="fans"><p data-for="drop">Ні. Разом із суперечністю зникне і чесна відповідь про 15 хвилин, яку підтверджує «Чому».</p><p data-for="keep">Ні. Суперечність лишиться в таблиці, і хтось потім порахує цю людину серед тих, хто ніколи не йде.</p><p data-for="mark">Так. Хвилини і «Чому» кажуть одне, а клацнути не той варіант легко. Хвилини лишаємо, а що людина зробила, невідомо: «немає». Вилучати весь рядок не треба: одна суперечність – не ознака неуважності.</p></div></li>
+        <li data-n="15" data-best="keep"><p class="row"><b>№&nbsp;15.</b> 71 рік. Чекала 50 хвилин, поїхала маршруткою. Шкала 1, 1, 1. «Мені важко ходити, тому чекаю довго. Того дня тролейбус зламався, і я поїхала маршруткою».</p>
+          <ul class="choices"><li data-k="mark">Позначити: шкалу не брати</li><li data-k="keep">Залишити</li><li data-k="drop">Вилучити рядок</li></ul>
+          <div class="fans"><p data-for="mark">Ні. Шкала тут чесна: людині важко ходити, тож три одиниці – правдива відповідь. Без неї середня звичка буде вищою, ніж насправді.</p><p data-for="keep">Так. Відповіді незвичні, але узгоджені між собою, і людина їх пояснила. Однакові одиниці тут не ознака неуважності: їй справді важко ходити. Такі люди є на зупинці.</p><p data-for="drop">Ні. Модель втратить людину, яка чекає найдовше, і середнє хвилин упаде.</p></div></li>
+        <li data-n="14" data-best="num"><p class="row"><b>№&nbsp;14.</b> 19 років, навчається. Чекав 300 хвилин, пішов пішки. Шкала 4, 5, 5. «Не захотів чекати».</p>
+          <ul class="choices"><li data-k="keep">Залишити як є</li><li data-k="thirty">Замінити на 30</li><li data-k="drop">Вилучити рядок</li><li data-k="num">Прибрати лише число</li></ul>
+          <div class="fans"><p data-for="keep">Ні. П'ять годин на зупинці не буває. Одне таке число тягне середнє вгору більш ніж удвічі.</p><p data-for="thirty">Ні. 30 – лише здогад: людина могла мати на увазі і 3, і 30 хвилин, а спитати її не вийде. Неможливе число не лишають, але й не вгадують.</p><p data-for="drop">Ні. Решта відповідей цієї людини звичайні; разом із числом пропали б і вони.</p><p data-for="num">Так. Число неможливе, а спитати людину ще раз не вийде, тож замість 300 пишемо «немає». Замінити на 30 було б здогадом. Решта відповідей звичайні, і їх лишаємо.</p></div></li>
+        <li data-n="17" data-best="drop"><p class="row"><b>№&nbsp;17.</b> 20 років, навчається. Чекав 3 хвилини, викликав таксі. Шкала 5, 5, 5. «ааа».</p>
+          <ul class="choices"><li data-k="drop">Вилучити рядок</li><li data-k="mark">Позначити: шкалу не брати</li><li data-k="keep">Залишити</li></ul>
+          <div class="fans"><p data-for="drop">Так. Дві ознаки разом, однакова шкала і безглуздий текст: людина відповідала навмання. Якщо прибрати лише шкалу, лишаться 3 хвилини, яким теж не можна вірити. Рядок вилучаємо і пишемо причину в журнал.</p><p data-for="mark">Ні. Шкалу ви прибрали, але 3 хвилини лишилися, хоча людина, схоже, клацала навмання.</p><p data-for="keep">Ні. Ознак неуважності дві: однакова шкала і безглуздий текст. Таким хвилинам теж важко вірити.</p></div></li>
+      </ol>
+      <div class="scroll" aria-live="polite">
+      <table class="res">
+        <thead><tr><th></th><th>рядків</th><th>не йдуть ніколи</th><th>медіана, хв</th><th>середнє, хв</th></tr></thead>
+        <tbody>
+          <tr class="as-is"><th>Як є</th><td data-r0="rows">18</td><td data-r0="never">18&nbsp;%</td><td data-r0="median">10</td><td data-r0="mean">34,5</td></tr>
+          <tr><th>З вашими рішеннями</th><td data-r="rows">18</td><td data-r="never">18&nbsp;%</td><td data-r="median">10</td><td data-r="mean">34,5</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p class="sim-out" aria-live="polite"></p>
+      <figcaption>Чотири сумнівні відповіді з навчальної таблиці після кроку 6, у якій 18 рядків, і числа, пораховані з цієї таблиці. Відповіді нікуди не надсилаються.</figcaption>
+    </figure>
+
+    <p>Головна небезпека, яку ви бачили у вправі, – вилучити незвичне разом з неможливим. Згадайте жінку 71 року з відповіді № 15. Вона чекала 50 хвилин, а на всі три твердження про ходіння відповіла «1». Відповіді однакові, як у неуважної людини, але вона пояснила: «Мені важко ходити, тому чекаю довго». Це справжня людина, і на зупинці такі є. Якщо її вилучити, модель знатиме лише тих, кому легко піти пішки.</p>
+    <p>Згадайте три твердження про звичку ходити пішки з кроку 4: А «Відстань у дві-три зупинки я зазвичай проходжу пішки», Б «Я охоче ходжу містом пішки», В «Пішки я ходжу майже щодня». Кожне людина оцінила від 1 до 5. Вони мають іти разом: хто охоче ходить містом пішки, той зазвичай і дві-три зупинки проходить. Перевіряють це кореляцією. Кореляція – число від −1 до 1, яке показує, наскільки два стовпці змінюються разом. Близько 1 – у кого більше в одному стовпці, у того здебільшого більше й у другому; близько 0 – зв'язку немає. У навчальній таблиці після чистки кореляція А і Б – 0,78, А і В – 0,87, Б і В – 0,78. Усі три близькі до 1: твердження йдуть разом, і їхнє середнє можна вважати одним числом. Якби одне твердження мало з іншими кореляції близько нуля, воно вимірювало б щось інше, і в середнє його не брали б. Поганим воно від цього не стає: його лишають у таблиці й розглядають окремо.</p>
+    <p>Чистка змінює числа, які підуть у модель. Після обох кроків лишається 17 відповідей. Про хвилини відповіли 15 людей: троє написали «такого не було», решта 12 чекали від 5 до 50 хвилин. З цих дванадцяти чисел рахують два. Середнє – сума, поділена на кількість: 15 хвилин. Медіана – число посередині, коли відповіді вишикувано від найменшої до найбільшої: 10 хвилин. Подивіться, що робить із ними рішення про один-єдиний рядок.</p>
+    <figure class="sketch" aria-label="Малюнок: таблиця, як рішення про один рядок змінює середнє і медіану.">
+      <div class="scroll">
+      <table class="sheet">
+        <thead><tr><th>Рішення</th><th>Середнє, хв</th><th>Медіана, хв</th></tr></thead>
+        <tbody>
+          <tr><td>Як вирішила команда</td><td class="val">15</td><td class="val">10</td></tr>
+          <tr><td>Лишити 300 хвилин у відповіді № 14</td><td class="val">37</td><td class="val">10</td></tr>
+          <tr><td>Вилучити жінку, яка чекала 50 хвилин (№ 15)</td><td class="val">12</td><td class="val">10</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <figcaption>Одне неможливе число збільшує середнє більш ніж удвічі, а медіана лишається на місці. Тому в результатах пишуть обидва числа.</figcaption>
+    </figure>
+    <p class="rule">Незвичне – не те саме, що неможливе: вилучають лише те, що не описує жодної справжньої людини, і пишуть чому.</p>
+
+    <h3>Як це зробити</h3>
+    <ol>
+      <li>Знайдіть найменше й найбільше значення в кожному числовому стовпці. Для хвилин напишіть у вільній клітинці праворуч від таблиці <code>=MIN(E:E)</code>, а в сусідній <code>=MAX(E:E)</code>; так само для віку (стовпець C). Неможливе число, як-от 300 хвилин, одразу видно.</li>
+      <li>Шукайте суперечності між запитаннями: хвилини є, а в «Що зробили» стоїть «Такого не було».</li>
+      <li>Шукайте рядки з однаковими відповідями шкали і перевірте, чи є там друга ознака неуважності: безглуздий текст, неможливе число.</li>
+      <li>Для кожного сумнівного рядка оберіть рішення: залишити, спитати ще раз, позначити чи вилучити.</li>
+      <li>Запишіть рішення і причину в журнал змін.</li>
+      <li>Порахуйте кореляції трьох тверджень, для кожної пари окремо: у вільній клітинці напишіть <code>=CORREL(G2:G18; H2:H18)</code>, потім так само для G і I, H і I. G, H та I – стовпці тверджень А, Б і В у чистій копії.</li>
+      <li>Порахуйте результати двічі: з вашими рішеннями і без них. Якщо числа сильно різняться, напишіть про це поруч із числами.</li>
+    </ol>
+
+    <figure class="sketch" aria-label="Малюнок: аркуш рішень щодо сумнівних рядків і клітинка з формулою кореляції.">
+      <div class="scroll">
+      <table class="sheet">
+        <thead><tr><th>№</th><th>Що не так</th><th>Рішення</th><th>Чому</th></tr></thead>
+        <tbody>
+          <tr><td class="val">14</td><td>300 хвилин</td><td>прибрати число</td><td>п'ять годин на зупинці не буває; спитати нікого</td></tr>
+          <tr><td class="val">15</td><td>шкала 1, 1, 1</td><td>залишити</td><td>людина пояснила: їй важко ходити</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <div class="scroll" style="margin-top:12px">
+      <table class="sheet">
+        <thead><tr><th>Клітинка, поки пишете</th><th>Та сама клітинка після Enter</th></tr></thead>
+        <tbody><tr><td class="cell-on">=CORREL(G2:G18; H2:H18)</td><td class="val">0,78</td></tr></tbody>
+      </table>
+      </div>
+      <figcaption>Два рядки з журналу рішень і формула кореляції. В українських налаштуваннях між частинами формули ставлять крапку з комою, в англійських – кому.</figcaption>
+    </figure>
+
+    <p>Однакові відповіді на шкалі самі по собі ще нічого не доводять. Людина може справді щодня ходити пішки й чесно поставити три п'ятірки. Неуважність видно, коли ознак кілька: однакові відповіді, безглуздий текст, неможливе число, суперечність. Кілька перевірок замість однієї радять і <a href="https://doi.org/10.1037/a0028085" target="_blank" rel="noopener">Адам Мід та Бартолом'ю Крейг</a>, які порівняли способи шукати неуважні відповіді. Тоді рядок вилучають, а причину пишуть у журнал.</p>
+
+    <div class="practice">
+    <section data-tab="Пройдіть тест"><div class="quiz">
+      <fieldset class="q"><legend>У стовпці віку однієї відповіді стоїть 190. Людину вже не знайти, а решта її відповідей звичайні. Що зробити?</legend>
+        <label><input type="radio" name="t7q1"> Записати 19: мабуть, людина випадково додала нуль</label>
+        <label><input type="radio" name="t7q1"> Вилучити рядок: неможливе число показує, що людина відповідала навмання</label>
+        <label><input type="radio" name="t7q1"> Залишити: чистка нічого не вигадує, а свій вік людина знає</label>
+        <label><input type="radio" name="t7q1" data-ok> Записати «немає» замість віку, решту відповідей лишити</label>
+        <p class="why" hidden>Вік 190 неможливий, а спитати людину ще раз не вийде, тож замість нього пишуть «немає». 19 – лише здогад: людина могла мати на увазі і 19, і 90. Одне неможливе число ще не робить людину неуважною: неуважність видно, коли ознак кілька, а решта відповідей тут звичайні. Залишити теж не можна: чистка нічого не вигадує, але й неможливого не лишає.</p></fieldset>
+      <fieldset class="q"><legend>На всі три твердження людина відповіла «3», а решта її відповідей звичайні. Що з цим рядком?</legend>
+        <label><input type="radio" name="t7q2"> Вилучити, бо однакові відповіді – ознака неуважності</label>
+        <label><input type="radio" name="t7q2" data-ok> Залишити: однієї ознаки замало, щоб відкинути людину</label>
+        <label><input type="radio" name="t7q2"> Замінити трійки середнім за іншими людьми</label>
+        <label><input type="radio" name="t7q2"> Позначити всі відповіді людини словом «немає»</label>
+        <p class="why" hidden>Середня звичка – цілком можлива відповідь. Неуважність видно, коли ознак кілька. Підставлене середнє інших людей – уже вигадка, а «немає» в усіх клітинках знищує чесну відповідь.</p></fieldset>
+      <fieldset class="q"><legend>Команда додала до анкети четверте твердження: «Ходити пішки корисно для здоров'я». Його кореляції з твердженнями А, Б і В вийшли 0,05, 0,10 і 0,08, а ті три між собою мають близько 0,8. Що зробити з четвертим твердженням?</legend>
+        <label><input type="radio" name="t7q3"> Взяти в індекс звички: що більше тверджень, то надійніше середнє</label>
+        <label><input type="radio" name="t7q3"> Прибрати його стовпець із таблиці: твердження не спрацювало</label>
+        <label><input type="radio" name="t7q3" data-ok> Лишити в таблиці окремим стовпцем, а в індекс звички не брати</label>
+        <label><input type="radio" name="t7q3"> Вилучити людей, які відповіли на нього інакше, ніж на три інші</label>
+        <p class="why" hidden>Кореляції близько нуля показують, що четверте твердження не йде разом із трьома іншими: воно вимірює не звичку, а думку про користь ходіння. Нічого поганого в цьому немає. Думка теж може знадобитися, тож стовпець лишають і розглядають окремо. В індекс його не беруть, бо середнє з двох різних речей не означає нічого. Більше тверджень робить середнє надійнішим, лише коли вони про одне. А людей за це не вилучають: вони відповіли чесно, просто на інше запитання.</p></fieldset>
+      <fieldset class="q"><legend>З рішеннями команди про сумнівні рядки середнє хвилин вийшло 15, а якби всі рядки лишили як є, – 34,5. Що написати поруч із результатами?</legend>
+        <label><input type="radio" name="t7q4" data-ok> Обидва числа і яке рішення дає цю різницю</label>
+        <label><input type="radio" name="t7q4"> Лише 15: це число після чистки, а 34,5 – з помилками</label>
+        <label><input type="radio" name="t7q4"> Середнє двох чисел, близько 25, щоб не залежати від рішень</label>
+        <label><input type="radio" name="t7q4"> Лише медіану: вона в обох випадках 10, тож рішення на неї не вплинули</label>
+        <p class="why" hidden>Обидва числа показують, наскільки результат залежить від рішень про сумнівні рядки, а назване рішення дає змогу його перевірити: тут середнє змінило одне неможливе число. Лише 15 приховає, що від одного рішення середнє змінилося більш ніж удвічі. Середнє двох чисел не описує жодної таблиці. Медіана справді не змінилася, але середнє теж іде в результати, і читач має знати, чому воно таке.</p></fieldset>
+    </div></section>
+    <section data-tab="Перевірте себе">
+    <details class="check"><summary>Чому медіана після чистки майже не змінювалася, а середнє стрибало?</summary>
+      <p>Медіана – число посередині ряду, і одне дуже велике число її не зсуває. Середнє додає всі числа, тож 300 тягне його вгору, а вилучені 50 – униз.</p>
+    </details>
+    <details class="check"><summary>Коли «спитати ще раз» можливо, а коли ні?</summary>
+      <p>Можливо, коли відомо, хто відповідав: розмову вела ваша команда, і людина сама лишила контакт. В анонімній анкеті – ні; тоді клітинку позначають або прибирають і пишуть причину.</p>
+    </details>
+    <details class="check"><summary>Вирішіть, що зробити з таким рядком, і запишіть причину для журналу змін. Чоловік, 67 років. Чекав 40 хвилин, поїхав маршруткою. Шкала 2, 1, 2. «Тролейбуси в нас ходять раз на годину».</summary>
+      <p>Залишити. 40 хвилин – довго, але можливо, і рядок узгоджений: людина мало ходить пішки, тож чекає довго, а «Чому» пояснює, чому тролейбуса так довго не було. Неможливого числа, суперечності чи безглуздого тексту тут немає, а шкала не однакова. У журнал, наприклад: «Залишено: 40 хвилин незвично, але людина пояснила, що тролейбус ходить раз на годину».</p>
+    </details>
+    </section>
+    <section data-tab="Обговоріть із ШІ">
+    <ul class="discuss"><li>Чи можна вилучати відповіді, які «псують» результат? Де межа між чисткою і підгонкою даних під бажане?</li></ul>
+    <div class="prompt"><p>Я вчуся вирішувати, що робити із сумнівними відповідями анкети для агентної моделі зупинки тролейбуса. Спершу спитай мене, чи можна вилучати відповіді, які «псують» результат, і де межа між чисткою і підгонкою даних під бажане. Потім розберімо один рядок. Поки що я беру його з навчального файлу zupynka_syri_vidpovidi.xlsx або вигадую сам, а на школі візьму з таблиці своєї команди: [опис рядка без імен]. Не вирішуй за мене. Спитай, що в ньому неможливе, що суперечливе, а що просто незвичне. Потім спитай, яке з чотирьох рішень я обираю – залишити, спитати ще раз, позначити чи вилучити – і чому. Заперечуй, якщо я вилучаю незвичне.</p><button type="button" class="copy">Скопіювати запит</button></div>
+    <p class="note">Асистент теж помиляється. Звіряйте те, що він каже, з текстом кроку і з джерелами під ним.</p>
+    </section>
+    </div>
+
+    <p class="src">Van den Broeck, J., Argeseanu Cunningham, S., Eeckels, R., &amp; Herbst, K. (2005). Data cleaning: Detecting, diagnosing, and editing data abnormalities. <i>PLoS Medicine, 2</i>(10), e267. <a href="https://doi.org/10.1371/journal.pmed.0020267" target="_blank" rel="noopener">https://doi.org/10.1371/journal.pmed.0020267</a> (чистка як пошук, діагноз і рішення: виправити, вилучити або лишити; неможливих значень не лишають; кожну зміну записують)</p>
+    <p class="src">Meade, A. W., &amp; Craig, S. B. (2012). Identifying careless responses in survey data. <i>Psychological Methods, 17</i>(3), 437–455. <a href="https://doi.org/10.1037/a0028085" target="_blank" rel="noopener">https://doi.org/10.1037/a0028085</a> (способи знайти неуважні відповіді в опитуваннях; автори радять кілька перевірок, а не одну)</p>
+    </div>
+  </details>
+
+  <!-- ===================== 8 ===================== -->
+  <details class="lesson" id="t8"><summary><span class="num">Крок 8 · 10 хвилин</span><h2>Від таблиці до моделі</h2><p class="goal">Наприкінці у вас будуть числа для моделі, і біля кожного – джерело й формула.</p></summary>
+    <div class="lesson-body">
+
+    <p>Чиста таблиця – ще не модель. Моделі потрібні кілька чисел, і кожне рахують однією формулою. У навчальній таблиці про хвилини відповіли 15 людей: 12 назвали число, а троє написали «такого не було».</p>
+    <ul>
+      <li><b>Частка</b> – яка частина людей з усіх. «Такого не було» написали 3 з 15: це кожен п'ятий, або 20&nbsp;%.</li>
+      <li><b>Середнє</b> – сума, поділена на кількість. 12 людей разом чекали 180 хвилин: 180&nbsp;/&nbsp;12&nbsp;=&nbsp;15 хвилин.</li>
+      <li><b>Медіана</b> – число посередині, коли відповіді вишикувано від найменшої до найбільшої. Тут це 10 хвилин: половина людей пішла, прочекавши 10 хвилин або менше.</li>
+    </ul>
+    <p>Середнє більше за медіану, бо його тягнуть угору два довгі чекання, 30 і 50 хвилин. Тому в таблицю чисел записують обидва числа.</p>
+    <p>Індекс звички – одне число замість трьох: середнє відповідей людини на твердження А, Б і В з кроку 4 («Відстань у дві-три зупинки я зазвичай проходжу пішки», «Я охоче ходжу містом пішки», «Пішки я ходжу майже щодня»). Жінка, яка чекала 50 хвилин, тричі відповіла «1», тож її індекс 1. Студент з відповіді № 2 відповів 4, 4 і 5: (4&nbsp;+&nbsp;4&nbsp;+&nbsp;5)&nbsp;/&nbsp;3&nbsp;≈&nbsp;4,3. Середній індекс у навчальній таблиці – 3,2.</p>
+    <p>Навіщо індекс моделі? У навчальній таблиці той, хто більше звик ходити, пішов раніше. Шестеро людей з вищим індексом (понад 3,5) чекали в середньому 10 хвилин, шестеро з нижчим – 20. Ділити людей на типи для цього не треба: агент копіює всю відповідь однієї людини, терпіння разом з індексом, тож зв'язок переходить у модель сам. Індекс знадобиться, коли від звички залежить якесь правило, наприклад кому легше піти слідом за іншими. Дванадцять відповідей – це мало, тож поки це здогад, який команда перевірить на своїх даних.</p>
+    <p>Далі числа йдуть у таблицю чисел із джерелами, а звідти – у NetLogo. Записувати, з яких даних прийшло кожне число і куди в моделі воно пішло, радять і <a href="https://doi.org/10.18564/jasss.3646" target="_blank" rel="noopener">Ахмед Лаатабі з колегами</a> у протоколі ODD+2D.</p>
+    <p>Терпіння агентів – не одне число. У таблиці 15 відповідей, і вони різні: хтось пішов на п'ятій хвилині, хтось на п'ятдесятій, а троє не йшли ніколи. Які значення трапляються і як часто, називають розподілом. Агенти мають повторити розподіл відповідей, а не лише їхнє середнє. Найпростіше зробити це жеребом: кожному новому агентові модель навмання обирає одну з 15 відповідей і дає йому таке саме терпіння. Відповідь лишається в списку, тож вона може дістатися й іншому агентові. У NetLogo це один рядок: <code>set patience one-of patience-list</code>, де <code>patience-list</code> – список з усіх 15 відповідей. «Такого не було» написала кожна п'ята людина, тож і серед агентів до тролейбуса чекатиме приблизно кожен п'ятий. Рисунок показує один такий набір зі 100 агентів.</p>
+
+    <figure class="sim" id="sim-draw" aria-describedby="draw-cap">
+      <div class="sim-controls">
+        <button type="button">Набрати 100 агентів ще раз</button>
+      </div>
+      <svg viewBox="0 0 320 242" role="img" aria-label="Угорі 15 відповідей анкети, унизу 100 агентів, набраних із них навмання." style="max-width: 440px; margin: 0 auto;"></svg>
+      <p class="sim-out" aria-live="polite"></p>
+      <figcaption id="draw-cap">Угорі 15 відповідей анкети: кружечок стоїть над числом хвилин, які людина чекала; темні – «такого не було». Унизу 100 агентів: модель 100 разів навмання обрала одну з 15 відповідей. Число над стовпчиком – скільки агентів отримали таке терпіння. Форма та сама, що вгорі, але з кожним новим набором трохи інша.</figcaption>
+    </figure>
+
+    <p class="rule">Кожне число моделі – одна формула в таблиці й один рядок у таблиці чисел: значення, джерело, формула.</p>
+
+    <h3>Як це зробити</h3>
+    <ol>
+      <li>Додайте аркуш «Результати». Порахуйте, скільки людей назвали хвилини: <code>=COUNT(E2:E18)</code>; скільки написали «такого не було»: <code>=COUNTIF(E2:E18; "такого не було")</code>; частку, поділивши друге на суму обох; медіану: <code>=MEDIAN(E2:E18)</code>; середнє: <code>=AVERAGE(E2:E18)</code>. E – стовпець хвилин у чистій копії, рядки 2–18 – 17 відповідей. Слова «немає» і «такого не було» формули MEDIAN і AVERAGE пропускають.</li>
+      <li>У чистій копії додайте стовпець «Індекс звички» з формулою <code>=AVERAGE(G2:I2)</code> і протягніть її вниз за квадратик у правому нижньому куті клітинки.</li>
+      <li>Перенесіть кожне число в перелік чисел із кроку 1: значення, джерело, формула, дата.</li>
+      <li>У NetLogo число стає повзунком або списком: повзунок «хвилини-між-тролейбусами» від 4 до 30 зі значенням 12, список терпіння з усіх 15 відповідей <code>[5 6 6 7.5 8 10 10 12.5 15 20 30 50 1000 1000 1000]</code>, де 1000 стоїть замість «такого не було»: стільки ніхто не чекає, тож такий агент дочекається тролейбуса. У NetLogo дробову частину відділяють крапкою. Як додати повзунок, розповідає <a href="course-netlogo.html">курс 2</a>.</li>
+    </ol>
+
+    <figure class="sketch" aria-label="Малюнок: таблиця чисел моделі зупинки з джерелами.">
+      <div class="scroll">
+      <table class="sheet">
+        <thead><tr><th>Число</th><th>Значення</th><th>Джерело</th><th>У моделі</th></tr></thead>
+        <tbody>
+          <tr><td>Люди, що приходять за хвилину</td><td class="val">1,2</td><td>підрахунок, 14.12, шість відрізків</td><td>повзунок</td></tr>
+          <tr><td>Хвилини між тролейбусами (важіль)</td><td class="val">12</td><td>підрахунок, 14.12</td><td>повзунок 4–30</td></tr>
+          <tr><td>Хвилини до того, як людина йде</td><td>12 чисел, медіана 10</td><td>анкета, 15 відповідей</td><td>список терпіння</td></tr>
+          <tr><td>Частка тих, хто не йде ніколи</td><td class="val">20&nbsp;%</td><td>анкета, 3 з 15</td><td>у тому ж списку</td></tr>
+          <tr><td>Індекс звички ходити пішки</td><td>середнє 3,2</td><td>анкета, три твердження</td><td>риса агента</td></tr>
+          <tr><td>Вплив тих, хто пішов</td><td class="note">не знаємо</td><td>підберемо на кроці 9</td><td>повзунок</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <figcaption>Таблиця чисел із джерелами для моделі зупинки; числа умовні. Саме таку таблицю протокол побудови моделі просить на кроці «Дані».</figcaption>
+    </figure>
+
+    <p>У таблиці лишився один рядок без числа: вплив тих, хто пішов. Як його підібрати і як перевірити готову модель, розповідає <a href="#t9">крок 9</a>.</p>
+
+    <div class="practice">
+    <section data-tab="Пройдіть тест"><div class="quiz">
+      <fieldset class="q"><legend>П'ятеро людей чекали 4, 5, 6, 7 і 48 хвилин. Яка медіана?</legend>
+        <label><input type="radio" name="t8q1"> 14</label>
+        <label><input type="radio" name="t8q1"> 5,5</label>
+        <label><input type="radio" name="t8q1"> 7</label>
+        <label><input type="radio" name="t8q1" data-ok> 6</label>
+        <p class="why" hidden>Посередині ряду з п'яти чисел стоїть третє, 6. 14 – це середнє: його тягне вгору 48. 5,5 вийшло б, якби чисел було четверо без 48.</p></fieldset>
+      <fieldset class="q"><legend>У чистій копії 40 рядків: у 28 хвилини записано числом, у 7 – «такого не було», у 5 – «немає». Яку частку тих, хто не йде ніколи, записати в таблицю чисел?</legend>
+        <label><input type="radio" name="t8q2"> 18&nbsp;% (7 з 40)</label>
+        <label><input type="radio" name="t8q2"> 25&nbsp;% (7 з 28)</label>
+        <label><input type="radio" name="t8q2" data-ok> 20&nbsp;% (7 з 35)</label>
+        <label><input type="radio" name="t8q2"> 30&nbsp;% (12 з 40)</label>
+        <p class="why" hidden>Частку рахують серед тих, хто відповів про хвилини: 28&nbsp;+&nbsp;7&nbsp;=&nbsp;35, і 7 з них не йдуть ніколи. У рядках із «немає» відповіді про хвилини немає, тож у знаменник вони не йдуть: 7 з 40 робить частку меншою, ніж є. 7 з 28 забуває в знаменнику самих тих, хто не йде. А 12 з 40 додає до тих, хто не йде, людей, чиїх хвилин ми просто не знаємо.</p></fieldset>
+      <fieldset class="q"><legend>Команда спростила модель: замість списку з 15 відповідей кожен агент чекає рівно 15 хвилин, тобто середнє з анкети, а потім іде. Тролейбус приходить рівно раз на 12 хвилин. Скільки агентів піде із зупинки, не дочекавшись?</legend>
+        <label><input type="radio" name="t8q3" data-ok> Жоден</label>
+        <label><input type="radio" name="t8q3"> Близько половини</label>
+        <label><input type="radio" name="t8q3"> Стільки ж, скільки зі списком відповідей</label>
+        <label><input type="radio" name="t8q3"> Ті, хто прийшов одразу після тролейбуса</label>
+        <p class="why" hidden>Найдовше агент чекає 12 хвилин: стільки минає до наступного тролейбуса, якщо прийти одразу після попереднього. А терпіння в кожного рівно 15 хвилин, тож не йде ніхто. Зі списком відповідей інакше: копії людей, які пішли на п'ятій чи восьмій хвилині, не дочікуються. Середнє в обох моделях те саме, 15 хвилин, а результат різний. Тому агентам дають розподіл відповідей, а не одне середнє число.</p></fieldset>
+    </div></section>
+    <section data-tab="Перевірте себе">
+    <details class="check"><summary>Людина відповіла на твердження А, Б і В про ходіння пішки 2, 3 і 4. Порахуйте її індекс звички. Чи видно з нього, через скільки хвилин вона піде із зупинки?</summary>
+      <p>(2&nbsp;+&nbsp;3&nbsp;+&nbsp;4)&nbsp;/&nbsp;3&nbsp;=&nbsp;3, трохи менше за середні 3,2. Через скільки хвилин вона піде, з індексу не видно: це каже її власна відповідь про хвилини. У навчальній таблиці ті, хто має вищий індекс, у середньому йшли раніше, але це зв'язок для групи, а не прогноз для однієї людини. В агента-копії будуть обидва її числа: і хвилини, і індекс.</p>
+    </details>
+    <details class="check"><summary>Двоє з команди порахували медіану і отримали різні числа. Що перевірити?</summary>
+      <p>Діапазон у формулі: чи взято всі рядки від 2 до 18 і чи не лишилися в стовпці числа, записані як текст, наприклад з крапкою. Формула пропускає текст мовчки, тож різниця видна лише з порівняння.</p>
+    </details>
+    </section>
+    <section data-tab="Обговоріть із ШІ">
+    <ul class="discuss"><li>Яке число моделі зупинки найважче отримати з даних і чому? Що команда напише в таблиці чисел, якщо не отримає його, і з чим тоді порівнюватиме модель?</li></ul>
+    <div class="prompt"><p>Я вчуся складати таблицю чисел для агентної моделі зупинки тролейбуса. Поки що беру таблицю з рисунка кроку 8 навчального курсу, а на школі вставлю таблицю чисел своєї команди: [вставте рядки таблиці]. Спершу спитай мене, яке число цієї моделі найважче отримати з даних і чому. Не заповнюй таблицю за мене. Про кожен рядок спитай, звідки число, якою формулою його пораховано і де воно в моделі. Якщо біля числа немає джерела, попроси мене написати «не знаємо» і спитай, чи можна його підібрати і з чим порівнювати модель.</p><button type="button" class="copy">Скопіювати запит</button></div>
+    <p class="note">Асистент теж помиляється і може запропонувати число, якого немає в даних. Кожне число в таблиці має мати ваше джерело.</p>
+    </section>
+    </div>
+
+    <p class="src">Laatabi, A., Marilleau, N., Nguyen-Huu, T., Hbid, H., &amp; Ait Babram, M. (2018). ODD+2D: An ODD based protocol for mapping data to empirical ABMs. <i>Journal of Artificial Societies and Social Simulation, 21</i>(2), Article 9. <a href="https://doi.org/10.18564/jasss.3646" target="_blank" rel="noopener">https://doi.org/10.18564/jasss.3646</a> (як показати, які дані куди йдуть в агентній моделі)</p>
+    </div>
+  </details>
+
+  <!-- ===================== 9 ===================== -->
+  <details class="lesson" id="t9"><summary><span class="num">Крок 9 · 12 хвилин</span><h2>Калібрування і перевірка моделі</h2><p class="goal">Наприкінці у вас буде підібране число, якого не дав жоден спосіб, і чесна відповідь, чи повторює модель день, якого вона не бачила.</p></summary>
+    <div class="lesson-body">
+
+    <p>У таблиці чисел лишився один рядок без числа: наскільки на людину діє те, що інші вже пішли. Студент із кроку 5 пішов, бо побачив, що пішли двоє. Спитати про таке в анкеті не вийде: людина сама не знає, наскільки на неї вплинули інші. У моделі це правило з одним числом: якщо цієї хвилини хтось пішов, бо скінчилося його терпіння, кожен інший, хто чекає, теж іде з певною ймовірністю. Скажімо, 10&nbsp;% означає, що слідом піде приблизно кожен десятий. Цю ймовірність підбирають так, щоб модель повторила підрахунок на зупинці. Це і є калібрування; як його роблять для великих моделей у NetLogo, показують <a href="https://doi.org/10.18564/jasss.2503" target="_blank" rel="noopener">Ян Тіле з колегами</a>.</p>
+
+    <h3>Калібрування: підбираємо число</h3>
+    <p>Потрібен день підрахунку. 14 грудня тролейбус ходив у середньому раз на 12 хвилин. За годину на зупинку прийшло 72 людини, і 18 із них тролейбуса не дочекалися. Це кожен четвертий, або 25 зі 100. У моделі ставимо ті самі 12 хвилин і пробуємо різний вплив.</p>
+
+    <figure class="sketch" aria-label="Малюнок: таблиця, скільки людей зі 100 не дочекалися тролейбуса в моделі за різного впливу і в підрахунку 14 грудня.">
+      <div class="scroll">
+      <table class="sheet">
+        <thead><tr><th>Вплив тих, хто пішов</th><th>Модель: не дочекалися, зі 100</th><th>Підрахунок 14.12, зі 100</th></tr></thead>
+        <tbody>
+          <tr><td class="val">0&nbsp;%</td><td class="val">18</td><td class="val" rowspan="5">25</td></tr>
+          <tr class="row-on"><td class="val">10&nbsp;%</td><td class="val">25</td></tr>
+          <tr><td class="val">20&nbsp;%</td><td class="val">31</td></tr>
+          <tr><td class="val">30&nbsp;%</td><td class="val">36</td></tr>
+          <tr><td class="val">40&nbsp;%</td><td class="val">39</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <figcaption>Тролейбус раз на 12 хвилин. Для кожного значення впливу – середнє за серію запусків моделі. Найближче до підрахунку 10&nbsp;%.</figcaption>
+    </figure>
+
+    <p>Найближче до підрахунку 10&nbsp;%. Це число записують у таблицю чисел, а джерелом пишуть «калібрування за підрахунком 14.12».</p>
+
+    <h3>Чому серія запусків, а не один</h3>
+    <p>Числа в таблиці – середні. Люди в моделі приходять випадково, тому два запуски з однаковими повзунками дають різне: в одному тролейбуса не дочекалися 20 зі 100, в іншому 30. Тому для кожного значення роблять серію, тут 200 запусків, і беруть середнє. Поруч записують, наскільки типовий запуск відходить від середнього. Це число називають стандартним відхиленням (SD) і пишуть після знака ±. Запис 25&nbsp;±&nbsp;5 читають так: у середньому 25, а окремі запуски здебільшого дають від 20 до 30. Так само записано результати в <a href="course-netlogo.html#t9">курсі 2</a>.</p>
+    <p>Один ранок на зупинці – те саме, що один запуск. Якби команда рахувала наступного дня, вийшло б не 25, а, може, 22 чи 28. Тому чесний запис – «близько 10&nbsp;%». Що більше ранків порахує команда, то надійніше підібране число.</p>
+
+    <h3>Перевірка: день, якого модель не бачила</h3>
+    <p>Чи можна такій моделі вірити? Поки що вона повторила день, під який її підбирали, а це нічого не доводить. Тому команда рахує на зупинці ще один ранок і відкладає його: до кінця калібрування з нього не беруть жодного числа.</p>
+    <p>16 грудня тролейбус ходив рідше, у середньому раз на 15 хвилин. Прийшло 69 людей, 22 з них тролейбуса не дочекалися: це 32 зі 100. У готовій моделі ставимо 15 хвилин, підібрані 10&nbsp;% не чіпаємо і робимо серію запусків. Модель показує 34&nbsp;±&nbsp;6 зі 100, підрахунок – 32. Розбіжність – 2 людини зі 100.</p>
+    <p>Чи це багато? Відповідь команда записує ще до порівняння, наприклад: «прийнятно, якщо розбіжність не більша за 5 зі 100». Так вона не зможе потім пересунути межу на свою користь. Тут 2 менше за 5: перевірку модель пройшла. Якщо розбіжність більша за межу, модель не підганяють під відкладений день, а шукають, якого правила в ній бракує. Які ще труднощі виникають, коли модель звіряють із даними, розбирають <a href="https://www.jasss.org/10/2/8.html" target="_blank" rel="noopener">Пол Віндрум з колегами</a>. На школі про калібрування, відкладені дані й розкид між запусками докладно йтиметься на занятті «Робота з емпіричними даними» першого дня о 15:30.</p>
+    <p class="rule">Невідоме число підбирають на одних днях підрахунку, а модель перевіряють на іншому, відкладеному.</p>
+
+    <h3>Як це зробити</h3>
+    <ol>
+      <li>Порахуйте на зупинці щонайменше два ранки. Один відкладіть для перевірки і не беріть з нього чисел, поки налаштовуєте модель.</li>
+      <li>Для дня калібрування порахуйте, скільки людей зі 100 не дочекалися тролейбуса: тих, хто пішов, поділіть на тих, хто прийшов, і помножте на 100.</li>
+      <li>Поставте в моделі важіль, як у цей день. Спробуйте чотири-п'ять значень невідомого числа і для кожного зробіть серію запусків. У NetLogo серії робить BehaviorSpace (<a href="course-netlogo.html#t9">тема 9 курсу 2</a>).</li>
+      <li>Для кожного значення запишіть середнє і стандартне відхилення. Лишіть значення, з яким середнє найближче до підрахунку, і внесіть його в таблицю чисел.</li>
+      <li>Запишіть, яку розбіжність вважатимете прийнятною.</li>
+      <li>Поставте важіль, як у відкладений день, зробіть серію запусків і порівняйте з підрахунком того дня. Результат запишіть, навіть якщо модель не збіглася.</li>
+    </ol>
+
+    <figure class="sketch" aria-label="Малюнок: три рядки, які цей крок додає до таблиці чисел.">
+      <div class="scroll">
+      <table class="sheet">
+        <thead><tr><th>Число</th><th>Значення</th><th>Джерело</th><th>У моделі</th></tr></thead>
+        <tbody>
+          <tr><td>Не дочекалися тролейбуса (для калібрування)</td><td class="val">25 зі 100</td><td>підрахунок, 14.12, 18 людей із 72</td><td>порівняння</td></tr>
+          <tr><td>Вплив тих, хто пішов</td><td class="val">близько 10&nbsp;%</td><td>калібрування за підрахунком 14.12</td><td>повзунок 0–40&nbsp;%</td></tr>
+          <tr><td>Не дочекалися тролейбуса (для перевірки)</td><td class="val">32 зі 100</td><td>відкладений день, 16.12, 22 людини з 69</td><td>порівняння</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <figcaption>Три рядки, які цей крок додає до таблиці чисел із кроку 8; числа умовні.</figcaption>
+    </figure>
+
+    <p>Усе це можна зробити в моделі нижче. У ній п'ять правил. Щохвилини на зупинку приходять нові люди, у середньому 1,2 за хвилину, доки не прийде сотня. Кожна людина – копія однієї з 15 опитаних, обраної навмання. Коли людина вже чекала стільки хвилин, скільки та опитана, вона йде із зупинки: пішки, маршруткою чи на таксі, для цієї моделі однаково; копія того, хто написав «такого не було», чекає до тролейбуса. Якщо цієї хвилини хтось так пішов, кожен інший, хто чекає, теж іде з імовірністю, яку задає повзунок «Вплив тих, хто пішов». Тролейбус приходить раз на стільки хвилин, скільки задає повзунок-важіль, і забирає всіх, хто чекає.</p>
+
+    <figure class="sim" id="sim-stop" aria-describedby="stop-cap">
+      <p class="sim-task"><b>Вправа.</b> 1) Важіль. Лишіть вплив на 0 і натисніть «200 запусків» для тролейбуса раз на 6, 12 і 20 хвилин. 2) Калібрування. Поставте 12 хвилин, як 14 грудня, і натисніть «200 запусків» для впливу 0, 10, 20, 30 і 40&nbsp;%. За якого впливу середнє моделі найближче до підрахунку (помаранчева лінія)? 3) Перевірка. Лишіть цей вплив, поставте 15 хвилин, як 16 грудня, і натисніть «200 запусків». На скільки середнє моделі відходить від підрахунку?</p>
+      <div class="sim-controls">
+        <label>Тролейбус раз на <output class="lever">12</output> хв <input class="lever" type="range" min="4" max="30" step="1" value="12" aria-label="Хвилини між тролейбусами"></label>
+        <label>Вплив тих, хто пішов, <output class="influence">0</output>&nbsp;% <input class="influence" type="range" min="0" max="40" step="10" value="0" aria-label="Вплив тих, хто пішов, у відсотках"></label>
+        <button type="button" class="pause" aria-pressed="false">Пауза</button><button type="button" class="step" hidden>Наступна хвилина</button><button type="button" class="again">Новий запуск</button><button type="button" class="many">200 запусків</button>
+      </div>
+      <svg class="stage" viewBox="0 0 300 172" role="img" aria-label="Модель зупинки: ліворуч люди, що чекають, посередині тролейбус, праворуч ті, хто пішов, не дочекавшись."></svg>
+      <svg class="plot" viewBox="0 0 320 140" role="img" aria-label="Графік поточного запуску: скільки людей на зупинці щохвилини; риски внизу – прихід тролейбуса."></svg>
+      <p class="sim-out" aria-live="polite"></p>
+      <div class="hist" hidden>
+        <svg viewBox="0 0 320 156" role="img" aria-label="Гістограма 200 запусків."></svg>
+      </div>
+      <div class="runs scroll" hidden>
+      <table class="sheet">
+        <caption>Ваші запуски</caption>
+        <thead><tr><th>Тролейбус раз на, хв</th><th>Вплив тих, хто пішов</th><th>На зупинці, людей</th><th>Пішли, не дочекавшись, зі 100</th></tr></thead>
+        <tbody></tbody>
+      </table>
+      </div>
+      <div class="sim-controls runs-clear" hidden><button type="button" class="clear">Очистити таблицю</button></div>
+      <figcaption id="stop-cap">Маленька модель зупинки за даними курсу; числа умовні. Сині кружечки – люди, що чекають; темніші чекатимуть до тролейбуса. Графік під зупинкою показує, скільки людей стоїть щохвилини; риски внизу – тролейбус. Кнопка «200 запусків» малює гістограму: стовпчик – скільки запусків закінчилися з такою кількістю тих, хто пішов. Крапка над нею – середнє, риска тягнеться від крапки на одне стандартне відхилення (SD) в кожен бік. Помаранчева лінія – підрахунок того дня, коли тролейбус ходив так само часто. У таблиці – середнє ± SD.</figcaption>
+    </figure>
+
+    <div class="practice">
+    <section data-tab="Пройдіть тест"><div class="quiz">
+      <fieldset class="q"><legend>За ранок на зупинку прийшло 80 людей, і 16 з них пішли, не дочекавшись тролейбуса. Скільки це зі 100?</legend>
+        <label><input type="radio" name="t9q1"> 16</label>
+        <label><input type="radio" name="t9q1" data-ok> 20</label>
+        <label><input type="radio" name="t9q1"> 64</label>
+        <label><input type="radio" name="t9q1"> 5</label>
+        <p class="why" hidden>16 поділити на 80 – це 0,2, а 0,2 від сотні – 20. Інакше: 16 з 80 – це кожен п'ятий, а кожен п'ятий зі 100 – це 20. Число 16 – це люди з 80, а не зі 100. 64 – ті, хто дочекався. 5 – у скільки разів 80 більше за 16.</p></fieldset>
+      <fieldset class="q"><legend>У день калібрування тролейбуса не дочекалися 30 людей зі 100. Серії запусків дали: вплив 0&nbsp;% – 18&nbsp;±&nbsp;4, вплив 10&nbsp;% – 25&nbsp;±&nbsp;5, вплив 20&nbsp;% – 31&nbsp;±&nbsp;6, вплив 30&nbsp;% – 36&nbsp;±&nbsp;7. Яке значення впливу записати в таблицю чисел?</legend>
+        <label><input type="radio" name="t9q2"> Близько 10&nbsp;%</label>
+        <label><input type="radio" name="t9q2" data-ok> Близько 20&nbsp;%</label>
+        <label><input type="radio" name="t9q2"> Близько 30&nbsp;%</label>
+        <label><input type="radio" name="t9q2"> Близько 15&nbsp;%, середнє чотирьох значень</label>
+        <p class="why" hidden>Лишають значення, з яким середнє моделі найближче до підрахунку: 31 відходить від 30 лише на одиницю. З 10&nbsp;% модель дає на 5 менше, з 30&nbsp;% – на 6 більше. Середнє чотирьох значень впливу нічого не каже про те, що було на зупинці: порівнюють результат моделі з підрахунком, а не значення між собою.</p></fieldset>
+      <fieldset class="q"><legend>Команда заздалегідь записала: прийнятна розбіжність – не більш як 5 зі 100. У відкладений день тролейбуса не дочекалися 32 людини зі 100, а модель із тим самим важелем дає 45. Що робити?</legend>
+        <label><input type="radio" name="t9q3"> Підібрати вплив заново, щоб для цього дня модель давала 32</label>
+        <label><input type="radio" name="t9q3" data-ok> Записати, що модель не збігається, і шукати правило, якого бракує</label>
+        <label><input type="radio" name="t9q3"> Збільшити прийнятну розбіжність до 15: модель усе одно приблизна</label>
+        <label><input type="radio" name="t9q3"> Порівняти модель з іншим днем, де розбіжність менша</label>
+        <p class="why" hidden>Розбіжність 13 більша за записані 5, тож модель не збігається, і це теж результат: у ній бракує якогось правила. Межу записують до порівняння саме для того, щоб не пересувати її потім. Числа підбирають на інших днях підрахунку, ніколи на відкладеному: якщо підігнати модель під нього, перевіряти її вже нічим. А шукати день, де розбіжність менша, – це обирати зручне порівняння, а не перевіряти.</p></fieldset>
+    </div></section>
+    <section data-tab="Перевірте себе">
+    <details class="check"><summary>Зробіть перше завдання вправи з моделлю (вплив 0). Як змінюється число тих, хто йде, не дочекавшись, коли тролейбус ходить раз на 6 хвилин замість 12? Чому воно не падає до нуля?</summary>
+      <p>Воно падає приблизно з 18 до 1 зі 100: тролейбуса доводиться чекати щонайбільше 6 хвилин, і майже всі дочікуються. Але копія людини, яка пішла на п'ятій хвилині, все одно йде, якщо прийшла одразу після тролейбуса: через 5 хвилин її терпіння скінчилося, а тролейбус буде лише на шостій.</p>
+    </details>
+    <details class="check"><summary>14 грудня тролейбуса не дочекалися 25 людей зі 100. Модель із впливом 10&nbsp;% дає 25&nbsp;±&nbsp;5, із 20&nbsp;% – 31&nbsp;±&nbsp;6. Чи можна написати, що вплив дорівнює рівно 10&nbsp;%?</summary>
+      <p>Ні. 10&nbsp;% – найближче з перевірених значень, але один ранок – як один запуск: 25 зі 100 могло вийти і за трохи меншого, і за трохи більшого впливу. Чесний запис: «близько 10&nbsp;%, за одним ранком підрахунку». Що більше ранків порахує команда, то вужчими будуть ці межі.</p>
+    </details>
+    <details class="check"><summary>Чому день для перевірки відкладають ще до калібрування, а не обирають уже після нього?</summary>
+      <p>Бо після калібрування легко обрати той день, з яким модель збігається найкраще, і це вже не перевірка. До того ж числа з усіх днів, які команда вже бачила, могли вплинути на підбір. День, відкладений заздалегідь, модель справді «не бачила».</p>
+    </details>
+    </section>
+    <section data-tab="Обговоріть із ШІ">
+    <ul class="discuss"><li>Модель не пройшла перевірку на відкладеному дні. Що команда чесно напише у звіті і що зробить далі?</li><li>Яку розбіжність ви вважали б прийнятною для моделі зупинки? Від чого це залежить?</li></ul>
+    <div class="prompt"><p>Я вчуся калібрувати й перевіряти навчальну агентну модель зупинки тролейбуса. Поки що беру числа з кроку 9 навчального курсу, а на школі вставлю числа своєї команди: [день калібрування: важіль і скільки людей зі 100 не дочекалися; середні серій запусків для кількох значень; відкладений день]. Не обирай значення за мене. Спершу спитай, яке значення я лишаю і чому. Потім спитай, яку розбіжність я записав (записала) як прийнятну ще до порівняння і чому саме таку. Якщо модель не збіглася з відкладеним днем, спитай, якого правила в ній може бракувати, і заперечуй, якщо я пропоную підігнати числа під цей день.</p><button type="button" class="copy">Скопіювати запит</button></div>
+    <p class="note">Асистент теж помиляється. Звіряйте те, що він каже, з текстом кроку і з джерелами під ним.</p>
+    </section>
+    </div>
+
+    <p class="src">Thiele, J. C., Kurth, W., &amp; Grimm, V. (2014). Facilitating parameter estimation and sensitivity analysis of agent-based models: A cookbook using NetLogo and R. <i>Journal of Artificial Societies and Social Simulation, 17</i>(3), Article 11. <a href="https://doi.org/10.18564/jasss.2503" target="_blank" rel="noopener">https://doi.org/10.18564/jasss.2503</a> (як підбирати невідомі числа агентної моделі за даними; приклади в NetLogo)</p>
+    <p class="src">Windrum, P., Fagiolo, G., &amp; Moneta, A. (2007). Empirical validation of agent-based models: Alternatives and prospects. <i>Journal of Artificial Societies and Social Simulation, 10</i>(2), Article 8. <a href="https://www.jasss.org/10/2/8.html" target="_blank" rel="noopener">https://www.jasss.org/10/2/8.html</a> (які труднощі виникають, коли агентну модель звіряють із даними)</p>
+    </div>
+  </details>
+
+  <div class="course-next">
+    <a class="btn ghost" href="courses.html">Усі курси</a>
+    <a class="btn" href="register.html">Зареєструватися на школу</a>
+  </div>
+</div></section>
+
+<footer class="foot"><div class="wrap">
+  <div>
+    <b style="color:#fff">Зимова школа з агентного моделювання</b><br>
+    СоціоЛаб · Державний університет «Житомирська політехніка»<br>
+    Запитання: Артем Сердюк, <a class="mail" data-u="kipz_sai" data-d="ztu.edu.ua">kipz_sai [at] ztu.edu.ua</a>
+  </div>
+  <span class="brand"><span class="logo-links"><img class="logos" src="assets/logos_row_white.png" alt=""><a class="l1" href="https://ztu.edu.ua/department/7.html" target="_blank" rel="noopener" aria-label="Факультет національної безпеки, права та міжнародних відносин"></a><a class="l2" href="https://ztu.edu.ua/department/5.html" target="_blank" rel="noopener" aria-label="Факультет інформаційно-комп'ютерних технологій"></a></span><span class="brand-sep" aria-hidden="true"></span><img class="logo-lab" src="assets/sociolab_white.png" alt=""></span>
+</div></footer>
+
+<script src="assets/course.js"></script>
+<script src="assets/course-data.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>

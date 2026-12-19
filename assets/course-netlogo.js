@@ -10,10 +10,12 @@
 //          makes two friends, picking a random end of a random friendship (so popular
 //          students are picked more often). One random student is sick. Then
 //          round(83 * vaccinated% / 100) of the healthy students are vaccinated.
-//   go:    stop if nobody is sick; every sick student lives one more day of illness
-//          and recovers after day 5; then every student who is still sick infects each
-//          healthy friend with a chance of 1 in 6 (random 6 = 0), unless the room switch
-//          is on and it is day 4 of illness or later. Agents act in random order.
+//   go:    stop if nobody is sick; then every student who is sick at the start of the
+//          day lives one day of illness (live-a-day): he infects each healthy friend with
+//          a chance of 1 in 6 (random 6 = 0), unless the room switch is on and it is day 4
+//          of illness or later (days-sick >= 3); then days-sick goes up by one, and at 5
+//          he recovers. So he infects on days 1–5; someone infected today starts
+//          tomorrow. Agents act in random order.
 // Only the layout of the network and the colours differ from NetLogo.
 (function () {
   "use strict";
@@ -62,15 +64,14 @@
   // one tick = one day; returns false when the model has stopped
   function go(m, stayInRoom) {
     if (sickNow(m).length === 0) { m.done = true; return false; }
-    for (const i of shuffled(sickNow(m))) {                    // live-a-day
-      m.daysSick[i] += 1;
-      if (m.daysSick[i] > 5) m.state[i] = RECOVERED;
-    }
-    for (const i of shuffled(sickNow(m))) {                    // infect-friends
-      if (stayInRoom && m.daysSick[i] >= 4) continue;
-      for (const j of shuffled(m.net.friends[i])) {
-        if (m.state[j] === HEALTHY && rand(6) === 0) { m.state[j] = SICK; m.daysSick[j] = 0; }
+    for (const i of shuffled(sickNow(m))) {                    // live-a-day (the list is fixed first)
+      if (!(stayInRoom && m.daysSick[i] >= 3)) {               // infect-friends
+        for (const j of shuffled(m.net.friends[i])) {
+          if (m.state[j] === HEALTHY && rand(6) === 0) { m.state[j] = SICK; m.daysSick[j] = 0; }
+        }
       }
+      m.daysSick[i] += 1;
+      if (m.daysSick[i] === 5) m.state[i] = RECOVERED;
     }
     const c = counts(m.state);
     m.peak = Math.max(m.peak, c[SICK]);
@@ -252,10 +253,17 @@
     const RUNS = 50, BIN = 4, BINS = Math.ceil((N + 1) / BIN);
     let results = [], timer = null, busy = false, visible = false, started = false, pending = 0;
 
+    // mean and standard deviation (n - 1, as StdDev in Excel) of one measure over the series
+    const mean = (key) => results.reduce((s, r) => s + r[key], 0) / results.length;
+    function sd(key) {
+      const m = mean(key);
+      return Math.sqrt(results.reduce((s, r) => s + (r[key] - m) ** 2, 0) / (results.length - 1));
+    }
+
     function draw() {
       ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, w, h);
       const fs = labelSize(canvas, w);
-      const P = { x: 2.4 * fs, y: fs, w: w - 2.4 * fs - 20, h: h - fs - 2.8 * fs - 10 };
+      const P = { x: 2.4 * fs, y: 2.9 * fs, w: w - 2.4 * fs - 20, h: h - 2.9 * fs - 2.8 * fs - 10 };
       const bins = new Array(BINS).fill(0);
       results.forEach((r) => bins[Math.floor(r.recovered / BIN)]++);
       const yMax = Math.max(10, ...bins);
@@ -270,14 +278,30 @@
       ctx.fillText("хворіли за прогін, студентів", P.x + P.w / 2, P.y + P.h + 1.4 * fs + 8);
       ctx.textAlign = "right"; ctx.textBaseline = "middle";
       ctx.fillText(String(yMax), P.x - 8, P.y); ctx.fillText("0", P.x - 8, P.y + P.h);
+
+      // above the bars: mean ± standard deviation of "хворіли за прогін"
+      if (results.length < 2) return;
+      const m = mean("recovered"), s = sd("recovered");
+      const X = (v) => P.x + Math.min(Math.max(v, 0), N) / (BINS * BIN) * P.w;   // the bar stays within 0–84
+      const y = 2 * fs, cap = 0.35 * fs;
+      ctx.strokeStyle = C.ink; ctx.lineWidth = 2; ctx.beginPath();
+      ctx.moveTo(X(m - s), y); ctx.lineTo(X(m + s), y);
+      ctx.moveTo(X(m - s), y - cap); ctx.lineTo(X(m - s), y + cap);
+      ctx.moveTo(X(m + s), y - cap); ctx.lineTo(X(m + s), y + cap);
+      ctx.stroke(); ctx.lineWidth = 1;
+      ctx.fillStyle = C.ink; ctx.beginPath(); ctx.arc(X(m), y, 0.3 * fs, 0, 2 * Math.PI); ctx.fill();
+      const label = `середнє ${Math.round(m)} ± ${Math.round(s)} (стандартне відхилення)`;
+      ctx.font = `${fs}px ${FONT}`; ctx.textAlign = "center"; ctx.textBaseline = "top";
+      const half = ctx.measureText(label).width / 2;
+      ctx.fillText(label, Math.min(Math.max(X(m), P.x + half), P.x + P.w - half), 0.15 * fs);
     }
 
     function addRow() {
-      const mean = (key) => Math.round(results.reduce((s, r) => s + r[key], 0) / results.length);
+      const r0 = (key) => `${Math.round(mean(key))} ± ${Math.round(sd(key))}`;
       const rec = results.map((r) => r.recovered);
       const tr = document.createElement("tr");
-      [`${vacc.value} %`, room.checked ? "так" : "ні", String(mean("peak")),
-       `${mean("recovered")} (${Math.min(...rec)}–${Math.max(...rec)})`].forEach((text, i) => {
+      [`${vacc.value} %`, room.checked ? "так" : "ні", r0("peak"),
+       `${r0("recovered")} (${Math.min(...rec)}–${Math.max(...rec)})`].forEach((text, i) => {
         const td = document.createElement("td");
         td.textContent = text;
         if (i > 1) td.className = "n";
@@ -311,7 +335,8 @@
     draw();
     course.onVisible(fig, () => {
       visible = true;
-      if (!started) { started = true; series(); } else if (busy) step();
+      if (busy) step(); else if (!started) series();
+      started = true;
     }, () => { visible = false; clearTimeout(timer); });
   })();
 

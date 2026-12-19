@@ -121,6 +121,38 @@
     });
   });
 
+  // 4a. A quiet "copy" link in the corner of every code block:
+  //     <pre class="code"><code>…</code></pre> gets a wrapper and a button.
+  document.querySelectorAll("pre.code").forEach((pre) => {
+    if (pre.closest(".sim")) return;   // code drawn inside an interactive figure
+    const wrap = document.createElement("div");
+    wrap.className = "code-wrap";
+    pre.parentNode.insertBefore(wrap, pre);
+    wrap.appendChild(pre);
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "copy-code";
+    button.textContent = "Копіювати";
+    button.setAttribute("aria-label", "Скопіювати код");
+    wrap.appendChild(button);
+    button.addEventListener("click", () => {
+      const text = pre.innerText.replace(/\s+$/, "") + "\n";
+      const done = () => {
+        button.textContent = "Скопійовано";
+        setTimeout(() => { button.textContent = "Копіювати"; }, 2000);
+      };
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(done, () => {});
+      } else {
+        const range = document.createRange();
+        range.selectNodeContents(pre);
+        const selection = getSelection();
+        selection.removeAllRanges();
+        selection.addRange(range);
+      }
+    });
+  });
+
   // 5. For interactive figures. A figure inside a closed topic is not drawn,
   //    so start it when it comes into view and stop it when it leaves:
   //    course.onVisible(element, start, stop). course.reducedMotion is true

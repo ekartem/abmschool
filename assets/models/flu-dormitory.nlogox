@@ -22,33 +22,6 @@ to setup
   reset-ticks
 end
 
-; один такт – один день
-to go
-  if not any? turtles with [ state = "sick" ] [ stop ]
-  ask turtles with [ state = "sick" ] [ live-a-day ]
-  ask turtles with [ state = "sick" ] [ infect-friends ]
-  ask turtles [ recolor ]
-  set peak-sick max list peak-sick count turtles with [ state = "sick" ]
-  tick
-end
-
-; хворий прожив ще один день хвороби; після п'ятого дня він одужує
-to live-a-day
-  set days-sick days-sick + 1
-  if days-sick > 5 [ set state "recovered" ]
-end
-
-; хворий заражає кожного здорового друга з шансом 1 із 6
-to infect-friends
-  if stay-in-room? and days-sick >= 4 [ stop ]   ; з четвертого дня сидить у кімнаті
-  ask link-neighbors with [ state = "healthy" ] [
-    if random 6 = 0 [
-      set state "sick"
-      set days-sick 0
-    ]
-  ]
-end
-
 ; Студенти заселяються по одному, і кожен новий заводить двох друзів.
 ; Друга обираємо через випадкову дружбу: хто має більше друзів,
 ; той частіше трапляється на кінці дружби і частіше стає другом новенького.
@@ -74,6 +47,33 @@ to set-up-student
   set state "healthy"
   set days-sick 0
   setxy random-xcor random-ycor
+end
+
+; один такт – один день
+to go
+  if not any? turtles with [ state = "sick" ] [ stop ]
+  ask turtles with [ state = "sick" ] [ live-a-day ]
+  ask turtles [ recolor ]
+  set peak-sick max list peak-sick count turtles with [ state = "sick" ]
+  tick
+end
+
+; один день хворого: заражає друзів, додає день хвороби, після п'ятого дня одужує
+to live-a-day
+  infect-friends
+  set days-sick days-sick + 1
+  if days-sick = 5 [ set state "recovered" ]
+end
+
+; хворий заражає кожного здорового друга з шансом 1 із 6
+to infect-friends
+  if stay-in-room? and days-sick >= 3 [ stop ]   ; з четвертого дня сидить у кімнаті
+  ask link-neighbors with [ state = "healthy" ] [
+    if random 6 = 0 [
+      set state "sick"
+      set days-sick 0
+    ]
+  ]
 end
 
 ; колір показує, у якому стані студент
@@ -124,8 +124,10 @@ end
 
 Один такт – один день. Щодня:
 
-1. кожен хворий проживає ще один день хвороби; після п'ятого дня він одужує і більше не хворіє;
-2. кожен хворий заражає кожного здорового друга з шансом 1 із 6.
+1. кожен хворий заражає кожного здорового друга з шансом 1 із 6;
+2. потім у нього минає ще один день хвороби; після п'ятого дня він одужує і більше не хворіє.
+
+Той, кого заразили сьогодні, почне заражати завтра. Отже, хворий заражає п'ять днів поспіль.
 
 Модель зупиняється, коли хворих не лишилося.
 
