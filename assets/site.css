@@ -491,3 +491,38 @@ a.video span { display: block; font-weight: 400; font-size: 14px; color: var(--m
   table.steps th, table.steps td { padding: 10px 8px; }
   table.steps td:first-child { white-space: normal; }
 }
+
+.band p { color: #fff; margin-top: 10px; }
+.band p a { color: #fff; }
+
+/* competition page */
+.comp .intro { margin-bottom: 28px; font-size: 17px; line-height: 1.7; }
+.comp .intro p { max-width: 46em; }
+.comp .intro p + p { margin-top: 16px; }
+.comp .cblock { margin-top: 56px; font-size: 17px; line-height: 1.7; }
+.comp .cblock p + p { margin-top: 16px; }
+.comp .cblock ul { margin: 10px 0 10px 24px; }
+.comp .cblock li + li { margin-top: 4px; }
+.comp .fig2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; max-width: 680px; margin: 28px 0 0; }
+.comp .fig2 svg { display: block; width: 100%; height: auto; }
+.comp .stages { display: grid; gap: 32px; margin-bottom: 36px; }
+.comp .stage { display: grid; grid-template-columns: 150px 1fr; gap: 32px; align-items: start; }
+.comp .stage svg { display: block; width: 100%; height: auto; }
+.comp .stage h3 { font-size: 20px; margin: 4px 0 8px; }
+.comp .comp-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 48px; }
+.comp .comp-grid h2 { font-size: clamp(22px, 2.6vw, 26px); }
+.comp .tl-fig { margin: 0 0 20px; }
+.comp .tl-fig svg { display: block; width: 100%; height: auto; }
+.comp .comp-docs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+.comp a.doc { display: block; text-decoration: none; }
+.comp a.doc h3 { color: var(--blue); text-decoration: underline; text-underline-offset: 3px; }
+.comp a.doc p { font-size: 14px; color: var(--muted); line-height: 1.5; }
+.comp a.doc:hover h3 { color: var(--accent); }
+@media (max-width: 700px) {
+  .comp .comp-grid, .comp .comp-docs, .comp .fig2 { grid-template-columns: 1fr; }
+  .comp .comp-docs { gap: 20px; }
+  .comp .stage { grid-template-columns: 1fr; gap: 12px; }
+  .comp .stage svg { max-width: 140px; }
+  .comp .tl-fig { display: none; }
+  .comp .cblock { font-size: 16px; margin-top: 44px; }
+}
